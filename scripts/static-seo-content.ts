@@ -38,6 +38,7 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
   const ui = UI_FRAMEWORK_COPY[lang];
   const services = Object.values<any>(t.services?.items ?? {});
   const faqs = Object.values<any>(t.faq?.items ?? {});
+  const reasons = Object.values<any>(t.why?.reasons ?? {});
   const projects = Object.values<any>(t.portfolio?.projects ?? {});
   const otherLangHref = lang === 'en' ? `${base}ar/` : base;
 
@@ -70,8 +71,8 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
     <ul>${projects.map((p) => `<li>${esc(p.title)}: ${esc(p.category)}</li>`).join('')}<li>UI Framework for Unity</li></ul>
   </section>
   <section id="about-static">
-    <h2>${esc(t.about?.heading)}</h2>
-    <p><strong>${esc(t.about?.name)}</strong>, ${esc(t.about?.mohamedRole)}. ${esc(t.about?.p1)} ${esc(t.about?.p2)}</p>
+    <h2>${esc(t.why?.heading)}</h2>
+    <ul>${reasons.map((r) => `<li><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></li>`).join('')}</ul>
   </section>
   <section id="faq-static">
     <h2>${esc(t.faq?.heading)}</h2>
@@ -79,7 +80,7 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
     ${faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('\n    ')}
   </section>
   <footer>
-    <p>${esc(t.map?.locationsLine)} · <a href="mailto:info@dawaniyahgames.com" style="color:#fff">info@dawaniyahgames.com</a> · ${esc(t.contact?.phoneKSA)}</p>
+    <p>${esc(t.map?.locationsLine)} · <a href="mailto:info@dawaniyahgames.com" style="color:#fff">info@dawaniyahgames.com</a> · ${esc(t.contact?.phone)}</p>
   </footer>
 </div>`;
 }

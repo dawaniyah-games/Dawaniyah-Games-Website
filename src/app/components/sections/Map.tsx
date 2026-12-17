@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import iconPin from '../../../assets/brand/icon-pin.svg';
 
 const PLACES = [
-  { key: 'map.riyadh', tone: 'bg-majlis' },
-  { key: 'map.cologne', tone: 'bg-dusk' },
+  { key: 'map.vancouver', tone: 'bg-majlis' },
+  { key: 'map.clients', tone: 'bg-dusk' },
 ];
 
 export function Map() {

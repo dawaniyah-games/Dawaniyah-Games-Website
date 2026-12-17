@@ -30,14 +30,14 @@ const Footer = lazyWithPreload(() =>
 
 const SEO_COPY = {
   en: {
-    title: 'Game Development Studio in Saudi Arabia & the Gulf | Dawaniyah',
+    title: 'Game Development Studio for Saudi Arabia & the Gulf | Dawaniyah',
     description:
-      'Unity and Unreal game studio in Riyadh, serving Saudi Arabia, the UAE, Kuwait and Qatar. We build mobile and PC games for clients, and open-source tools for Unity developers.',
+      'Canadian game studio in Vancouver, BC, with clients in Saudi Arabia. We build mobile and PC games on Unity and Unreal, and open-source tools for Unity developers.',
   },
   ar: {
-    title: 'شركة تطوير ألعاب في السعودية والخليج | ديوانية الألعاب',
+    title: 'شركة تطوير ألعاب تخدم السعودية والخليج | ديوانية الألعاب',
     description:
-      'استوديو تطوير ألعاب في الرياض بمحركي Unity وUnreal، نخدم السعودية والإمارات والكويت وقطر. نطوّر ألعاب الجوال والكمبيوتر لعملائنا، وننشر أدوات مفتوحة المصدر لمطوري Unity.',
+      'استوديو ألعاب كندي في فانكوفر، ولدينا عملاء في السعودية. نطوّر ألعاب الجوال والكمبيوتر بمحركي Unity وUnreal، وننشر أدوات مفتوحة المصدر لمطوري Unity.',
   },
 } as const;
 

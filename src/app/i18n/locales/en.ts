@@ -23,7 +23,7 @@ const en = {
   hero: {
     titleTop: "WE BUILD GAMES",
     titleBottom: "AND THE TOOLS BEHIND THEM",
-    descriptionLine1: "Dawaniyah Games is a game development studio in Riyadh, serving Saudi Arabia, the UAE, Kuwait and Qatar.",
+    descriptionLine1: "Dawaniyah Games is a Canadian game studio in Vancouver, with clients in Saudi Arabia.",
     descriptionLine2:
       "We build mobile and PC games for clients on Unity and Unreal, create original games for Gulf players, and publish open-source tools that Unity developers use in their own projects. Our founder brings 15 years on large productions, including XCOM and Angry Birds Evolution.",
     ctaServices: "Start a project",
@@ -124,8 +124,8 @@ const en = {
         text: "We build and open-source the tools we use, like UI Framework for Unity.",
       },
       player: {
-        title: "Based in the Gulf",
-        text: "From Riyadh, we work with companies in Saudi Arabia, the UAE, Kuwait and Qatar.",
+        title: "Clients in Saudi Arabia",
+        text: "We are a Canadian studio in Vancouver, BC, with clients in Saudi Arabia.",
       },
       qa: {
         title: "Tested at Every Milestone",
@@ -133,7 +133,7 @@ const en = {
       },
       reach: {
         title: "Arabic and English",
-        text: "We work with your team in Arabic or English, with engineering in Riyadh and Cologne.",
+        text: "We work with your team in Arabic or English, whichever you prefer.",
       },
     },
   },
@@ -156,7 +156,7 @@ const en = {
   },
   testimonials: {
     heading: "TESTIMONIALS",
-    subheading: "What partners say about working with us.",
+    subheading: "What clients say about working with us.",
     items: [
       {
         quote:
@@ -178,125 +178,18 @@ const en = {
       },
     ],
   },
-  about: {
-    heading: "MEET THE TEAM",
-    name: "Mohamed Moghazi",
-    mohamedRole: "Founder & Tech Director",
-    mohamedLocation: "Cologne, Germany",
-    p1:
-      "With over 15 years in the game industry, including work on XCOM and Angry Birds Evolution, I specialize in gameplay systems and scalable architecture in Unity.",
-    p2:
-      "Dawaniyah Games represents the culmination of this journey, a studio dedicated to pushing the boundaries of what's possible in interactive entertainment, focusing on innovation, quality, and performance.",
-    ahmedName: "Ahmed Naguib",
-    ahmedRole: "Business Development & Relationship Manager",
-    ahmedLocation: "Riyadh, KSA",
-    ahmedStats: {
-      yearsValue: "20+",
-      yearsLabel: "Years Experience",
-      ksaValue: "1000+",
-      ksaLabel: "Successful Projects",
-      innovativeValue: "Innovative",
-      innovativeLabel: "Mindset",
-      highPerfValue: "High Perf",
-      highPerfLabel: "Execution",
-    },
-    ahmedP1:
-      "Ahmed leads our Business Development and Client Relations efforts from Riyadh, Saudi Arabia. With over 20 years of experience working in web and mobile app technologies, he brings both technical understanding and strong business insight to every client conversation.",
-    ahmedP2:
-      "He is responsible for building long-term partnerships, understanding client needs, and turning opportunities into successful collaborations. From the first discussion to closing the deal, Ahmed ensures clear communication, trust, and smooth execution.",
-
-    monaName: "Mona Farraj",
-    monaRole: "Senior Graphics Designer",
-    monaLocation: "Cairo, Egypt",
-    monaP1:
-      "Mona is a Senior Graphics Designer with a strong eye for detail and a passion for creating impactful visuals. She brings ideas to life through creative, clean, and engaging designs that strengthen brand identity and enhance user experience. Her work combines creativity with clarity, ensuring every project delivers both beauty and purpose.",
-    monaStats: {
-      yearsValue: "10+",
-      yearsLabel: "Years Experience",
-      innovativeValue: "Innovative",
-      innovativeLabel: "Style",
-      creativeValue: "Creative",
-      creativeLabel: "Design",
-    },
-
-    phillipName: "Phillip",
-    phillipRole: "Game Developer",
-    phillipLocation: "London, UK",
-    phillipP1:
-      "Phillip is a passionate Game Developer based in London, bringing creativity and technical expertise to every project he works on. With a strong background in gameplay systems and interactive experiences, he focuses on building engaging, polished, and scalable games.",
-    phillipP2:
-      "He combines strong problem-solving skills with a deep understanding of modern game technologies.",
-    phillipStats: {
-      gameplayValue: "Gameplay",
-      gameplayLabel: "Systems",
-      interactiveValue: "Interactive",
-      interactiveLabel: "Experiences",
-      scalableValue: "Scalable",
-      scalableLabel: "Games",
-    },
-
-    sabrinaName: "Sabrina",
-    sabrinaRole: "Game Designer",
-    sabrinaLocation: "Brazil, Brasília",
-    sabrinaP1:
-      "Sabrina is a talented game designer from Brazil, passionate about creating engaging and memorable player experiences. With a keen eye for detail and a love for innovative gameplay, she brings creativity and fun to every project she works on.",
-    sabrinaStats: {
-      innovativeValue: "Innovative",
-      innovativeLabel: "Gameplay",
-      detailValue: "Detail",
-      detailLabel: "Focused",
-      playerValue: "Player",
-      playerLabel: "Experience",
-    },
-
-    sherifName: "Sherif Amer",
-    sherifRole: "Senior Character Artist",
-    sherifLocation: "London, UK",
-    sherifP1:
-      "Sherif is a Senior Character Artist with extensive experience in AAA game development. He previously worked at Creative Assembly, where he contributed to the creation of detailed and immersive characters for high-profile titles.",
-    sherifP2:
-      "With strong expertise in sculpting, modeling, and texturing, Sherif brings characters to life through precise craftsmanship and a deep understanding of form, anatomy, and design. His work combines artistic creativity with technical excellence to deliver visually compelling game experiences.",
-    sherifStats: {
-      experienceValue: "AAA",
-      experienceLabel: "Game Dev",
-      aaaValue: "Sculpt",
-      aaaLabel: "Modeling",
-      creativityValue: "Texture",
-      creativityLabel: "Detail",
-    },
-    abdulrahmanName: "Abdulrahman Alotaibi",
-    abdulrahmanRole: "Saudi Partner and Entrepreneur",
-    abdulrahmanLocation: "Riyadh, Saudi Arabia",
-    abdulrahmanP1:
-      "Abdulrahman Alotaibi is a Saudi partner and entrepreneur with extensive experience in business development and strategic growth. He leads our company’s growth initiatives and partnerships, turning opportunities into tangible successes through innovation and strategic planning.",
-    abdulrahmanP2:
-      "With his deep knowledge of the Saudi market and international networks, Abdulrahman helps expand the company’s reach and strengthen its presence in both local and global markets.",
-    stats: {
-      years: "Years Experience",
-      global: "Global Projects",
-      scaled: "Systems Scaled",
-      vision: "Creative Vision",
-      international: "International",
-      highPerf: "High Perf",
-      innovative: "Innovative",
-    },
-    showMore: "Show More",
-    connect: "Connect on LinkedIn",
-    viewCv: "View Full CV",
-  },
   contact: {
     headingTop: "HAVE A GAME",
     headingBottom: "TO BUILD?",
     intro:
-      "Tell us about your project. We work with companies and founders across Saudi Arabia, the UAE, Kuwait and Qatar, in Arabic or English.",
+      "Tell us about your project. We work with companies and founders in Arabic or English.",
     emailUs: "Email Us",
     linkedIn: "LinkedIn",
     followUs: "Follow Us",
     github: "GitHub",
     viewRepos: "View Repositories",
-      phoneKSA: "+966 55 119 4463",
-      phoneLabelKSA: "Call Us (KSA)",
-      form: {
+    phone: "+1 604 803 6135",
+    form: {
       name: "Name",
       email: "Email",
       details: "Project Details",
@@ -324,25 +217,25 @@ const en = {
   },
   map: {
     heading: "WHERE WE WORK",
-    subheading: "Serving Saudi Arabia, the UAE, Kuwait and Qatar from Riyadh, with engineering in Cologne.",
-    riyadh: "Riyadh, KSA",
-    cologne: "Cologne, Germany",
-    locationsLine: "Riyadh, KSA • Cologne, Germany",
+    subheading: "We are a Canadian company, registered in Vancouver, British Columbia. We have clients in Saudi Arabia.",
+    vancouver: "Vancouver, BC, Canada",
+    clients: "Clients in Saudi Arabia",
+    locationsLine: "Vancouver, British Columbia, Canada",
   },
   faq: {
     heading: "FAQ",
     subheading:
-      "Quick answers for companies looking for a game development studio in Saudi Arabia and the Gulf.",
+      "Quick answers for companies in Saudi Arabia and the Gulf looking for a game development studio.",
     items: {
       q1: {
-        question: "Are you a game development studio in Saudi Arabia?",
+        question: "Where is Dawaniyah Games based?",
         answer:
-          "Yes. Dawaniyah Games is a game development studio based in Riyadh, with an engineering team in Cologne, Germany. We work with clients across Saudi Arabia, the UAE, Kuwait and Qatar.",
+          "Dawaniyah Games is a Canadian company, registered in Vancouver, British Columbia. We have clients in Saudi Arabia.",
       },
       q2: {
-        question: "Can I hire you as a game developer in Riyadh?",
+        question: "Can I hire you for a project in Saudi Arabia?",
         answer:
-          "Yes. You can hire us for a full project, from concept to launch, or to strengthen your team with engineering, UI/UX, art or optimization.",
+          "Yes. We have clients in Saudi Arabia. You can hire us for a full project, from concept to launch, or to strengthen your team with engineering, UI/UX, art or optimization.",
       },
       q3: {
         question: "What engines and tech do you use?",
@@ -372,7 +265,7 @@ const en = {
       q8: {
         question: "Can you develop a custom game based on my idea?",
         answer:
-          "Yes. We build custom games from your idea, for clients in Saudi Arabia and across the Gulf.",
+          "Yes. We build custom games from your idea, including for clients in Saudi Arabia.",
       },
       q9: {
         question: "Do you offer post-launch support?",
@@ -388,7 +281,7 @@ const en = {
   },
   footer: {
     tagline:
-      "Games and tools for developers. Riyadh, Saudi Arabia.",
+      "Games and tools for developers. A Canadian studio.",
     rights: "© 2026 Dawaniyah Games. All rights reserved.",
   },
   whatsapp: {

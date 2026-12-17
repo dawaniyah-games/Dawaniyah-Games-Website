@@ -10,9 +10,9 @@ import ar from './src/app/i18n/locales/ar'
 import { buildStaticContent } from './scripts/static-seo-content'
 
 const AR_META = {
-  title: 'شركة تطوير ألعاب في السعودية والخليج | ديوانية الألعاب',
+  title: 'شركة تطوير ألعاب تخدم السعودية والخليج | ديوانية الألعاب',
   description:
-    'استوديو تطوير ألعاب في الرياض بمحركي Unity وUnreal، نخدم السعودية والإمارات والكويت وقطر. نطوّر ألعاب الجوال والكمبيوتر لعملائنا، وننشر أدوات مفتوحة المصدر لمطوري Unity.',
+    'استوديو ألعاب كندي في فانكوفر، ولدينا عملاء في السعودية. نطوّر ألعاب الجوال والكمبيوتر بمحركي Unity وUnreal، وننشر أدوات مفتوحة المصدر لمطوري Unity.',
 };
 
 function normalizeSiteUrl(value: string | undefined): string {
@@ -106,7 +106,7 @@ ${urlXml(baseLoc, '1.0', true)}${urlXml(arLoc, '0.9', true)}${urlXml(docsLoc, '0
       // language from the /ar/ path (see src/app/i18n).
       const indexPath = path.join(outDir, 'index.html');
       let arHtml = await fsp.readFile(indexPath, 'utf8');
-      const enTitle = 'Game Development Studio in Saudi Arabia &amp; the Gulf | Dawaniyah';
+      const enTitle = 'Game Development Studio for Saudi Arabia &amp; the Gulf | Dawaniyah';
       arHtml = arHtml
         .replace('<html lang="en">', '<html lang="ar" dir="rtl">')
         .replaceAll(enTitle, AR_META.title)

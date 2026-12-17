@@ -1,16 +1,17 @@
 # Dawaniyah Games Studio
 
-> Dawaniyah Games (ديوانية الألعاب) is a game development studio based in Riyadh, Saudi Arabia, serving clients in Saudi Arabia, the UAE, Kuwait and Qatar, with an engineering team in Cologne, Germany. It builds mobile, PC, console and VR games on Unity and Unreal Engine for clients, develops original games for Gulf players, and publishes open-source tools for Unity developers, starting with UI Framework for Unity.
+> Dawaniyah Games (ديوانية الألعاب) is a Canadian game development studio, registered in Vancouver, British Columbia. It has clients in Saudi Arabia. It builds mobile, PC, console and VR games on Unity and Unreal Engine for clients, develops original games for Gulf players, and publishes open-source tools for Unity developers, starting with UI Framework for Unity.
 
 ## Studio
 
-- [Home (English)](https://www.dawaniyahgames.com/): services, portfolio, team, FAQ, contact
-- [Home (Arabic)](https://www.dawaniyahgames.com/ar/): شركة تطوير ألعاب في السعودية والخليج
+- [Home (English)](https://www.dawaniyahgames.com/): services, portfolio, FAQ, contact
+- [Home (Arabic)](https://www.dawaniyahgames.com/ar/): شركة تطوير ألعاب كندية تخدم السعودية والخليج
 - Services: full-cycle game development, mobile game production (iOS and Android), game art and animation, game UI/UX design, LiveOps and support, performance optimization
 - Original games in development for Gulf players: Dendon Games (social board games) and Khuzama Games (puzzle and strategy)
 - Open-source tools: UI Framework for Unity
-- Founder and tech director: Mohamed Moghazi, game engineer with 15 years on large productions, including XCOM and Angry Birds Evolution (past roles)
-- Contact: info@dawaniyahgames.com, +966 55 119 4463 (Saudi Arabia)
+- Experience: the founder has 15 years on large productions, including XCOM and Angry Birds Evolution (past roles)
+- Location: Vancouver, British Columbia, Canada (the only office)
+- Contact: info@dawaniyahgames.com, +1 604 803 6135
 
 ## Unity tools
 

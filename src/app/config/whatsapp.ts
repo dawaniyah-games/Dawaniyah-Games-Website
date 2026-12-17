@@ -2,7 +2,7 @@
  * Central WhatsApp click-to-chat configuration.
  *
  * phoneNumber – E.164 format WITHOUT the leading '+'.
- * Saudi number +966 0551194463 → drop the leading local 0 → 966551194463
+ * Canadian number +1 604 803 6135 → 16048036135
  */
 export const WHATSAPP_CONFIG = {
   phoneNumber: '16048036135',
