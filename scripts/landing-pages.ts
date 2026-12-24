@@ -1,6 +1,7 @@
 // Renders the pages of scripts/landing-content.ts to plain HTML at build time (and in dev, see vite.config.ts).
 // They need no JavaScript, so a search engine always gets the full text.
 import { SITE_PAGES, sitePageLinks, type PageLang } from '../src/app/content/sitePages';
+import { SOCIAL_LINKS } from '../src/app/content/socialLinks';
 import { LANDING_PAGES, type Section } from './landing-content';
 
 export const BRAND_FILES = ['logo-mark.webp', 'logo-word-en.webp', 'logo-word-ar.webp'];
@@ -150,6 +151,8 @@ function renderPage(slug: string, lang: PageLang, base: string, siteUrl: string,
     .map((link) => `<li><a href="${link.href}">${link.label}</a></li>`)
     .join('');
 
+  const social = SOCIAL_LINKS.map(({ name, url: href }) => `<a href="${href}" rel="noopener" dir="ltr">${name}</a>`).join(' · ');
+
   const html = `<!DOCTYPE html>
 <html lang="${lang}" dir="${ui.dir}">
 <head>
@@ -193,6 +196,7 @@ ${body}
 <footer><div class="wrap"><h3>${ui.more}</h3>
 <ul>${links}<li><a href="${base}uiframework/">UI Framework</a></li></ul>
 <p>${ui.studio} · ${ui.place} · <a href="mailto:info@dawaniyahgames.com">info@dawaniyahgames.com</a> · <a href="tel:+16048036135" dir="ltr">+1 604 803 6135</a></p>
+<p>${social}</p>
 </div></footer>
 </body>
 </html>
