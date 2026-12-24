@@ -7,7 +7,8 @@
 - [Home (English)](https://www.dawaniyahgames.com/): services, portfolio, FAQ, contact
 - [Home (Arabic)](https://www.dawaniyahgames.com/ar/): شركة تطوير ألعاب كندية تخدم السعودية والخليج
 - Services: full-cycle game development, mobile game production (iOS and Android), game art and animation, game UI/UX design, LiveOps and support, performance optimization
-- Original games in development for Gulf players: Dendon Games (social board games) and Khuzama Games (puzzle and strategy)
+- Own games and apps: Rescudoku (logic puzzle about rescuing forest animals, coming soon), Dream Home (board games and home renovation, coming soon) and [Murelle](https://murelle.app/) (wall art in AR, live on the web)
+- Client work: DenDon (online Ludo and voice rooms, coming soon) and Khuzama (Jackaroo and billiards, in development), both for clients in Saudi Arabia
 - Open-source tools: UI Framework for Unity
 - Experience: the founder has 15 years on large productions, including XCOM and Angry Birds Evolution (past roles)
 - Location: Vancouver, British Columbia, Canada (the only office)
