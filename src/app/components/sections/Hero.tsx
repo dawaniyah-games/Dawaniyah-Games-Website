@@ -28,7 +28,9 @@ export function Hero() {
             <div className="lg:w-[min(41.67vw,600px)]">
               <h1 className="t-display t-upper">
                 <span className="sr-only">
-                  Dawaniyah Games (ديوانية الألعاب): Canadian game development studio in Vancouver, BC, with clients in Saudi Arabia.
+                  {rtl
+                    ? 'ديوانية الألعاب: شركة تطوير ألعاب كندية في فانكوفر، ولدينا عملاء في السعودية.'
+                    : 'Dawaniyah Games: Canadian game development company in Vancouver, BC, with clients in Saudi Arabia.'}
                 </span>
                 <HeadlineLine text={t('hero.titleTop')} rtl={rtl} />
                 <HeadlineLine text={t('hero.titleBottom')} rtl={rtl} />

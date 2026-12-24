@@ -1,6 +1,5 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ensureLanguageResources } from '../../i18n';
 
 import {
   DropdownMenu,
@@ -38,7 +37,7 @@ export function LanguageSwitcher() {
           <DropdownMenuItem
             key={lang.code}
             onSelect={() =>
-              void ensureLanguageResources(lang.code).then(() => i18n.changeLanguage(lang.code))
+              void i18n.changeLanguage(lang.code)
             }
             className="cursor-pointer focus:bg-night/8"
           >

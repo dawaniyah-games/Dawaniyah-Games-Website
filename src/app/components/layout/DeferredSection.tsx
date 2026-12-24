@@ -1,4 +1,5 @@
 import React from 'react';
+import { ErrorBoundary } from './ErrorBoundary';
 import { onMountAll, registerSectionPreloader, unregisterSectionPreloader } from '../../utils/sectionPreload';
 
 type LazyComponentWithPreload<T extends React.ComponentType<any>> = React.LazyExoticComponent<T> & {
@@ -20,14 +21,15 @@ export function DeferredSection<T extends React.ComponentType<any>>({
   fallback = null,
 }: {
   anchorId?: string;
-  component: LazyComponentWithPreload<T>;
+  component: LazyComponentWithPreload<T> | T;
   rootMargin?: string;
   fallback?: React.ReactNode;
 }) {
   const wrapperRef = React.useRef<HTMLDivElement | null>(null);
   const [shouldRender, setShouldRender] = React.useState(false);
 
-  const preload = React.useCallback(() => Component.preload?.(), [Component]);
+  // A failed preload is not an error: rendering the section asks for the file again.
+  const preload = React.useCallback(() => (Component as { preload?: () => Promise<unknown> }).preload?.().catch(() => {}), [Component]);
 
   React.useEffect(() => {
     if (!anchorId) return;
@@ -77,9 +79,11 @@ export function DeferredSection<T extends React.ComponentType<any>>({
   return (
     <div id={anchorId} ref={wrapperRef}>
       {shouldRender ? (
-        <React.Suspense fallback={fallback}>
-          <Component />
-        </React.Suspense>
+        <ErrorBoundary>
+          <React.Suspense fallback={fallback}>
+            <Component />
+          </React.Suspense>
+        </ErrorBoundary>
       ) : (
         fallback
       )}

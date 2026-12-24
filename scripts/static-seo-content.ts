@@ -5,6 +5,8 @@
 // The copy comes from the same locale files the app renders, so it always matches the page.
 // React's createRoot().render() replaces this markup as soon as the app starts.
 
+import { sitePageLinks } from '../src/app/content/sitePages';
+
 type Locale = Record<string, any>;
 
 function esc(value: unknown): string {
@@ -40,17 +42,18 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
   const faqs = Object.values<any>(t.faq?.items ?? {});
   const reasons = Object.values<any>(t.why?.reasons ?? {});
   const projects = Object.values<any>(t.portfolio?.projects ?? {});
+  const home = lang === 'en' ? base : `${base}ar/`;
   const otherLangHref = lang === 'en' ? `${base}ar/` : base;
 
   return `
 <div id="seo-static" style="max-width:960px;margin:0 auto;padding:32px 20px;color:#fff;background:#100425;font-family:Inter,system-ui,sans-serif;line-height:1.6">
   <header>
     <nav aria-label="Main">
-      <a href="${base}#services" style="color:#fff">${esc(t.nav?.services)}</a> ·
-      <a href="${base}#portfolio" style="color:#fff">${esc(t.nav?.portfolio)}</a> ·
+      <a href="${home}#services" style="color:#fff">${esc(t.nav?.services)}</a> ·
+      <a href="${home}#portfolio" style="color:#fff">${esc(t.nav?.portfolio)}</a> ·
       <a href="${base}uiframework/" style="color:#fff">UI Framework</a> ·
-      <a href="${base}#about" style="color:#fff">${esc(t.nav?.about)}</a> ·
-      <a href="${base}#contact" style="color:#fff">${esc(t.nav?.contact)}</a> ·
+      <a href="${home}#about" style="color:#fff">${esc(t.nav?.about)}</a> ·
+      <a href="${home}#contact" style="color:#fff">${esc(t.nav?.contact)}</a> ·
       <a href="${otherLangHref}" hreflang="${lang === 'en' ? 'ar' : 'en'}" style="color:#fff">${ui.langLink}</a>
     </nav>
     <h1>${esc(t.hero?.descriptionLine1)}</h1>
@@ -80,6 +83,7 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
     ${faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('\n    ')}
   </section>
   <footer>
+    <ul>${sitePageLinks(lang, base).map((p) => `<li><a href="${p.href}" style="color:#fff">${esc(p.label)}</a></li>`).join('')}</ul>
     <p>${esc(t.map?.locationsLine)} · <a href="mailto:info@dawaniyahgames.com" style="color:#fff">info@dawaniyahgames.com</a> · ${esc(t.contact?.phone)}</p>
   </footer>
 </div>`;

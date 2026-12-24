@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PixelTwinkle } from '../brand/PixelTwinkle';
 import { EmblemLockup } from '../brand/EmblemLockup';
+import { sitePageLinks } from '../../content/sitePages';
 
 const LINKS = [
   { key: 'nav.home', href: '#hero' },
@@ -11,7 +12,14 @@ const LINKS = [
 ];
 
 export function Footer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isArabic = i18n.language?.startsWith('ar');
+  const base = import.meta.env.BASE_URL;
+  // Real links: search engines find the other pages and the other language through them.
+  const pages = [
+    ...sitePageLinks(isArabic ? 'ar' : 'en', base),
+    { slug: 'other-language', label: isArabic ? 'English' : 'العربية', href: isArabic ? base : `${base}ar/` },
+  ];
 
   return (
     <footer className="relative overflow-hidden bg-night text-white">
@@ -20,7 +28,17 @@ export function Footer() {
       <div className="page-gutter relative pt-[72px] pb-[88px]">
         <EmblemLockup className="w-[min(100%,630px)] mx-auto" />
 
-        <div className="border-t border-[rgb(255_248_239_/_0.15)] mt-16 lg:mt-24 pt-9 flex flex-col md:flex-row md:justify-between gap-8">
+        <ul className="border-t border-[rgb(255_248_239_/_0.15)] mt-16 lg:mt-24 pt-7 pb-7 flex flex-wrap gap-x-7 gap-y-1">
+          {pages.map(({ slug, label, href }) => (
+            <li key={slug}>
+              <a href={href} className="t-nav inline-block py-2 hover:text-saffron transition-colors">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="border-t border-[rgb(255_248_239_/_0.15)] pt-9 flex flex-col md:flex-row md:justify-between gap-8">
           <div>
             <p className="t-body opacity-75">{t('footer.tagline')}</p>
             <p className="t-eyebrow t-upper text-saffron mt-4">{t('map.locationsLine')}</p>

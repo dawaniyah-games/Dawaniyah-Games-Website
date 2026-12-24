@@ -8,12 +8,29 @@ import { imagetools } from 'vite-imagetools'
 import en from './src/app/i18n/locales/en'
 import ar from './src/app/i18n/locales/ar'
 import { buildStaticContent } from './scripts/static-seo-content'
+import { BRAND_FILES, jsonLd, renderLandingPages } from './scripts/landing-pages'
+import { LANDING_PAGES } from './scripts/landing-content'
+import { SITE_PAGES } from './src/app/content/sitePages'
 
 const AR_META = {
   title: 'شركة تطوير ألعاب تخدم السعودية والخليج | ديوانية الألعاب',
   description:
     'استوديو ألعاب كندي في فانكوفر، ولدينا عملاء في السعودية. نطوّر ألعاب الجوال والكمبيوتر بمحركي Unity وUnreal، وننشر أدوات مفتوحة المصدر لمطوري Unity.',
 };
+
+const BRAND_DIR = path.resolve(__dirname, 'src/assets/brand');
+
+function buildFaqJsonLd(locale: typeof en): string {
+  return jsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: Object.values(locale.faq.items).map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  });
+}
 
 function normalizeSiteUrl(value: string | undefined): string {
   const raw = (value || '').trim();
@@ -39,7 +56,9 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
     },
     transformIndexHtml(html) {
       const base = resolved.base || '/';
-      return html.replace('<div id="root"></div>', `<div id="root">${buildStaticContent(en, 'en', base)}</div>`);
+      return html
+        .replace('<div id="root"></div>', () => `<div id="root">${buildStaticContent(en, 'en', base)}</div>`)
+        .replace('<!--faq-jsonld-->', () => buildFaqJsonLd(en));
     },
     async closeBundle() {
       const outDir = path.resolve(resolved.root, resolved.build.outDir);
@@ -60,24 +79,30 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
       ];
       await fsp.writeFile(path.join(outDir, 'robots.txt'), robotsLines.join('\n'), 'utf8');
 
-      // sitemap.xml: English home, Arabic home (/ar/), UI Framework docs.
-      // Language versions are real paths now; the old ?lang= URLs are not listed.
-      const now = new Date().toISOString();
+      // sitemap.xml: the home page and the landing pages in both languages, then the UI Framework docs.
+      // lastmod is only given where the date is real; search engines ignore it once it proves wrong.
       const baseLoc = siteBaseUrl || base || '/';
-      const arLoc = siteBaseUrl ? new URL('ar/', siteBaseUrl).toString() : `${base}ar/`;
-      const docsLoc = siteBaseUrl ? new URL('uiframework/', siteBaseUrl).toString() : `${base}uiframework/`;
+      const arLoc = `${baseLoc}ar/`;
+      const docsLoc = `${baseLoc}uiframework/`;
 
-      const alternatesXml =
-        `    <xhtml:link rel="alternate" hreflang="en" href="${baseLoc}" />\n` +
-        `    <xhtml:link rel="alternate" hreflang="ar" href="${arLoc}" />\n` +
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${baseLoc}" />\n`;
-
-      const urlXml = (loc: string, priority: string, alternates: boolean) => `  <url>\n` +
-        `    <loc>${loc}</loc>\n` +
-        (alternates ? alternatesXml : '') +
-        `    <lastmod>${now}</lastmod>\n` +
-        `    <priority>${priority}</priority>\n` +
+      const urlXml = (loc: string, lastmod?: string, alternates?: { en: string; ar: string }) =>
+        `  <url>\n    <loc>${loc}</loc>\n` +
+        (alternates
+          ? `    <xhtml:link rel="alternate" hreflang="en" href="${alternates.en}" />\n` +
+            `    <xhtml:link rel="alternate" hreflang="ar" href="${alternates.ar}" />\n` +
+            `    <xhtml:link rel="alternate" hreflang="x-default" href="${alternates.en}" />\n`
+          : '') +
+        (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : '') +
         `  </url>\n`;
+
+      const homeAlternates = { en: baseLoc, ar: arLoc };
+      const landingXml = SITE_PAGES.map(({ slug, ar: hasArabic }) => {
+        const alternates = { en: `${baseLoc}${slug}/`, ar: `${arLoc}${slug}/` };
+        const { updated } = LANDING_PAGES[slug];
+        return hasArabic
+          ? urlXml(alternates.en, updated, alternates) + urlXml(alternates.ar, updated, alternates)
+          : urlXml(alternates.en, updated);
+      }).join('');
 
       // UI Framework docs sub-pages, one folder per tab (written by scripts/split-uiframework-docs.mjs).
       const docsDir = path.join(outDir, 'uiframework');
@@ -88,7 +113,7 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
         for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
           if (!d.isDirectory() || d.name === 'images') continue;
           const childRel = `${rel}${d.name}/`;
-          if (fs.existsSync(path.join(dir, d.name, 'index.html'))) docsPageLocs.push(new URL(childRel, docsLoc).toString());
+          if (fs.existsSync(path.join(dir, d.name, 'index.html'))) docsPageLocs.push(docsLoc + childRel);
           walkDocs(path.join(dir, d.name), childRel);
         }
       };
@@ -97,7 +122,7 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
 
       const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urlXml(baseLoc, '1.0', true)}${urlXml(arLoc, '0.9', true)}${urlXml(docsLoc, '0.9', false)}${docsPageLocs.map((loc) => urlXml(loc, '0.8', false)).join('')}</urlset>
+${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlternates)}${landingXml}${urlXml(docsLoc)}${docsPageLocs.map((loc) => urlXml(loc)).join('')}</urlset>
 `;
       await fsp.writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
@@ -106,7 +131,9 @@ ${urlXml(baseLoc, '1.0', true)}${urlXml(arLoc, '0.9', true)}${urlXml(docsLoc, '0
       // language from the /ar/ path (see src/app/i18n).
       const indexPath = path.join(outDir, 'index.html');
       let arHtml = await fsp.readFile(indexPath, 'utf8');
-      const enTitle = 'Game Development Studio for Saudi Arabia &amp; the Gulf | Dawaniyah';
+      const enHtml = arHtml;
+      const enTitle = arHtml.match(/<title>(.*?)<\/title>/)?.[1];
+      if (!enTitle) throw new Error('index.html has no <title>');
       arHtml = arHtml
         .replace('<html lang="en">', '<html lang="ar" dir="rtl">')
         .replaceAll(enTitle, AR_META.title)
@@ -118,9 +145,21 @@ ${urlXml(baseLoc, '1.0', true)}${urlXml(arLoc, '0.9', true)}${urlXml(docsLoc, '0
         .replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="ar_SA" />')
         .replace('<meta property="og:locale:alternate" content="ar_SA" />', '<meta property="og:locale:alternate" content="en_US" />');
       const enStatic = buildStaticContent(en, 'en', base);
-      arHtml = arHtml.replace(enStatic, buildStaticContent(ar, 'ar', base));
+      arHtml = arHtml
+        .replace(enStatic, () => buildStaticContent(ar, 'ar', base))
+        .replace(buildFaqJsonLd(en), () => buildFaqJsonLd(ar));
       await fsp.mkdir(path.join(outDir, 'ar'), { recursive: true });
       await fsp.writeFile(path.join(outDir, 'ar', 'index.html'), arHtml, 'utf8');
+
+      // Landing pages, with the same analytics tags as the home page.
+      const gtm = enHtml.match(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/)?.[0] ?? '';
+      const ga = enHtml.match(/<!-- Google Analytics -->(?:\s*<script[\s\S]*?<\/script>){2}/)?.[0] ?? '';
+      for (const page of renderLandingPages(base, baseLoc, `${gtm}\n${ga}`)) {
+        await fsp.mkdir(path.join(outDir, page.path), { recursive: true });
+        await fsp.writeFile(path.join(outDir, page.path, 'index.html'), page.html, 'utf8');
+      }
+      await fsp.mkdir(path.join(outDir, 'brand'), { recursive: true });
+      for (const file of BRAND_FILES) await fsp.copyFile(path.join(BRAND_DIR, file), path.join(outDir, 'brand', file));
 
       // Copy OG/favicons into dist root so meta tags resolve at %BASE_URL%...
       const srcLogo = path.resolve(resolved.root, 'src/assets/logo-icon.png');
@@ -160,6 +199,30 @@ function uiFrameworkDocsDevPlugin(): Plugin {
   };
 }
 
+// Dev only: the landing pages exist only after a build, so render them on request.
+function landingPagesDevPlugin(): Plugin {
+  return {
+    name: 'landing-pages-dev',
+    apply: 'serve',
+    configureServer(server) {
+      const { base } = server.config;
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url || '').split('?')[0];
+        const brandFile = BRAND_FILES.find((file) => pathname === `${base}brand/${file}`);
+        if (brandFile) {
+          res.setHeader('Content-Type', 'image/webp');
+          res.end(fs.readFileSync(path.join(BRAND_DIR, brandFile)));
+          return;
+        }
+        const page = renderLandingPages(base, base).find((p) => pathname === base + p.path);
+        if (!page) return next();
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end(page.html);
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   // Load env from .env files so plugins can access VITE_SITE_URL during build.
   // Use prefix '' to load all keys (we only consume VITE_* keys).
@@ -192,6 +255,7 @@ export default defineConfig(({ mode }) => {
     tailwindcss(),
     buildSeoFilesPlugin(env),
     uiFrameworkDocsDevPlugin(),
+    landingPagesDevPlugin(),
     ],
     resolve: {
       alias: {

@@ -7,7 +7,23 @@
 
     <!-- Browsers that run JavaScript go straight to the app; the crawlable copy in #root is only for
          crawlers and readers without JavaScript (see scripts/static-seo-content.ts). -->
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+      (function (root) {
+        // Old ?lang= links: each language has its own address now (/ and /ar/).
+        var url = new URL(location.href), lang = url.searchParams.get('lang');
+        if (lang) {
+          var ar = lang.toLowerCase().indexOf('ar') === 0, isAr = /\/ar\/(index\.html)?$/.test(url.pathname);
+          url.searchParams.delete('lang');
+          if (ar !== isAr) url.pathname = ar ? '%BASE_URL%ar/' : '%BASE_URL%';
+          location.replace(url.href);
+        }
+        // If the app cannot load, show the plain copy instead of an empty page.
+        var showPlain = function () { root.classList.remove('js'); };
+        root.classList.add('js');
+        addEventListener('error', function (e) { if (e.target && e.target.type === 'module') showPlain(); }, true);
+        setTimeout(showPlain, 10000); // does nothing once the app has replaced the copy
+      })(document.documentElement);
+    </script>
     <style>.js #seo-static { display: none; } html, body { background: #2B1B4D; }</style>
 
     <!-- Google Tag Manager -->
@@ -20,10 +36,10 @@
     </script>
     <!-- End Google Tag Manager -->
 
-    <title>Game Development Studio for Saudi Arabia &amp; the Gulf | Dawaniyah</title>
+    <title>Game Development Company: Unity &amp; Unreal | Dawaniyah Games</title>
     <meta
       name="description"
-      content="Canadian game studio in Vancouver, BC, with clients in Saudi Arabia. We build mobile and PC games on Unity and Unreal, and open-source tools for Unity developers."
+      content="Canadian game development company in Vancouver with clients in Saudi Arabia. Mobile and PC games on Unity and Unreal for the Gulf, the USA and Canada."
     />
     <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#2B1B4D" />
@@ -82,11 +98,11 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Dawaniyah Games Studio" />
-    <meta property="og:title" content="Game Development Studio for Saudi Arabia &amp; the Gulf | Dawaniyah" />
+    <meta property="og:site_name" content="Dawaniyah Games" />
+    <meta property="og:title" content="Game Development Company: Unity &amp; Unreal | Dawaniyah Games" />
     <meta
       property="og:description"
-      content="Canadian game studio in Vancouver, BC, with clients in Saudi Arabia. We build mobile and PC games on Unity and Unreal, and open-source tools for Unity developers."
+      content="Canadian game development company in Vancouver with clients in Saudi Arabia. Mobile and PC games on Unity and Unreal for the Gulf, the USA and Canada."
     />
     <meta property="og:url" content="%VITE_SITE_URL%%BASE_URL%" />
     <meta property="og:image" content="%VITE_SITE_URL%%BASE_URL%og-image.png?v=3" />
@@ -98,10 +114,10 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Game Development Studio for Saudi Arabia &amp; the Gulf | Dawaniyah" />
+    <meta name="twitter:title" content="Game Development Company: Unity &amp; Unreal | Dawaniyah Games" />
     <meta
       name="twitter:description"
-      content="Canadian game studio in Vancouver, BC, with clients in Saudi Arabia. We build mobile and PC games on Unity and Unreal, and open-source tools for Unity developers."
+      content="Canadian game development company in Vancouver with clients in Saudi Arabia. Mobile and PC games on Unity and Unreal for the Gulf, the USA and Canada."
     />
     <meta name="twitter:image" content="%VITE_SITE_URL%%BASE_URL%og-image.png?v=3" />
 
@@ -110,8 +126,10 @@
       {
         "@context": "https://schema.org",
         "@type": ["Organization", "ProfessionalService"],
-        "name": "Dawaniyah Games Studio",
-        "alternateName": ["Dawaniyah Games", "ديوانية الألعاب"],
+        "@id": "%VITE_SITE_URL%%BASE_URL%#organization",
+        "name": "Dawaniyah Games",
+        "alternateName": ["Dawaniyah Games Studio", "ديوانية الألعاب"],
+        "image": "%VITE_SITE_URL%%BASE_URL%og-image.png?v=3",
         "url": "%VITE_SITE_URL%%BASE_URL%",
         "logo": "%VITE_SITE_URL%%BASE_URL%logo-icon.png?v=2",
         "telephone": "+1 604 803 6135",
@@ -134,7 +152,7 @@
           "Console games",
           "VR games"
         ],
-        "areaServed": ["SA", "AE", "KW", "QA"],
+        "areaServed": ["SA", "AE", "KW", "QA", "BH", "OM", "US", "CA"],
         "subjectOf": {
           "@type": "SoftwareApplication",
           "name": "UI Framework for Unity",
@@ -162,76 +180,16 @@
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Dawaniyah Games Studio",
+        "name": "Dawaniyah Games",
+        "alternateName": "ديوانية الألعاب",
+        "publisher": { "@id": "%VITE_SITE_URL%%BASE_URL%#organization" },
         "url": "%VITE_SITE_URL%%BASE_URL%",
         "inLanguage": ["en", "ar"]
       }
     </script>
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Where is Dawaniyah Games based?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Dawaniyah Games is a Canadian company, registered in Vancouver, British Columbia. We have clients in Saudi Arabia."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I hire you for a project in Saudi Arabia?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We have clients in Saudi Arabia. You can hire us for a full project, from concept to launch, or to strengthen your team with engineering, UI/UX, art or optimization."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "أين مقر ديوانية الألعاب؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "ديوانية الألعاب شركة كندية مسجلة في فانكوفر، مقاطعة بريتيش كولومبيا. لدينا عملاء في السعودية."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل يمكن التعاقد معكم لمشروع في السعودية؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم، ولدينا عملاء في السعودية. نقدم تطويرًا متكاملًا أو دعم فريق متخصص (برمجة، UI/UX، فن وتحريك، تحسين أداء). شاركنا نطاق المشروع والمنصات المستهدفة."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تطوّرون ألعابًا لعملاء في السعودية؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم — دِيوَانِيَّةُ الأَلْعَابِ شركة كندية لديها عملاء في السعودية، ونقدم تطوير ألعاب متكامل للموبايل والكمبيوتر والكونسول والواقع الافتراضي، بالإضافة إلى UI/UX والفن والتحريك وتحسين الأداء."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تقدمون خدمات تصميم الألعاب لعملاء في السعودية؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم — نقدم خدمات تصميم الألعاب لعملائنا في السعودية، بما في ذلك تصميم الميكانيكيات، وتجربة المستخدم، والواجهات (UI/UX)، وبناء نماذج أولية قابلة للاختبار ثم تطويرها حتى الإطلاق."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل أنتم شركة تطوير ألعاب؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم — دِيوَانِيَّةُ الأَلْعَابِ شركة تطوير ألعاب مقرّها فانكوفر (كندا)، ونساعدك في تصميم وتطوير الألعاب من الفكرة إلى الإطلاق على الموبايل والكمبيوتر والكونسول والواقع الافتراضي."
-            }
-          }
-        ]
-      }
-    </script>
+    <!-- The FAQ data is added at build time from the locale files, so it always matches the page. -->
+    <!--faq-jsonld-->
   </head>
 
   <body>

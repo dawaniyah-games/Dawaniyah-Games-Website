@@ -8,31 +8,23 @@ import { Hero } from './components/sections/Hero';
 import { Story } from './components/sections/Story';
 import { Tools } from './components/sections/Tools';
 import { Portfolio } from './components/sections/Portfolio';
+// In the main bundle: these hold the text and links that search engines need, and they are small.
+import { Technologies } from './components/sections/Technologies';
+import { FAQ } from './components/sections/FAQ';
+import { Map } from './components/sections/Map';
+import { Footer } from './components/layout/Footer';
 import { DeferredSection, lazyWithPreload } from './components/layout/DeferredSection';
 import { Toaster } from './components/ui/sonner';
 import { WhatsAppButton } from './components/ui/WhatsAppButton';
 
-const Technologies = lazyWithPreload(() =>
-  import('./components/sections/Technologies').then((m) => ({ default: m.Technologies })),
-);
 const Contact = lazyWithPreload(() =>
   import('./components/sections/Contact').then((m) => ({ default: m.Contact })),
 );
-const FAQ = lazyWithPreload(() =>
-  import('./components/sections/FAQ').then((m) => ({ default: m.FAQ })),
-);
-const Map = lazyWithPreload(() =>
-  import('./components/sections/Map').then((m) => ({ default: m.Map })),
-);
-const Footer = lazyWithPreload(() =>
-  import('./components/layout/Footer').then((m) => ({ default: m.Footer })),
-);
-
 const SEO_COPY = {
   en: {
-    title: 'Game Development Studio for Saudi Arabia & the Gulf | Dawaniyah',
+    title: 'Game Development Company: Unity & Unreal | Dawaniyah Games',
     description:
-      'Canadian game studio in Vancouver, BC, with clients in Saudi Arabia. We build mobile and PC games on Unity and Unreal, and open-source tools for Unity developers.',
+      'Canadian game development company in Vancouver with clients in Saudi Arabia. Mobile and PC games on Unity and Unreal for the Gulf, the USA and Canada.',
   },
   ar: {
     title: 'شركة تطوير ألعاب تخدم السعودية والخليج | ديوانية الألعاب',
@@ -79,15 +71,10 @@ function buildCanonicalUrl(isArabic: boolean): string {
 export default function App() {
   const { i18n } = useTranslation();
 
-  // Eagerly preload all sections directly reachable from the navbar so they
-  // are ready before the user clicks a nav link (avoids empty-page-on-scroll).
+  // Fetch the contact form early so it is ready before the visitor clicks a nav link.
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      Contact.preload?.();
-      Technologies.preload?.();
-      FAQ.preload?.();
-      Map.preload?.();
-      Footer.preload?.();
+      Contact.preload?.().catch(() => {}); // rendering the section asks for it again
     }, 1500);
     return () => window.clearTimeout(timer);
   }, []);
