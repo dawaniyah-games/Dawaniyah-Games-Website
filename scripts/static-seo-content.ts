@@ -6,6 +6,7 @@
 // React's createRoot().render() replaces this markup as soon as the app starts.
 
 import { sitePageLinks } from '../src/app/content/sitePages';
+import { SOCIAL_LINKS } from '../src/app/content/socialLinks';
 
 type Locale = Record<string, any>;
 
@@ -85,6 +86,7 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
   <footer>
     <ul>${sitePageLinks(lang, base).map((p) => `<li><a href="${p.href}" style="color:#fff">${esc(p.label)}</a></li>`).join('')}</ul>
     <p>${esc(t.map?.locationsLine)} · <a href="mailto:info@dawaniyahgames.com" style="color:#fff">info@dawaniyahgames.com</a> · ${esc(t.contact?.phone)}</p>
+    <p>${SOCIAL_LINKS.map(({ name, url }) => `<a href="${url}" style="color:#fff">${name}</a>`).join(' · ')}</p>
   </footer>
 </div>`;
 }

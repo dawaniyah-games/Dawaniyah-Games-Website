@@ -1,8 +1,17 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { TbBrandGithub, TbBrandLinkedin, TbBrandTiktok, TbBrandYoutube } from 'react-icons/tb';
 import { PixelTwinkle } from '../brand/PixelTwinkle';
 import { EmblemLockup } from '../brand/EmblemLockup';
 import { sitePageLinks } from '../../content/sitePages';
+import { SOCIAL_LINKS } from '../../content/socialLinks';
+
+const SOCIAL_ICONS = {
+  linkedin: TbBrandLinkedin,
+  youtube: TbBrandYoutube,
+  tiktok: TbBrandTiktok,
+  github: TbBrandGithub,
+};
 
 const LINKS = [
   { key: 'nav.home', href: '#hero' },
@@ -42,6 +51,25 @@ export function Footer() {
           <div>
             <p className="t-body opacity-75">{t('footer.tagline')}</p>
             <p className="t-eyebrow t-upper text-saffron mt-4">{t('map.locationsLine')}</p>
+            <ul className="flex flex-wrap gap-3 mt-6">
+              {SOCIAL_LINKS.map(({ id, name, url }) => {
+                const Icon = SOCIAL_ICONS[id];
+                return (
+                  <li key={id}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={name}
+                      title={name}
+                      className="grid place-items-center size-12 rounded-[14px] bg-white/7 hover:bg-saffron hover:text-night transition-colors"
+                    >
+                      <Icon size={24} aria-hidden />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           <div className="md:text-end">

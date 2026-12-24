@@ -11,12 +11,15 @@ import { buildStaticContent } from './scripts/static-seo-content'
 import { BRAND_FILES, jsonLd, renderLandingPages } from './scripts/landing-pages'
 import { LANDING_PAGES } from './scripts/landing-content'
 import { SITE_PAGES } from './src/app/content/sitePages'
+import { SOCIAL_LINKS } from './src/app/content/socialLinks'
 
 const AR_META = {
   title: 'شركة تطوير ألعاب تخدم السعودية والخليج | ديوانية الألعاب',
   description:
     'استوديو ألعاب كندي في فانكوفر، ولدينا عملاء في السعودية. نطوّر ألعاب الجوال والكمبيوتر بمحركي Unity وUnreal، وننشر أدوات مفتوحة المصدر لمطوري Unity.',
 };
+
+const SAME_AS = [...SOCIAL_LINKS.map(({ url }) => url), 'https://github.com/dawaniyah-games/UiFramework'];
 
 const BRAND_DIR = path.resolve(__dirname, 'src/assets/brand');
 
@@ -58,6 +61,7 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
       const base = resolved.base || '/';
       return html
         .replace('<div id="root"></div>', () => `<div id="root">${buildStaticContent(en, 'en', base)}</div>`)
+        .replace('"sameAs": "social-links"', () => `"sameAs": ${JSON.stringify(SAME_AS)}`)
         .replace('<!--faq-jsonld-->', () => buildFaqJsonLd(en));
     },
     async closeBundle() {
