@@ -19,7 +19,7 @@ const AR_META = {
     'استوديو ألعاب كندي في فانكوفر، ولدينا عملاء في السعودية. نطوّر ألعاب الجوال والكمبيوتر بمحركي Unity وUnreal، وننشر أدوات مفتوحة المصدر لمطوري Unity.',
 };
 
-const SAME_AS = [...SOCIAL_LINKS.map(({ url }) => url), 'https://github.com/dawaniyah-games/UiFramework'];
+const SAME_AS = [...SOCIAL_LINKS.filter(({ personal }) => !personal).map(({ url }) => url), 'https://github.com/dawaniyah-games/UiFramework'];
 
 const BRAND_DIR = path.resolve(__dirname, 'src/assets/brand');
 
