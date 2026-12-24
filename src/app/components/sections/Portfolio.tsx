@@ -14,7 +14,7 @@ const SECTIONS = PROJECT_GROUPS.flatMap(({ key, projects }) =>
 function ProjectLinks({ project }: { project: Project }) {
   const { t } = useTranslation();
   const stores = Object.entries(project.stores ?? {}) as [StoreId, string | null][];
-  if (!project.website && !project.wiki && !stores.length) return null;
+  if (!project.website && !project.wiki && !project.tiktok && !stores.length) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-3 mt-7">
@@ -26,6 +26,11 @@ function ProjectLinks({ project }: { project: Project }) {
       {project.wiki && (
         <a href={project.wiki} className="btn btn-night t-button">
           {t('portfolio.actions.openWiki')}
+        </a>
+      )}
+      {project.tiktok && (
+        <a href={project.tiktok} target="_blank" rel="noopener" className="btn btn-outline t-button">
+          <bdi>TikTok</bdi>
         </a>
       )}
       {stores.map(([store, url]) =>

@@ -15,6 +15,8 @@ export interface Project {
   video: { en: string; ar: string };
   website?: string;
   wiki?: string;
+  /** The game's own account. The studio's accounts are in the footer. */
+  tiktok?: string;
   /** A null link shows the store as "soon" and is not clickable. Fill it in once the listing is public. */
   stores?: Record<StoreId, string | null>;
 }
@@ -27,6 +29,7 @@ const OWN: Project[] = [
     id: 'murelle',
     video: { en: 'murelle', ar: 'murelle' },
     website: 'https://murelle.app/',
+    tiktok: 'https://www.tiktok.com/@murelle.app',
     // Not public yet (both returned "not found" on 2026-12-23). When they are:
     // https://apps.apple.com/app/id6848308315
     // https://play.google.com/store/apps/details?id=com.dawaniyahgames.murelle
