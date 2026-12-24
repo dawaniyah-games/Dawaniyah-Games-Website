@@ -14,7 +14,7 @@ import { SITE_PAGES } from './src/app/content/sitePages'
 import { SOCIAL_LINKS } from './src/app/content/socialLinks'
 
 const AR_META = {
-  title: 'شركة تطوير ألعاب تخدم السعودية والخليج | ديوانية الألعاب',
+  title: 'شركة تطوير ألعاب تخدم السعودية والإمارات والخليج | ديوانية الألعاب',
   description:
     'استوديو ألعاب كندي في فانكوفر، ولدينا عملاء في السعودية. نطوّر ألعاب الجوال والكمبيوتر بمحركي Unity وUnreal، وننشر أدوات مفتوحة المصدر لمطوري Unity.',
 };

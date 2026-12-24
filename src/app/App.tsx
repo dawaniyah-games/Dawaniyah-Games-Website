@@ -24,10 +24,10 @@ const SEO_COPY = {
   en: {
     title: 'Game Development Company: Unity & Unreal | Dawaniyah Games',
     description:
-      'Canadian game development company in Vancouver with clients in Saudi Arabia. Mobile and PC games on Unity and Unreal for the Gulf, the USA and Canada.',
+      'Canadian game development company in Vancouver, BC. We build mobile and PC games on Unity and Unreal for Saudi Arabia, the UAE and the Gulf.',
   },
   ar: {
-    title: 'شركة تطوير ألعاب تخدم السعودية والخليج | ديوانية الألعاب',
+    title: 'شركة تطوير ألعاب تخدم السعودية والإمارات والخليج | ديوانية الألعاب',
     description:
       'استوديو ألعاب كندي في فانكوفر، ولدينا عملاء في السعودية. نطوّر ألعاب الجوال والكمبيوتر بمحركي Unity وUnreal، وننشر أدوات مفتوحة المصدر لمطوري Unity.',
   },

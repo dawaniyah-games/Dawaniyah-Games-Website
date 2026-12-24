@@ -10,8 +10,8 @@
 - [Unity game development](https://www.dawaniyahgames.com/unity-game-development/)
 - [Game design](https://www.dawaniyahgames.com/game-design/)
 - [Game development for Saudi Arabia](https://www.dawaniyahgames.com/saudi-arabia/)
-- [Game development for the UAE, Kuwait, Qatar and the Gulf](https://www.dawaniyahgames.com/gulf/)
-- [Game development for US companies](https://www.dawaniyahgames.com/usa/)
+- [Game development for Kuwait, Qatar, Bahrain, Oman and the Gulf](https://www.dawaniyahgames.com/gulf/)
+- [Game development for the UAE: Dubai and Abu Dhabi](https://www.dawaniyahgames.com/uae/)
 - [About the company](https://www.dawaniyahgames.com/about/)
 - Services: full-cycle game development, mobile game production (iOS and Android), game art and animation, game UI/UX design, LiveOps and support, performance optimization
 - Original games in development for Gulf players: Dendon Games (social board games) and Khuzama Games (puzzle and strategy)
