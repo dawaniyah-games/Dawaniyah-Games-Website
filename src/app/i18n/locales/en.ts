@@ -81,9 +81,17 @@ const en = {
     pauseVideo: "Pause video",
     actions: {
       visitWebsite: "Visit murelle.app",
-      openWiki: "Open the wiki",
+      openWiki: "See how it is made",
     },
     projects: {
+      dreamhome: {
+        title: "Dream Home",
+        status: "In development",
+        category: "Board games and home design",
+        description:
+          "Win at Ludo, Jackaroo and billiards, then spend your Gold Bars turning an old family house into a palace. Judy leads the work, and every repair comes in more than one style, from classic Najdi to royal gold.",
+        tags: ["iOS and Android", "Online multiplayer", "3D characters", "Story"],
+      },
       rescudoku: {
         title: "Rescudoku",
         status: "Coming soon",
@@ -91,14 +99,6 @@ const en = {
         description:
           "Solve logic boards to bring forest animals home after a wildfire. Place one animal in every row, column and colour patch, with no two touching. Every board has exactly one answer, so you never have to guess. Each family you rescue helps the forest grow back.",
         tags: ["iOS and Android", "Arabic and English", "Daily puzzle"],
-      },
-      dreamhome: {
-        title: "Dream Home",
-        status: "Coming soon",
-        category: "Board games and home renovation",
-        description:
-          "Win at Ludo, Jackaroo and billiards, then spend your Gold Bars turning an old family house into a palace. Judy leads the work, and every repair comes in more than one style, from classic Najdi to royal gold.",
-        tags: ["iOS and Android", "Online multiplayer", "3D characters", "Story"],
       },
       murelle: {
         title: "Murelle",

@@ -19,8 +19,8 @@ export const CARD_BACK = imgCardBack;
 /** In the order the slots appear on the page, which is the order the card visits them. */
 export const PROJECT_CARDS: { id: ProjectCardId; image: string; srcSet: string }[] = [
   { id: 'ui', image: imgUiFramework, srcSet: imgUiFrameworkSrcSet },
-  { id: 'rescudoku', image: imgRescudoku, srcSet: imgRescudokuSrcSet },
   { id: 'dreamhome', image: imgDreamHome, srcSet: imgDreamHomeSrcSet },
+  { id: 'rescudoku', image: imgRescudoku, srcSet: imgRescudokuSrcSet },
   { id: 'murelle', image: imgMurelle, srcSet: imgMurelleSrcSet },
   { id: 'dendon', image: imgDendon, srcSet: imgDendonSrcSet },
   { id: 'khuzama', image: imgKhuzama, srcSet: imgKhuzamaSrcSet },

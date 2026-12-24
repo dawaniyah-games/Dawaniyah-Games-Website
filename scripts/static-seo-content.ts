@@ -5,7 +5,7 @@
 // The copy comes from the same locale files the app renders, so it always matches the page.
 // React's createRoot().render() replaces this markup as soon as the app starts.
 
-import { sitePageLinks } from '../src/app/content/sitePages';
+import { DREAM_HOME_WIKI, sitePageHref, sitePageLinks } from '../src/app/content/sitePages';
 import { SOCIAL_LINKS } from '../src/app/content/socialLinks';
 
 type Locale = Record<string, any>;
@@ -44,6 +44,14 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
   const reasons = Object.values<any>(t.why?.reasons ?? {});
   const projects = Object.entries<any>(t.portfolio?.projects ?? {});
   const home = lang === 'en' ? base : `${base}ar/`;
+  const projectLinks: Record<string, { href: string; label: string }> = {
+    dreamhome: { href: sitePageHref(DREAM_HOME_WIKI.slug, lang, base), label: t.portfolio?.actions?.openWiki },
+    murelle: { href: 'https://murelle.app/', label: 'murelle.app' },
+  };
+  const projectLink = (id: string) => {
+    const link = projectLinks[id];
+    return link ? `<p><a href="${link.href}" style="color:#fff">${esc(link.label)}</a></p>` : '';
+  };
   const otherLangHref = lang === 'en' ? `${base}ar/` : base;
 
   return `
@@ -72,7 +80,7 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
   </section>
   <section id="portfolio-static">
     <h2>${esc(t.portfolio?.own?.heading)}</h2>
-    <ul>${projects.map(([id, p]) => `<li><h3>${esc(p.title)}</h3><p>${esc(p.category)} · ${esc(p.status)}</p><p>${esc(p.description)}</p>${id === 'murelle' ? '<p><a href="https://murelle.app/" style="color:#fff">murelle.app</a></p>' : ''}</li>`).join('')}</ul>
+    <ul>${projects.map(([id, p]) => `<li><h3>${esc(p.title)}</h3><p>${esc(p.category)} · ${esc(p.status)}</p><p>${esc(p.description)}</p>${projectLink(id)}</li>`).join('')}</ul>
   </section>
   <section id="about-static">
     <h2>${esc(t.why?.heading)}</h2>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PROJECT_GROUPS, type Project, type StoreId } from '../../content/projects';
+import { sitePageHref, type PageLang } from '../../content/sitePages';
 import { PixelDissolve } from '../brand/PixelDissolve';
 import { CardSlot } from './cards/CardSlot';
 import { GameVideo } from './cards/GameVideo';
@@ -11,7 +12,7 @@ const SECTIONS = PROJECT_GROUPS.flatMap(({ key, projects }) =>
   projects.map((project, i) => ({ project, heading: i === 0 ? key : null })),
 );
 
-function ProjectLinks({ project }: { project: Project }) {
+function ProjectLinks({ project, lang }: { project: Project; lang: PageLang }) {
   const { t } = useTranslation();
   const stores = Object.entries(project.stores ?? {}) as [StoreId, string | null][];
   if (!project.website && !project.wiki && !stores.length) return null;
@@ -24,7 +25,7 @@ function ProjectLinks({ project }: { project: Project }) {
         </a>
       )}
       {project.wiki && (
-        <a href={project.wiki} className="btn btn-night t-button">
+        <a href={sitePageHref(project.wiki, lang, import.meta.env.BASE_URL)} className="btn btn-night t-button">
           {t('portfolio.actions.openWiki')}
         </a>
       )}
@@ -81,7 +82,7 @@ export function Portfolio() {
                       </li>
                     ))}
                   </ul>
-                  <ProjectLinks project={project} />
+                  <ProjectLinks project={project} lang={lang} />
                 </div>
                 <GameVideo name={project.video[lang]} label={t('portfolio.videoLabel', { title })} />
               </article>

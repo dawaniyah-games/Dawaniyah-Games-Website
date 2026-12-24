@@ -14,12 +14,18 @@
 - [Game development for US companies](https://www.dawaniyahgames.com/usa/)
 - [About the company](https://www.dawaniyahgames.com/about/)
 - Services: full-cycle game development, mobile game production (iOS and Android), game art and animation, game UI/UX design, LiveOps and support, performance optimization
-- Own games and apps: Rescudoku (logic puzzle about rescuing forest animals, coming soon), Dream Home (board games and home renovation, coming soon) and [Murelle](https://murelle.app/) (wall art in AR, live on the web)
+- Own games and apps: [Dream Home](https://www.dawaniyahgames.com/dreamhome/) (بيتي, board games and home design, in development), Rescudoku (logic puzzle about rescuing forest animals, coming soon) and [Murelle](https://murelle.app/) (wall art in AR, live on the web)
 - Client work: DenDon (online Ludo and voice rooms, coming soon) and Khuzama (Jackaroo and billiards, in development), both for clients in Saudi Arabia
 - Open-source tools: UI Framework for Unity
 - Experience: the founder has 15 years on large productions, including XCOM and Angry Birds Evolution (past roles)
 - Location: Vancouver, British Columbia, Canada (the only office)
 - Contact: info@dawaniyahgames.com, +1 604 803 6135
+
+## Dream Home (بيتي), in development
+
+- [Dream Home (English)](https://www.dawaniyahgames.com/dreamhome/): the story, the characters, the house, the games and how it is made
+- [Dream Home (Arabic)](https://www.dawaniyahgames.com/ar/dreamhome/): قصة «بيتي» وشخصياتها وبيتها وألعابها، وكيف انصنعت
+- [Dream Home privacy policy](https://www.dawaniyahgames.com/dreamhome/privacy/)
 
 ## Unity tools
 

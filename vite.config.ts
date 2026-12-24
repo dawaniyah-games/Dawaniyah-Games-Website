@@ -10,7 +10,7 @@ import ar from './src/app/i18n/locales/ar'
 import { buildStaticContent } from './scripts/static-seo-content'
 import { BRAND_FILES, jsonLd, renderLandingPages } from './scripts/landing-pages'
 import { LANDING_PAGES } from './scripts/landing-content'
-import { SITE_PAGES } from './src/app/content/sitePages'
+import { DREAM_HOME_WIKI, SITE_PAGES } from './src/app/content/sitePages'
 import { SOCIAL_LINKS } from './src/app/content/socialLinks'
 
 const AR_META = {
@@ -83,7 +83,7 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
       ];
       await fsp.writeFile(path.join(outDir, 'robots.txt'), robotsLines.join('\n'), 'utf8');
 
-      // sitemap.xml: the home page and the landing pages in both languages, then the UI Framework docs.
+      // sitemap.xml: the home page, the landing pages and the Dream Home wiki in both languages, then the UI Framework docs.
       // lastmod is only given where the date is real; search engines ignore it once it proves wrong.
       const baseLoc = siteBaseUrl || base || '/';
       const arLoc = `${baseLoc}ar/`;
@@ -108,6 +108,9 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
           : urlXml(alternates.en, updated);
       }).join('');
 
+      const wikiAlternates = { en: `${baseLoc}${DREAM_HOME_WIKI.slug}/`, ar: `${arLoc}${DREAM_HOME_WIKI.slug}/` };
+      const wikiXml = urlXml(wikiAlternates.en, undefined, wikiAlternates) + urlXml(wikiAlternates.ar, undefined, wikiAlternates);
+
       // UI Framework docs sub-pages, one folder per tab (written by scripts/split-uiframework-docs.mjs).
       const docsDir = path.join(outDir, 'uiframework');
       // Every folder under /uiframework/ with an index.html: docs tabs and guides (e.g. guides/unity-popup-system/).
@@ -126,7 +129,7 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
 
       const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlternates)}${landingXml}${urlXml(docsLoc)}${docsPageLocs.map((loc) => urlXml(loc)).join('')}</urlset>
+${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlternates)}${landingXml}${wikiXml}${urlXml(docsLoc)}${docsPageLocs.map((loc) => urlXml(loc)).join('')}</urlset>
 `;
       await fsp.writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
@@ -158,9 +161,17 @@ ${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlte
       // Landing pages, with the same analytics tags as the home page.
       const gtm = enHtml.match(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/)?.[0] ?? '';
       const ga = enHtml.match(/<!-- Google Analytics -->(?:\s*<script[\s\S]*?<\/script>){2}/)?.[0] ?? '';
-      for (const page of renderLandingPages(base, baseLoc, `${gtm}\n${ga}`)) {
+      const analytics = `${gtm}\n${ga}`;
+      for (const page of renderLandingPages(base, baseLoc, analytics)) {
         await fsp.mkdir(path.join(outDir, page.path), { recursive: true });
         await fsp.writeFile(path.join(outDir, page.path, 'index.html'), page.html, 'utf8');
+      }
+      // The Dream Home wiki pages come from public/ with a marker where the analytics tags go.
+      for (const dir of [DREAM_HOME_WIKI.slug, `ar/${DREAM_HOME_WIKI.slug}`]) {
+        const file = path.join(outDir, dir, 'index.html');
+        const html = await fsp.readFile(file, 'utf8');
+        if (!html.includes('<!--analytics-->')) throw new Error(`${dir}/index.html has no <!--analytics--> marker`);
+        await fsp.writeFile(file, html.replace('<!--analytics-->', () => analytics), 'utf8');
       }
       await fsp.mkdir(path.join(outDir, 'brand'), { recursive: true });
       for (const file of BRAND_FILES) await fsp.copyFile(path.join(BRAND_DIR, file), path.join(outDir, 'brand', file));
@@ -177,26 +188,27 @@ ${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlte
   };
 }
 
-// Dev only: serve public/uiframework/ like a static host does (GitHub Pages).
-// Without this, Vite's SPA fallback answers /uiframework and /uiframework/ with the main app.
-function uiFrameworkDocsDevPlugin(): Plugin {
+// Dev only: serve every folder in public/ that has an index.html like a static host does (GitHub Pages):
+// the UI Framework docs, the Dream Home wiki and its privacy pages. Without this, Vite's SPA fallback
+// answers them with the main app.
+function publicPagesDevPlugin(): Plugin {
   return {
-    name: 'uiframework-docs-dev',
+    name: 'public-pages-dev',
     apply: 'serve',
     configureServer(server) {
-      const docsPath = `${server.config.base}uiframework`;
+      const { base, publicDir } = server.config;
       server.middlewares.use((req, res, next) => {
         const [pathname, query] = (req.url || '').split(/\?(.*)/s);
-        if (pathname === docsPath) {
+        const search = query ? `?${query}` : '';
+        const folder = pathname.startsWith(base) ? pathname.slice(base.length) : '';
+        if (!folder || !fs.existsSync(path.join(publicDir, folder, 'index.html'))) return next();
+        if (!pathname.endsWith('/')) {
           res.statusCode = 301;
-          res.setHeader('Location', `${docsPath}/${query ? `?${query}` : ''}`);
+          res.setHeader('Location', `${pathname}/${search}`);
           res.end();
           return;
         }
-        // /uiframework/ and every docs page folder (/uiframework/tutorial/ ...) serve their index.html.
-        if (pathname.startsWith(`${docsPath}/`) && pathname.endsWith('/')) {
-          req.url = `${pathname}index.html${query ? `?${query}` : ''}`;
-        }
+        req.url = `${pathname}index.html${search}`;
         next();
       });
     },
@@ -258,7 +270,7 @@ export default defineConfig(({ mode }) => {
     react(),
     tailwindcss(),
     buildSeoFilesPlugin(env),
-    uiFrameworkDocsDevPlugin(),
+    publicPagesDevPlugin(),
     landingPagesDevPlugin(),
     ],
     resolve: {

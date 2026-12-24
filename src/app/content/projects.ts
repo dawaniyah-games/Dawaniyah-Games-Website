@@ -1,4 +1,5 @@
 import type { ProjectCardId } from '../components/sections/cards/projectCards';
+import { DREAM_HOME_WIKI } from './sitePages';
 
 /**
  * The games and apps on the home page, in page order. This is the one place for their links; the words
@@ -14,15 +15,15 @@ export interface Project {
   /** Files in public/games: <name>.mp4 with <name>.webp as its poster. */
   video: { en: string; ar: string };
   website?: string;
+  /** Slug of a page on this site that exists in both languages. */
   wiki?: string;
   /** A null link shows the store as "soon" and is not clickable. Fill it in once the listing is public. */
   stores?: Record<StoreId, string | null>;
 }
 
 const OWN: Project[] = [
+  { id: 'dreamhome', video: { en: 'dreamhome-en', ar: 'dreamhome-ar' }, wiki: DREAM_HOME_WIKI.slug },
   { id: 'rescudoku', video: { en: 'rescudoku-en', ar: 'rescudoku-ar' } },
-  // TODO: add `wiki` once the public Dawaniyah Games wiki has an address.
-  { id: 'dreamhome', video: { en: 'dreamhome-en', ar: 'dreamhome-ar' } },
   {
     id: 'murelle',
     video: { en: 'murelle', ar: 'murelle' },
