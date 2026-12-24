@@ -7,7 +7,7 @@ const en = {
   nav: {
     home: "Home",
     services: "Services",
-    portfolio: "Our games",
+    portfolio: "Our work",
     tools: "Tools",
     about: "About",
     contact: "Contact",
@@ -25,7 +25,7 @@ const en = {
     titleBottom: "AND THE TOOLS BEHIND THEM",
     descriptionLine1: "Dawaniyah Games is a Canadian game studio in Vancouver, with clients in Saudi Arabia.",
     descriptionLine2:
-      "We build mobile and PC games for clients on Unity and Unreal, create original games for Gulf players, and publish open-source tools that Unity developers use in their own projects. Our founder brings 15 years on large productions, including XCOM and Angry Birds Evolution.",
+      "We build mobile and PC games for clients on Unity and Unreal, make our own games and apps, and publish open-source tools that Unity developers use in their own projects. Our founder brings 15 years on large productions, including XCOM and Angry Birds Evolution.",
     ctaServices: "Start a project",
     ctaPortfolio: "Explore our tools",
     tilt: "Tilt your phone to move the island",
@@ -67,32 +67,63 @@ const en = {
     },
   },
   portfolio: {
-    heading: "OUR GAMES",
-    subheading: "Original games for players in Saudi Arabia and the Gulf, now in development.",
-    comingSoon: "In development",
-    actions: {
-      viewGithub: "View on GitHub",
-      viewDocs: "View Docs",
-      visitWebsite: "Visit Website",
+    own: {
+      heading: "OUR GAMES AND APPS",
+      subheading: "Designed and built by Dawaniyah Games.",
     },
-    tools: {
-      unity: "Unity",
-      voiceChat: "Voice Chat",
-      multiplayer: "Multiplayer",
+    clients: {
+      heading: "CLIENT WORK",
+      subheading: "Games we built for our clients in Saudi Arabia.",
+    },
+    soon: "soon",
+    videoLabel: "{{title}}: video",
+    playVideo: "Play video",
+    pauseVideo: "Pause video",
+    actions: {
+      visitWebsite: "Visit murelle.app",
+      openWiki: "Open the wiki",
     },
     projects: {
+      rescudoku: {
+        title: "Rescudoku",
+        status: "Coming soon",
+        category: "Cozy logic puzzle",
+        description:
+          "Solve logic boards to bring forest animals home after a wildfire. Place one animal in every row, column and colour patch, with no two touching. Every board has exactly one answer, so you never have to guess. Each family you rescue helps the forest grow back.",
+        tags: ["iOS and Android", "Arabic and English", "Daily puzzle"],
+      },
+      dreamhome: {
+        title: "Dream Home",
+        status: "Coming soon",
+        category: "Board games and home renovation",
+        description:
+          "Win at Ludo, Jackaroo and billiards, then spend your Gold Bars turning an old family house into a palace. Judy leads the work, and every repair comes in more than one style, from classic Najdi to royal gold.",
+        tags: ["iOS and Android", "Online multiplayer", "3D characters", "Story"],
+      },
+      murelle: {
+        title: "Murelle",
+        status: "Live on the web",
+        category: "Wall art in AR",
+        description:
+          "See your art and photos on your own wall, at true size, before you hang them. Choose real frames and mats, plan a whole gallery wall, and get ideas from walls other people share.",
+        tags: ["iOS and Android", "Web app for computers", "AR", "English and French"],
+      },
       dendon: {
-        title: "Dendon Games",
-        category: "Social Board Games",
+        title: "DenDon",
+        status: "Client project · Coming soon",
+        category: "Ludo and voice rooms",
+        description:
+          "Online Ludo for two or four, against real players, friends or the computer. Between matches, friends meet in voice rooms, chat and send each other animated gifts. The interface runs on UI Framework, our open-source Unity tool.",
+        tags: ["Unity", "Online multiplayer", "Voice rooms", "Animated gifts"],
       },
       khuzama: {
-        title: "Khuzama Games",
-        category: "Puzzle & Strategy",
+        title: "Khuzama",
+        status: "Client project · In development",
+        category: "Jackaroo and billiards",
+        description:
+          "Jackaroo with classic or crazy cards, one on one or in teams of two, and billiards against the computer, friends or players online. It has its own Najdi look, with voice rooms, leaderboards and animated gifts.",
+        tags: ["Unity", "Online multiplayer", "Voice rooms", "Animated gifts"],
       },
-      // wallary: {
-      //   title: "WALLARY",
-      //   category: "AR Wall Art Visualization",
-      // },
     },
   },
   toolsSection: {
@@ -245,7 +276,7 @@ const en = {
       q4: {
         question: "What types of games do you build?",
         answer:
-          "Mobile games (iOS and Android), PC and console games, multiplayer and social games, and 3D games. Our own titles, Dendon Games and Khuzama Games, are social and strategy games for Gulf players.",
+          "Mobile games (iOS and Android), PC and console games, multiplayer and social games, and 3D games. Our own titles are Rescudoku, a logic puzzle, and Dream Home, which mixes board games with home renovation. For clients in Saudi Arabia we built DenDon and Khuzama, social board games with voice rooms.",
       },
       q5: {
         question: "Do you provide game art and character design?",

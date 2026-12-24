@@ -42,7 +42,7 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
   const services = Object.values<any>(t.services?.items ?? {});
   const faqs = Object.values<any>(t.faq?.items ?? {});
   const reasons = Object.values<any>(t.why?.reasons ?? {});
-  const projects = Object.values<any>(t.portfolio?.projects ?? {});
+  const projects = Object.entries<any>(t.portfolio?.projects ?? {});
   const home = lang === 'en' ? base : `${base}ar/`;
   const otherLangHref = lang === 'en' ? `${base}ar/` : base;
 
@@ -71,8 +71,8 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
     <p><a href="${base}uiframework/" style="color:#fff">${ui.docs}</a> · <a href="https://github.com/dawaniyah-games/UiFramework" style="color:#fff">${ui.github}</a></p>
   </section>
   <section id="portfolio-static">
-    <h2>${esc(t.portfolio?.heading)}</h2>
-    <ul>${projects.map((p) => `<li>${esc(p.title)}: ${esc(p.category)}</li>`).join('')}<li>UI Framework for Unity</li></ul>
+    <h2>${esc(t.portfolio?.own?.heading)}</h2>
+    <ul>${projects.map(([id, p]) => `<li><h3>${esc(p.title)}</h3><p>${esc(p.category)} · ${esc(p.status)}</p><p>${esc(p.description)}</p>${id === 'murelle' ? '<p><a href="https://murelle.app/" style="color:#fff">murelle.app</a></p>' : ''}</li>`).join('')}</ul>
   </section>
   <section id="about-static">
     <h2>${esc(t.why?.heading)}</h2>

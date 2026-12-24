@@ -1,51 +1,99 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { PROJECT_GROUPS, type Project, type StoreId } from '../../content/projects';
 import { PixelDissolve } from '../brand/PixelDissolve';
 import { CardSlot } from './cards/CardSlot';
-import type { ProjectCardId } from './cards/projectCards';
+import { GameVideo } from './cards/GameVideo';
 
-const GAMES: { id: ProjectCardId; key: string }[] = [
-  { id: 'dendon', key: 'dendon' },
-  { id: 'khuzama', key: 'khuzama' },
-];
+const STORE_NAMES: Record<StoreId, string> = { appStore: 'App Store', googlePlay: 'Google Play' };
 
-/** One section per game. Dendon opens with the "Our games" heading; the sky runs on into Khuzama. */
-export function Portfolio() {
+const SECTIONS = PROJECT_GROUPS.flatMap(({ key, projects }) =>
+  projects.map((project, i) => ({ project, heading: i === 0 ? key : null })),
+);
+
+function ProjectLinks({ project }: { project: Project }) {
   const { t } = useTranslation();
+  const stores = Object.entries(project.stores ?? {}) as [StoreId, string | null][];
+  if (!project.website && !project.wiki && !project.tiktok && !stores.length) return null;
+
+  return (
+    <div className="flex flex-wrap items-center gap-3 mt-7">
+      {project.website && (
+        <a href={project.website} target="_blank" rel="noopener" className="btn btn-night t-button">
+          {t('portfolio.actions.visitWebsite')}
+        </a>
+      )}
+      {project.wiki && (
+        <a href={project.wiki} className="btn btn-night t-button">
+          {t('portfolio.actions.openWiki')}
+        </a>
+      )}
+      {project.tiktok && (
+        <a href={project.tiktok} target="_blank" rel="noopener" className="btn btn-outline t-button">
+          <bdi>TikTok</bdi>
+        </a>
+      )}
+      {stores.map(([store, url]) =>
+        url ? (
+          <a key={store} href={url} target="_blank" rel="noopener" className="btn btn-outline t-button">
+            <bdi>{STORE_NAMES[store]}</bdi>
+          </a>
+        ) : (
+          <span key={store} className="store-soon t-body">
+            <bdi>{STORE_NAMES[store]}</bdi> · {t('portfolio.soon')}
+          </span>
+        ),
+      )}
+    </div>
+  );
+}
+
+/** One section per project, our own first and then client work. The sky runs on from each to the next. */
+export function Portfolio() {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.dir() === 'rtl' ? 'ar' : 'en';
 
   return (
     <>
-      {GAMES.map(({ id, key }, index) => (
-        <section key={id} className={`project-section text-night ${index === 0 ? 'bg-dusk-sky' : 'bg-dusk-sky-reverse'}`}>
-          {index === 0 && <PixelDissolve color="#2B1B4D" />}
-          <div className="page-gutter project-pad">
-            {index === 0 && (
-              <div className="mb-11">
-                <h2 className="t-h2 t-upper">{t('portfolio.heading')}</h2>
-                <p className="t-body-l opacity-75 mt-3.5 max-w-[900px]">{t('portfolio.subheading')}</p>
-              </div>
-            )}
-            <article className={`game-panel ${index === 0 ? 'is-flipped' : ''}`}>
-              <div className="project-spot">
-                <CardSlot
-                  id={id}
-                  alt={t(`portfolio.projects.${key}.title`)}
-                  sizes="(max-width: 420px) 90vw, 375px"
-                  radius={27}
-                  className="size-full"
-                />
-              </div>
-              <div className="game-panel-text">
-                <span className="t-eyebrow t-upper inline-block rounded-full bg-saffron px-3.5 py-1.5">
-                  {t('portfolio.comingSoon')}
-                </span>
-                <h3 className="t-h2 mt-5">{t(`portfolio.projects.${key}.title`)}</h3>
-                <p className="t-body-l opacity-[0.72] mt-3">{t(`portfolio.projects.${key}.category`)}</p>
-              </div>
-            </article>
-          </div>
-        </section>
-      ))}
+      {SECTIONS.map(({ project, heading }, index) => {
+        const text = `portfolio.projects.${project.id}`;
+        const title = t(`${text}.title`);
+        const tags = t(`${text}.tags`, { returnObjects: true }) as string[];
+        const flipped = index % 2 === 0;
+        return (
+          <section key={project.id} className={`project-section text-night ${flipped ? 'bg-dusk-sky' : 'bg-dusk-sky-reverse'}`}>
+            {index === 0 && <PixelDissolve color="#2B1B4D" />}
+            <div className="page-gutter project-pad">
+              {heading && (
+                <div className="mb-11">
+                  <h2 className="t-h2 t-upper">{t(`portfolio.${heading}.heading`)}</h2>
+                  <p className="t-body-l opacity-75 mt-3.5 max-w-[900px]">{t(`portfolio.${heading}.subheading`)}</p>
+                </div>
+              )}
+              <article className={`game-panel ${flipped ? 'is-flipped' : ''}`}>
+                <div className="project-spot">
+                  <CardSlot id={project.id} alt={title} sizes="(max-width: 420px) 90vw, 375px" radius={27} className="size-full" />
+                </div>
+                <div className="game-panel-text">
+                  <span className="t-eyebrow t-upper inline-block rounded-full bg-saffron px-3.5 py-1.5">{t(`${text}.status`)}</span>
+                  <h3 className="t-h2 mt-5">{title}</h3>
+                  <p className="t-h3 text-majlis mt-2">{t(`${text}.category`)}</p>
+                  <p className="t-body opacity-80 mt-4">{t(`${text}.description`)}</p>
+                  <ul className="flex flex-wrap gap-2 mt-5">
+                    {tags.map((tag) => (
+                      <li key={tag} className="game-tag">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                  <ProjectLinks project={project} />
+                </div>
+                <GameVideo name={project.video[lang]} label={t('portfolio.videoLabel', { title })} />
+              </article>
+            </div>
+          </section>
+        );
+      })}
     </>
   );
 }
