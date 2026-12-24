@@ -10,8 +10,8 @@ export const SITE_PAGES: SitePage[] = [
   { slug: 'unity-game-development', en: 'Unity game development', ar: 'تطوير ألعاب Unity' },
   { slug: 'game-design', en: 'Game design', ar: 'تصميم الألعاب' },
   { slug: 'saudi-arabia', en: 'Saudi Arabia', ar: 'السعودية' },
-  { slug: 'gulf', en: 'UAE and the Gulf', ar: 'الإمارات والخليج' },
-  { slug: 'usa', en: 'United States' },
+  { slug: 'uae', en: 'UAE', ar: 'الإمارات' },
+  { slug: 'gulf', en: 'Gulf countries', ar: 'دول الخليج' },
   { slug: 'about', en: 'About us', ar: 'من نحن' },
 ];
 

@@ -131,10 +131,10 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
     service: true,
     areaServed: ['AE', 'KW', 'QA', 'BH', 'OM', 'SA'],
     en: {
-      title: 'Game Development for the UAE, Kuwait, Qatar & the Gulf',
+      title: 'Game Development for Kuwait, Qatar, Bahrain, Oman & the Gulf',
       description:
         'Planning a game for the Gulf? What changes between the UAE, Kuwait, Qatar, Bahrain, Oman and Saudi Arabia, and how our studio builds one game for all six.',
-      heading: 'Game development for the UAE, Kuwait, Qatar and the Gulf',
+      heading: 'One game for every Gulf country',
       intro:
         'Most Gulf games launch in several countries at once. We build one game that works in all of them, in Arabic and English, on Unity or Unreal. We are based in Vancouver, Canada, and have clients in Saudi Arabia.',
       sections: [
@@ -144,7 +144,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
             ['Prices', 'The Kuwaiti dinar, Bahraini dinar and Omani rial have three decimal places. The Saudi riyal, UAE dirham and Qatari riyal have two. A store screen that assumes two shows wrong prices in half the region.'],
             ['Weekends', 'The UAE rests on Saturday and Sunday. Saudi Arabia, Kuwait, Qatar, Bahrain and Oman rest on Friday and Saturday. Weekend events need a schedule for each.'],
             ['Dialect', 'Menus work best in clear standard Arabic. Character voices and jokes can lean on Gulf dialect, but it has to be written by someone who speaks it.'],
-            ['Age rating', 'Check the rating rules in each country where you launch, not only the first one. See our notes on <a href="{home}saudi-arabia/">Saudi Arabia</a>.'],
+            ['Age rating', 'Check the rating rules in each country where you launch, not only the first one. See our notes on <a href="{home}saudi-arabia/">Saudi Arabia</a> and <a href="{home}uae/">the UAE</a>.'],
           ],
         },
         {
@@ -175,10 +175,10 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       ],
     },
     ar: {
-      title: 'تطوير ألعاب في الإمارات والكويت وقطر والخليج | ديوانية الألعاب',
+      title: 'تطوير ألعاب للكويت وقطر والبحرين وعُمان والخليج | ديوانية الألعاب',
       description:
         'تخطط لإطلاق لعبة في الخليج؟ ما الذي يختلف بين الإمارات والكويت وقطر والبحرين وعُمان والسعودية، وكيف نبني لعبة واحدة تناسبها جميعًا.',
-      heading: 'تطوير الألعاب للإمارات والكويت وقطر والخليج',
+      heading: 'لعبة واحدة لكل دول الخليج',
       intro:
         'أغلب ألعاب الخليج تُطلق في أكثر من دولة معًا. نبني لعبة واحدة تعمل فيها كلها، بالعربية والإنجليزية، بمحرك Unity أو Unreal. مقرنا فانكوفر في كندا، ولدينا عملاء في السعودية.',
       sections: [
@@ -188,7 +188,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
             ['الأسعار', 'للدينار الكويتي والدينار البحريني والريال العُماني ثلاث خانات عشرية، وللريال السعودي والدرهم الإماراتي والريال القطري خانتان. شاشة المتجر التي تفترض خانتين تعرض أسعارًا خاطئة في نصف المنطقة.'],
             ['عطلة نهاية الأسبوع', 'السبت والأحد في الإمارات، والجمعة والسبت في السعودية والكويت وقطر والبحرين وعُمان. فعاليات نهاية الأسبوع تحتاج إلى جدول لكل منهما.'],
             ['اللهجة', 'العربية الفصحى الواضحة هي الأنسب للقوائم. ويمكن لأصوات الشخصيات والمزاح أن تستخدم اللهجة الخليجية، بشرط أن يكتبها من يتحدثها.'],
-            ['التصنيف العمري', 'راجع قواعد التصنيف في كل دولة تطلق فيها اللعبة، وليس الأولى فقط. اقرأ ملاحظاتنا عن <a href="{home}saudi-arabia/">السعودية</a>.'],
+            ['التصنيف العمري', 'راجع قواعد التصنيف في كل دولة تطلق فيها اللعبة، وليس الأولى فقط. اقرأ ملاحظاتنا عن <a href="{home}saudi-arabia/">السعودية</a> و<a href="{home}uae/">الإمارات</a>.'],
           ],
         },
         {
@@ -220,51 +220,98 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
     },
   },
 
-  usa: {
+  uae: {
     updated: '2026-12-23',
     service: true,
-    areaServed: ['US'],
+    areaServed: ['AE'],
     en: {
-      title: 'Game Development Studio for US Companies | Dawaniyah Games',
+      title: 'Game Development for the UAE: Dubai & Abu Dhabi | Dawaniyah',
       description:
-        'A Vancouver game studio on your clock. Unity and Unreal development for US companies: full games, co-development, game UI, and Arabic versions for the Gulf.',
-      heading: 'A game development studio for US companies, on your side of the ocean',
+        'Planning a game for the UAE? Arabic and English from the first screen, local events and age rating, built on Unity and Unreal by a Canadian studio.',
+      heading: 'Game development for companies in the UAE',
       intro:
-        'Dawaniyah Games is a Canadian studio in Vancouver, British Columbia. We take on projects from US companies and founders: full games, co-development on Unity and Unreal, game UI, and Arabic versions for the Gulf market.',
+        'We are a Canadian game studio in Vancouver that builds mobile, PC, console and VR games on Unity and Unreal. We take on projects from companies in Dubai, Abu Dhabi and the rest of the UAE, and we work in Arabic or English.',
       sections: [
         {
-          heading: 'Your working day is our working day',
+          heading: 'An audience that plays in more than one language',
           paragraphs: [
-            'Vancouver is within an hour of Los Angeles and Seattle all year, and two to three hours behind New York. Questions can be answered the same day, and a standup does not need anyone to stay up late.',
+            'Most people who live in the UAE come from somewhere else. A game here usually needs English and Arabic side by side, with a switch that is easy to find and an Arabic interface that is properly mirrored. If you also want players from South Asia, leave room for more languages from the start, because adding text space to finished screens is slow work.',
           ],
         },
         {
-          heading: 'Read our code before you hire us',
+          heading: 'Projects we can take on',
+          list: [
+            ['Games for a brand or an event', 'Short games for a campaign, a mall, a museum or an exhibition stand, on phones, screens or VR.'],
+            ['Mobile games', 'Full games for iOS and Android. See <a href="{home}mobile-game-development/">what drives the cost and the timeline</a>.'],
+            ['Support for your own studio', 'Engineering, UI/UX, art or optimization inside your team’s project.'],
+            ['Arabic for an existing game', 'Right-to-left screens, Arabic text and fonts, and event calendars for the region.'],
+          ],
+        },
+        {
+          heading: 'Details that are specific to the UAE',
+          list: [
+            ['Weekend', 'Saturday and Sunday, unlike the other Gulf countries. Weekend events that start on Friday morning miss people who are still at work.'],
+            ['Dates', 'Ramadan and the two Eids, Flag Day (3 November) and National Day (2 and 3 December).'],
+            ['Age rating', 'The UAE has its own age rating for video games, separate from the Saudi one. Check the current rules with the UAE media authority before the art starts.'],
+            ['Industry support', 'The <a href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/government-services-and-digital-transformation/dubai-program-for-gaming-2033" rel="noopener">Dubai Program for Gaming 2033</a> aims to grow the sector. If your company is based there, it is worth asking what it offers you.'],
+          ],
+        },
+        {
+          heading: 'Working with a studio in Vancouver',
           paragraphs: [
-            'Most studios ask you to trust a showreel. Our <a href="{base}uiframework/">UI Framework for Unity</a> is open source under the MIT license, with documentation, a tutorial and a complete sample app. Your lead engineer can <a href="https://github.com/dawaniyah-games/UiFramework" rel="noopener">read it on GitHub</a> and judge how we work.',
-          ],
-        },
-        {
-          heading: 'What US teams can bring us in for',
-          list: [
-            ['Full-cycle development', 'From concept to release on mobile, PC, console or VR.'],
-            ['Co-development', 'Engineering, UI/UX, art or optimization alongside your own team.'],
-            ['Game UI in Unity', 'Screens, popups and transitions on a structure your team can maintain.'],
-            ['Arabic versions', 'Right-to-left interfaces, Arabic text and event calendars for players in Saudi Arabia and <a href="{base}gulf/">the Gulf</a>.'],
-          ],
-        },
-        {
-          heading: 'Two rules to settle early',
-          list: [
-            ['Children under 13', 'If your game is directed at them, the US children’s privacy law (COPPA) limits what you can collect without a parent’s consent. That affects accounts, chat, ads and analytics, so it belongs in the design.'],
-            ['Age ratings', 'Digital stores such as Google Play use the IARC questionnaire, which gives an ESRB rating for North America. Answer it on paper before production, so nothing in the game surprises you at launch.'],
+            'Our only office is in Vancouver and we work remotely. The UAE is 11 hours ahead all year: 8 in the morning here is 7 in the evening in Dubai. Calls fit in your evening, and the rest of the work is done in writing.',
           ],
         },
       ],
       faq: [
-        ['Where are you based?', 'In Vancouver, British Columbia, Canada. The company is registered there and it is our only office.'],
-        ['Do you work with Unity or Unreal?', 'Both. We also publish our own open-source Unity tools.'],
+        ['Do you have an office in Dubai or Abu Dhabi?', 'No. Dawaniyah Games is registered in Vancouver, British Columbia, Canada, and we work remotely.'],
+        ['Have you built games for the Gulf before?', 'Yes. We work with clients in Saudi Arabia, including DenDon and Khuzama, two social games with voice rooms.'],
         ['How do we start?', 'Send a short description of the game. We reply with questions and next steps, then agree scope, timeline and cost before work starts.'],
+      ],
+    },
+    ar: {
+      title: 'تطوير ألعاب للشركات في الإمارات: دبي وأبوظبي | ديوانية الألعاب',
+      description:
+        'تخطط للعبة في الإمارات؟ عربية وإنجليزية من أول شاشة، وأسعار بالدرهم، وفعاليات محلية، وتصنيف عمري، مع استوديو كندي يعمل بمحركي Unity وUnreal.',
+      heading: 'تطوير الألعاب للشركات في الإمارات',
+      intro:
+        'نحن استوديو ألعاب كندي في فانكوفر، نطوّر ألعاب الجوال والكمبيوتر والكونسول والواقع الافتراضي بمحركي Unity وUnreal. نستقبل مشاريع الشركات في دبي وأبوظبي وبقية الإمارات، ونعمل بالعربية أو الإنجليزية.',
+      sections: [
+        {
+          heading: 'جمهور يلعب بأكثر من لغة',
+          paragraphs: [
+            'أغلب سكان الإمارات قادمون من بلدان أخرى. لذلك تحتاج اللعبة هنا عادةً إلى العربية والإنجليزية معًا، مع زر تبديل يسهل العثور عليه وواجهة عربية معكوسة الاتجاه بشكل صحيح. وإذا أردت لاعبين من جنوب آسيا أيضًا، فاترك مساحة للغات أخرى من البداية، لأن توسيع مساحة النص في شاشات مكتملة عمل بطيء.',
+          ],
+        },
+        {
+          heading: 'مشاريع يمكننا تنفيذها',
+          list: [
+            ['ألعاب لعلامة تجارية أو فعالية', 'ألعاب قصيرة لحملة أو مركز تسوق أو متحف أو جناح في معرض، على الجوال أو الشاشات أو الواقع الافتراضي.'],
+            ['ألعاب الجوال', 'ألعاب كاملة على iOS وAndroid. اقرأ <a href="{home}mobile-game-development/">ما الذي يحدد التكلفة والمدة</a>.'],
+            ['دعم الاستوديو الخاص بك', 'برمجة أو تصميم واجهات أو فن أو تحسين أداء داخل مشروع فريقك.'],
+            ['إضافة العربية إلى لعبة قائمة', 'شاشات من اليمين إلى اليسار، ونصوص وخطوط عربية، وتقويم فعاليات للمنطقة.'],
+          ],
+        },
+        {
+          heading: 'تفاصيل خاصة بالإمارات',
+          list: [
+            ['عطلة نهاية الأسبوع', 'السبت والأحد، بخلاف بقية دول الخليج. الفعالية التي تبدأ صباح الجمعة تفوت من لا يزال في عمله.'],
+            ['المواعيد', 'رمضان والعيدان، ويوم العلم (3 نوفمبر)، وعيد الاتحاد (2 و3 ديسمبر).'],
+            ['التصنيف العمري', 'للإمارات تصنيف عمري خاص بألعاب الفيديو، منفصل عن التصنيف السعودي. راجع القواعد الحالية لدى الجهة الإعلامية المختصة قبل بدء الأعمال الفنية.'],
+            ['دعم القطاع', 'يهدف <a href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/government-services-and-digital-transformation/dubai-program-for-gaming-2033" rel="noopener">برنامج دبي للألعاب الإلكترونية 2033</a> إلى تنمية القطاع. إذا كانت شركتك في دبي، فاسأل عمّا يقدمه لك.'],
+          ],
+        },
+        {
+          heading: 'كيف تعمل مع استوديو في فانكوفر؟',
+          paragraphs: [
+            'مكتبنا الوحيد في فانكوفر ونعمل عن بُعد. الإمارات متقدمة بإحدى عشرة ساعة طوال السنة: الثامنة صباحًا هنا هي السابعة مساءً في دبي. نعقد المكالمات في مسائك، وننجز بقية العمل كتابةً.',
+          ],
+        },
+      ],
+      faq: [
+        ['هل لديكم مكتب في دبي أو أبوظبي؟', 'لا. ديوانية الألعاب شركة مسجلة في فانكوفر، مقاطعة بريتيش كولومبيا، كندا، ونعمل عن بُعد.'],
+        ['هل طوّرتم ألعابًا للخليج من قبل؟', 'نعم. نعمل مع عملاء في السعودية، منهم دندون وخزامى، وهما لعبتان اجتماعيتان بغرف صوتية.'],
+        ['كيف نبدأ؟', 'أرسل لنا وصفًا قصيرًا للعبة. نرد بالأسئلة والخطوات التالية، ثم نتفق على النطاق والمدة والتكلفة قبل بدء العمل.'],
       ],
     },
   },
