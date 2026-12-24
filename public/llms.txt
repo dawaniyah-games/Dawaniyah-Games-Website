@@ -6,6 +6,13 @@
 
 - [Home (English)](https://www.dawaniyahgames.com/): services, portfolio, FAQ, contact
 - [Home (Arabic)](https://www.dawaniyahgames.com/ar/): شركة تطوير ألعاب كندية تخدم السعودية والخليج
+- [Mobile game development](https://www.dawaniyahgames.com/mobile-game-development/): what is included, what drives the cost, how long it takes
+- [Unity game development](https://www.dawaniyahgames.com/unity-game-development/)
+- [Game design](https://www.dawaniyahgames.com/game-design/)
+- [Game development for Saudi Arabia](https://www.dawaniyahgames.com/saudi-arabia/)
+- [Game development for the UAE, Kuwait, Qatar and the Gulf](https://www.dawaniyahgames.com/gulf/)
+- [Game development for US companies](https://www.dawaniyahgames.com/usa/)
+- [About the company](https://www.dawaniyahgames.com/about/)
 - Services: full-cycle game development, mobile game production (iOS and Android), game art and animation, game UI/UX design, LiveOps and support, performance optimization
 - Own games and apps: Rescudoku (logic puzzle about rescuing forest animals, coming soon), Dream Home (board games and home renovation, coming soon) and [Murelle](https://murelle.app/) (wall art in AR, live on the web)
 - Client work: DenDon (online Ludo and voice rooms, coming soon) and Khuzama (Jackaroo and billiards, in development), both for clients in Saudi Arabia

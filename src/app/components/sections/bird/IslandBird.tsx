@@ -24,7 +24,7 @@ export function IslandBird() {
       engine.start().catch(() => {
         // The hero is complete without the bird.
       });
-    });
+    }).catch(() => {});
     return () => {
       disposed = true;
       engineRef.current?.dispose();

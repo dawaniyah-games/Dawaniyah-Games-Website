@@ -19,6 +19,7 @@ import iconMail from '../../../assets/brand/icon-mail.svg';
 import iconLinkedIn from '../../../assets/brand/icon-linkedin.svg';
 import iconGithub from '../../../assets/brand/icon-github.svg';
 import { useTranslation } from 'react-i18next';
+import { socialUrl } from '../../content/socialLinks';
 
 const fieldClass =
   'h-[60px] rounded-2xl border border-white/20 bg-white/10 px-4 text-white placeholder:text-white/40 focus-visible:ring-2 focus-visible:ring-saffron focus-visible:border-saffron';
@@ -98,8 +99,8 @@ function ContactInner() {
 
   const channels = [
     { label: t('contact.emailUs'), value: 'info@dawaniyahgames.com', href: 'mailto:info@dawaniyahgames.com', icon: iconMail, external: false },
-    { label: t('contact.linkedIn'), value: t('contact.followUs'), href: 'https://www.linkedin.com/company/110097301/', icon: iconLinkedIn, external: true },
-    { label: t('contact.github'), value: t('contact.viewRepos'), href: 'https://github.com/dawaniyah-games/', icon: iconGithub, external: true },
+    { label: t('contact.linkedIn'), value: t('contact.followUs'), href: socialUrl('linkedin'), icon: iconLinkedIn, external: true },
+    { label: t('contact.github'), value: t('contact.viewRepos'), href: socialUrl('github'), icon: iconGithub, external: true },
   ];
 
   return (
