@@ -14,7 +14,7 @@
 - [Game development for the UAE: Dubai and Abu Dhabi](https://www.dawaniyahgames.com/uae/)
 - [About the company](https://www.dawaniyahgames.com/about/)
 - Services: full-cycle game development, mobile game production (iOS and Android), game art and animation, game UI/UX design, LiveOps and support, performance optimization
-- Own games and apps: Rescudoku (logic puzzle about rescuing forest animals, coming soon), Dream Home (board games and home renovation, coming soon) and [Murelle](https://murelle.app/) (wall art in AR, live on the web)
+- Own games and apps: [Rescudoku](https://www.dawaniyahgames.com/rescudoku/) (logic puzzle about rescuing forest animals, two small games to play in the browser, coming soon to phones), Dream Home (board games and home renovation, coming soon) and [Murelle](https://murelle.app/) (wall art in AR, live on the web)
 - Client work: DenDon (online Ludo and voice rooms, coming soon) and Khuzama (Jackaroo and billiards, in development), both for clients in Saudi Arabia
 - Open-source tools: UI Framework for Unity
 - Experience: the founder has 15 years on large productions, including XCOM and Angry Birds Evolution (past roles)

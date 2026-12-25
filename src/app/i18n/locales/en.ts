@@ -79,18 +79,21 @@ const en = {
     videoLabel: "{{title}}: video",
     playVideo: "Play video",
     pauseVideo: "Pause video",
+    playNote: "Two small games in your browser. No download, no sign-up.",
     actions: {
+      playNow: "Play now, free",
+      tapToPlay: "Tap to play",
       visitWebsite: "Visit murelle.app",
       openWiki: "Open the wiki",
     },
     projects: {
       rescudoku: {
         title: "Rescudoku",
-        status: "Coming soon",
-        category: "Cozy logic puzzle",
+        status: "Coming soon to phones",
+        category: "Forest logic puzzles",
         description:
-          "Solve logic boards to bring forest animals home after a wildfire. Place one animal in every row, column and colour patch, with no two touching. Every board has exactly one answer, so you never have to guess. Each family you rescue helps the forest grow back.",
-        tags: ["iOS and Android", "Arabic and English", "Daily puzzle"],
+          "A wildfire scattered the forest families. Find where every cub belongs: one in every row, column and colour, and no two touching. Every board has exactly one answer, so you never have to guess.",
+        tags: ["20 animal families", "10,000+ levels", "Daily puzzle", "Arabic and English"],
       },
       dreamhome: {
         title: "Dream Home",

@@ -1,6 +1,7 @@
 import React from 'react';
+import { Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { PROJECT_GROUPS, type Project, type StoreId } from '../../content/projects';
+import { playPageHref, PROJECT_GROUPS, type Project, type StoreId } from '../../content/projects';
 import { PixelDissolve } from '../brand/PixelDissolve';
 import { CardSlot } from './cards/CardSlot';
 import { GameVideo } from './cards/GameVideo';
@@ -59,6 +60,7 @@ export function Portfolio() {
         const text = `portfolio.projects.${project.id}`;
         const title = t(`${text}.title`);
         const tags = t(`${text}.tags`, { returnObjects: true }) as string[];
+        const playHref = project.playPage && playPageHref(project.playPage, lang, import.meta.env.BASE_URL);
         const flipped = index % 2 === 0;
         return (
           <section key={project.id} className={`project-section text-night ${flipped ? 'bg-dusk-sky' : 'bg-dusk-sky-reverse'}`}>
@@ -72,13 +74,29 @@ export function Portfolio() {
               )}
               <article className={`game-panel ${flipped ? 'is-flipped' : ''}`}>
                 <div className="project-spot">
-                  <CardSlot id={project.id} alt={title} sizes="(max-width: 420px) 90vw, 375px" radius={27} className="size-full" />
+                  <CardSlot
+                    id={project.id}
+                    alt={title}
+                    sizes="(max-width: 420px) 90vw, 375px"
+                    radius={27}
+                    className="size-full"
+                    link={playHref ? { href: playHref, label: t('portfolio.actions.tapToPlay') } : undefined}
+                  />
                 </div>
                 <div className="game-panel-text">
                   <span className="t-eyebrow t-upper inline-block rounded-full bg-saffron px-3.5 py-1.5">{t(`${text}.status`)}</span>
                   <h3 className="t-h2 mt-5">{title}</h3>
                   <p className="t-h3 text-majlis mt-2">{t(`${text}.category`)}</p>
                   <p className="t-body opacity-80 mt-4">{t(`${text}.description`)}</p>
+                  {playHref && (
+                    <div className="mt-6">
+                      <a href={playHref} className="btn btn-play">
+                        <Play size={22} fill="currentColor" aria-hidden="true" className="rtl:-scale-x-100" />
+                        {t('portfolio.actions.playNow')}
+                      </a>
+                      <p className="t-body mt-4">{t('portfolio.playNote')}</p>
+                    </div>
+                  )}
                   <ul className="flex flex-wrap gap-2 mt-5">
                     {tags.map((tag) => (
                       <li key={tag} className="game-tag">
