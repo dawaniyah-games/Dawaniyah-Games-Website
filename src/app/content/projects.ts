@@ -34,10 +34,8 @@ const OWN: Project[] = [
     video: { en: 'murelle', ar: 'murelle' },
     website: 'https://murelle.app/',
     tiktok: 'https://www.tiktok.com/@murelle.app',
-    // Not public yet (both returned "not found" on 2026-12-23). When they are:
-    // https://apps.apple.com/app/id6848308315
-    // https://play.google.com/store/apps/details?id=com.dawaniyahgames.murelle
-    stores: { appStore: null, googlePlay: null },
+    // Google Play is not public yet. When it is: https://play.google.com/store/apps/details?id=com.dawaniyahgames.murelle
+    stores: { appStore: 'https://apps.apple.com/app/id6848308315', googlePlay: null },
   },
 ];
 

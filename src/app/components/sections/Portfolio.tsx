@@ -17,10 +17,19 @@ function ProjectLinks({ project }: { project: Project }) {
   const stores = Object.entries(project.stores ?? {}) as [StoreId, string | null][];
   if (!project.website && !project.wiki && !project.tiktok && !stores.length) return null;
 
+  // A store that is open is the main button, so it comes first and the website steps back.
+  const open = stores.filter(([, url]) => url);
+  const soon = stores.filter(([, url]) => !url);
+
   return (
     <div className="flex flex-wrap items-center gap-3 mt-7">
+      {open.map(([store, url]) => (
+        <a key={store} href={url!} target="_blank" rel="noopener" className="btn btn-night t-button">
+          <span>{t('portfolio.actions.getOn')} <bdi>{STORE_NAMES[store]}</bdi></span>
+        </a>
+      ))}
       {project.website && (
-        <a href={project.website} target="_blank" rel="noopener" className="btn btn-night t-button">
+        <a href={project.website} target="_blank" rel="noopener" className={`btn t-button ${open.length ? 'btn-outline' : 'btn-night'}`}>
           {t('portfolio.actions.visitWebsite')}
         </a>
       )}
@@ -34,17 +43,11 @@ function ProjectLinks({ project }: { project: Project }) {
           <bdi>TikTok</bdi>
         </a>
       )}
-      {stores.map(([store, url]) =>
-        url ? (
-          <a key={store} href={url} target="_blank" rel="noopener" className="btn btn-outline t-button">
-            <bdi>{STORE_NAMES[store]}</bdi>
-          </a>
-        ) : (
-          <span key={store} className="store-soon t-body">
-            <bdi>{STORE_NAMES[store]}</bdi> · {t('portfolio.soon')}
-          </span>
-        ),
-      )}
+      {soon.map(([store]) => (
+        <span key={store} className="store-soon t-body">
+          <bdi>{STORE_NAMES[store]}</bdi> · {t('portfolio.soon')}
+        </span>
+      ))}
     </div>
   );
 }

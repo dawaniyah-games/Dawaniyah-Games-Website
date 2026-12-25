@@ -83,6 +83,7 @@ const en = {
     actions: {
       playNow: "Play now, free",
       tapToPlay: "Tap to play",
+      getOn: "Get it on the",
       visitWebsite: "Visit murelle.app",
       openWiki: "Open the wiki",
     },
@@ -105,7 +106,7 @@ const en = {
       },
       murelle: {
         title: "Murelle",
-        status: "Live on the web",
+        status: "Out now on iPhone",
         category: "Wall art in AR",
         description:
           "See your art and photos on your own wall, at true size, before you hang them. Choose real frames and mats, plan a whole gallery wall, and get ideas from walls other people share.",
