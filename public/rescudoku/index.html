@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rescudoku forest logic puzzles</title>
+<meta name="claude:search" content="Marketing web page for Rescudoku, a mobile logic puzzle game about rescuing forest animals. Visitors see a tilted colour board with animated cubs, watch the game video, play two small browser games, meet 20 animal families and look at game screens. Dark pine green with bright board-tile sections, in English and Arabic. Also a game landing page or promo site.">
+<meta name="description" content="Find where every cub belongs. One in every row, column and colour. Play Rescudoku in your browser. Coming soon to phones.">
+<link rel="icon" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="Rescudoku">
+<meta property="og:description" content="Forest logic puzzles. Coming soon to phones.">
+<meta property="og:image" content="https://www.dawaniyahgames.com/rescudoku/img/share.jpg">
+<link rel="canonical" href="https://www.dawaniyahgames.com/rescudoku/">
+<meta name="theme-color" content="#143529">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--pine:#143529;--deep:#0c241b;--cream:#FFF7E6;--amber:#F2C063;--sun:#f7c245;--sky:#5bb4e8;--pink:#f07ba0;--plum:#4a3196;--leaf:#86c866;--r:clamp(30px,4.4vw,64px);--g:clamp(8px,1.1vw,16px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--pine);color:var(--pine);font:400 17px/1.6 "Readex Pro",system-ui,"Noto Sans Arabic",sans-serif;overflow-x:clip}
+html[lang=en] body [lang=ar],html[lang=ar] body [lang=en]{display:none}
+img,video{display:block;max-width:100%;height:auto}
+ul{list-style:none;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--cream);outline-offset:4px;box-shadow:0 0 0 4px var(--pine);border-radius:18px}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+html[lang=ar] :is(h1,h2,h3){letter-spacing:0;line-height:1.25}
+h2{font-size:clamp(36px,5.4vw,76px)}
+h3{font-size:clamp(20px,1.9vw,26px);line-height:1.2}
+.wrap{max-width:1240px;margin-inline:auto}
+
+/* Buttons are board tiles: a flat face with a thick lower edge that presses down */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:10px 30px;border-radius:20px;background:var(--sun);color:var(--pine);font-weight:600;font-size:20px;text-decoration:none;box-shadow:0 7px 0 #b57d12,0 18px 30px rgba(4,20,14,.35);transition:transform .12s,box-shadow .12s,filter .12s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 9px 0 #b57d12,0 22px 34px rgba(4,20,14,.4)}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 #b57d12}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.btn.line{background:rgba(255,247,230,.12);color:var(--cream);box-shadow:inset 0 0 0 2px rgba(255,247,230,.55)}
+.btn.line:hover{background:rgba(255,247,230,.22)}
+html[dir=rtl] .btn svg.tri{transform:scaleX(-1)}
+
+header{position:fixed;z-index:20;inset:12px 0 auto;padding-inline:var(--g)}
+header .wrap{display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:22px;padding:8px;box-shadow:0 5px 0 #cfc3a4,0 14px 30px rgba(4,20,14,.28)}
+header a{text-decoration:none}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:20px;margin-inline-end:auto;white-space:nowrap}
+.brand img{width:44px;height:44px;border-radius:12px}
+nav{display:flex}
+nav a,.lang{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;font-weight:500;font-size:16px;white-space:nowrap}
+nav a:hover,.lang:hover{background:#efe3c4}
+header .btn{min-height:44px;font-size:16px;padding:0 20px;border-radius:14px;box-shadow:0 4px 0 #b57d12}
+
+/* First screen */
+#hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,1000px);display:grid;color:var(--cream);background:var(--pine);padding-inline:max(5vw,20px)}
+#hero .bg{position:absolute;inset:0;z-index:-3;background:url(img/forest.webp) 50% 35%/cover;opacity:.75}
+#hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,46,35,.94),rgba(17,52,40,.72) 42%,rgba(17,52,40,.18));}
+html[dir=rtl] #hero .bg::after{transform:scaleX(-1)}
+.ray{position:absolute;z-index:-1;pointer-events:none;top:-20%;width:26vw;height:130%;inset-inline-end:var(--x);background:linear-gradient(rgba(255,240,175,.3),transparent 80%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform:rotate(18deg);animation:ray 9s ease-in-out infinite alternate}
+html[dir=rtl] .ray{transform:rotate(-18deg)}
+@keyframes ray{from{opacity:.35}to{opacity:.9}}
+.copy{position:relative;z-index:3;width:100%;max-width:1240px;margin-inline:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:96px 92px;pointer-events:none}
+.copy>*{pointer-events:auto}
+.icon{border-radius:23%;box-shadow:0 0 0 5px var(--cream),0 11px 0 4px #c4b890,0 30px 50px rgba(4,20,14,.5)}
+.copy .icon{width:clamp(84px,min(10vw,16vh),148px);margin-bottom:clamp(20px,3.2vh,30px);animation:drop .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-60px) rotate(-14deg)}}
+h1{font-size:clamp(56px,min(7.1vw,14vh),116px);letter-spacing:-.045em;line-height:.95;text-shadow:0 3px 22px rgba(4,20,14,.5)}
+html[lang=ar] h1{font-size:clamp(48px,min(7vw,11.5vh),108px);line-height:1.15}
+.tag{color:var(--amber);font-weight:500;font-size:clamp(21px,2.1vw,30px);margin-top:12px}
+.lead{font-size:clamp(17px,1.4vw,20px);max-width:25em;margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(18px,3vh,28px)}
+.soon{margin-top:clamp(16px,2.6vh,24px);font-weight:500;display:flex;gap:10px;align-items:center}
+.soon svg{width:20px;height:26px;fill:none;stroke:var(--amber);stroke-width:2.4;flex:none}
+#stage{position:absolute;inset:0;z-index:1;perspective:1500px;perspective-origin:50% 30%;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+#board{position:absolute;width:9.95em;height:9.95em;padding:.2em;display:grid;grid-template-columns:repeat(9,1fr);gap:.065em;background:linear-gradient(135deg,#1f4c3c,#0d241b);border-radius:.45em;border:.08em solid #F4EEDD;box-shadow:0 .16em 0 #b9ae93,0 .8em .9em rgba(2,14,9,.6)}
+#board i{border-radius:.23em;background:0/100% 100%;box-shadow:0 .075em 0 var(--s),0 .13em .1em rgba(0,0,0,.35);cursor:pointer}
+#board::after{content:"";position:absolute;inset:0;border-radius:.4em;pointer-events:none;background:linear-gradient(160deg,rgba(255,250,215,.28),rgba(255,250,215,.04) 42%,rgba(5,25,30,.34))}
+.cub{position:absolute;cursor:pointer;transform-origin:50% 96%}
+.cub::before{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:20%;background:radial-gradient(closest-side,rgba(10,14,20,.6),transparent)}
+.cub img{position:relative;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 96%}
+.fly{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;background:#ffeb9a;box-shadow:0 0 14px 5px rgba(255,226,120,.45);pointer-events:none;animation:fly var(--d) ease-in-out infinite alternate}
+@keyframes fly{0%{opacity:0;transform:none}35%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+
+/* Each section is one big tile of the board */
+main{padding:0 var(--g) calc(var(--g) + 12px);display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--g) + 14px)}
+.tile{position:relative;border-radius:var(--r);background:var(--c);box-shadow:0 14px 0 var(--e);padding:clamp(64px,8.5vw,128px) clamp(20px,5vw,72px) clamp(140px,14.5vw,220px)}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(rgba(255,255,255,.26),transparent 260px)}
+.tile>.wrap{position:relative}
+.sit{position:absolute;z-index:4;bottom:100%;width:var(--w);margin-bottom:-10px;pointer-events:none;transform-origin:50% 100%}
+.sit.up{animation:sit .7s cubic-bezier(.3,1.7,.5,1)}
+@keyframes sit{from{transform:translateY(70px) scale(1.1,.6)}}
+.intro{max-width:44em;margin-bottom:clamp(36px,4.5vw,64px)}
+.intro p{font-size:clamp(17px,1.5vw,21px);margin-top:16px;max-width:34em}
+
+#promo{--c:var(--sun);--e:#b57d12;margin-top:-54px}
+.film{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.phone{position:relative;background:var(--deep);border-radius:clamp(26px,3vw,44px);padding:9px;box-shadow:0 0 0 3px #2b5a48,0 30px 50px rgba(20,30,10,.35)}
+.phone>img,.phone>video{width:100%;border-radius:clamp(18px,2.4vw,36px)}
+.film .phone{width:min(100%,400px);justify-self:center;transform:rotate(-3deg)}
+.film video{aspect-ratio:9/16;object-fit:cover;background:var(--deep)}
+.sound{position:absolute;inset-inline-end:24px;bottom:24px;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:16px;background:var(--cream);font-weight:600;font-size:16px;box-shadow:0 4px 0 #cfc3a4}
+.app{display:flex;align-items:center;gap:22px;margin-block:36px;flex-wrap:wrap}
+.app .icon{width:clamp(88px,8vw,116px);box-shadow:0 0 0 4px var(--cream),0 8px 0 3px #b99650}
+.app b{display:block;font-weight:600;font-size:26px;line-height:1.2}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px;border-top:3px solid var(--pine);padding-top:22px}
+.nums strong{display:block;font-weight:600;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.04em}
+.nums span span{font-weight:500}
+
+#play{--c:var(--plum);--e:#2f1c69;color:var(--cream)}
+.games{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.games .intro{margin:0}
+.games ul{display:contents}
+.games li p{opacity:.92}
+.games h3{margin:34px 0 6px}
+.game{position:relative;display:block;width:100%}
+.poster{display:block;border-radius:clamp(22px,2.6vw,38px);overflow:hidden;border:6px solid var(--cream);box-shadow:0 11px 0 #b9ae93,0 34px 44px rgba(10,4,40,.45);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.poster img{width:100%}
+.games li:nth-child(1) .poster{transform:rotate(-2.5deg)}.games li:nth-child(2) .poster{transform:rotate(2.5deg)}
+.game:hover .poster{transform:translateY(-10px) rotate(0)}
+.cta{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);display:block;white-space:nowrap;background:var(--sun);color:var(--pine);font-weight:600;font-size:20px;padding:13px 28px;border-radius:18px;box-shadow:0 7px 0 #b57d12;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,70%,100%{scale:1}80%{scale:1.07}}
+
+#rules{--c:var(--cream);--e:#cfc3a4}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.three h3{margin-top:26px;text-align:center;font-size:clamp(20px,2vw,28px)}
+.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px;border-radius:26px;background:var(--pine);box-shadow:0 9px 0 var(--deep)}
+.mini i{position:relative;aspect-ratio:1;background-size:100% 100%;border-radius:22%}
+.mini .dim{opacity:.4}
+.mini img{position:absolute;inset:-14% -7% 0;width:114%;max-width:none;height:114%}
+.mini .paw{inset:24%;width:52%;height:52%;opacity:.8}
+
+#families{--c:var(--sky);--e:#23729f}
+.pets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(34px,3.6vw,52px) clamp(10px,1.4vw,20px)}
+.pet{position:relative;display:block;width:100%;aspect-ratio:1/.86;border-radius:24%/27%;background:var(--t) 0/100% 100%;box-shadow:0 8px 0 rgba(12,36,27,.42),0 18px 22px rgba(10,50,80,.25)}
+.pet img{position:absolute;left:9%;bottom:19%;width:82%;transform-origin:50% 100%;transition:transform .2s}
+.pet:hover img{transform:scale(1.06)}
+.pet b{position:absolute;inset:auto 0 0;padding:0 4px 5%;font-weight:600;font-size:clamp(13px,1.35vw,18px);line-height:1.3;text-align:center}
+
+#return{--c:#245a45;--e:var(--deep);color:var(--cream)}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split .intro{margin:0}
+.wipe{--x:58%;position:relative;aspect-ratio:7/6;border-radius:clamp(26px,3.4vw,48px);overflow:hidden;border:6px solid var(--cream);box-shadow:0 11px 0 #b9ae93,0 34px 44px rgba(4,20,14,.4)}
+.wipe>div{position:absolute;inset:0;background:url(img/area-burnt.webp) 50% 60%/cover}
+.wipe>.after{background:url(img/area-green.webp) 50% 78%/cover;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.after img{position:absolute;bottom:5%;width:27%;filter:drop-shadow(0 8px 6px rgba(20,50,10,.35))}
+.wipe::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:6px;margin-left:-3px;background:var(--cream);pointer-events:none}
+.knob{position:absolute;top:50%;left:var(--x);z-index:2;width:64px;height:64px;margin:-32px;border-radius:20px;background:var(--sun);box-shadow:0 6px 0 #b57d12;display:grid;place-items:center;pointer-events:none}
+.knob svg{width:34px;fill:none;stroke:var(--pine);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.wipe input{position:absolute;inset:0;z-index:3;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.wipe:focus-within{outline:4px solid var(--amber);outline-offset:5px}
+
+#screens{--c:var(--pink);--e:#a93458}
+.shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.8vw,26px)}
+.shots .phone{padding:6px;border-radius:clamp(20px,2.2vw,32px)}
+.shots .phone>img{border-radius:clamp(15px,1.8vw,26px)}
+.shots li:nth-child(even){margin-top:64px}
+.shots h3{margin-top:22px;text-align:center;font-size:clamp(17px,1.5vw,21px)}
+
+#end{--c:var(--leaf);--e:#47822c;text-align:center;padding-bottom:clamp(76px,9vw,130px)}
+#screens{padding-bottom:clamp(60px,8vw,110px)}#return{padding-bottom:clamp(140px,15vw,220px)}
+#end .icon{width:clamp(130px,15vw,200px);margin:0 auto 38px}
+#end p{font-size:clamp(18px,1.7vw,23px);font-weight:500;margin-top:14px}
+#end .btn{margin-top:32px}
+
+footer{color:var(--cream);padding:34px max(5vw,20px) 54px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+footer .wrap>:first-child{margin-inline-end:auto;font-weight:600;font-size:19px;text-decoration:none}
+
+dialog{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
+dialog::backdrop{background:rgba(6,20,14,.9)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;gap:10px;padding:10px 0 14px}
+#frame{height:100%;aspect-ratio:9/16;max-width:100vw}
+#frame iframe{width:100%;height:100%;border:0;border-radius:26px;background:var(--pine);display:block}
+#close{min-height:48px;padding:0 24px;border-radius:16px;background:var(--cream);color:var(--pine);font-weight:600;box-shadow:0 4px 0 #cfc3a4}
+
+@media(max-width:1000px){nav{display:none}
+ .film,.split{grid-template-columns:minmax(0,1fr)}.film .phone{order:2;width:min(100%,360px)}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}.games .intro{grid-column:1/-1}
+ .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(20px,5vw,72px));padding:4px clamp(20px,5vw,72px) 44px;gap:20px;scroll-padding-inline:24px}.shots li{flex:0 0 min(62vw,270px);scroll-snap-align:start}.shots li:nth-child(even){margin-top:0}}
+@media(max-width:700px){
+ #hero{min-height:0}
+ #hero .bg::after,html[dir=rtl] #hero .bg::after{background:linear-gradient(rgba(15,46,35,.88),rgba(17,52,40,.6) 55%,rgba(17,52,40,.1));transform:none}
+ .copy{padding-top:104px;padding-bottom:min(112vw,520px);align-items:center;text-align:center}
+ .copy .icon{margin-bottom:26px;width:112px}
+ .acts{justify-content:center}.acts .btn{padding-inline:24px}
+ .three{grid-template-columns:minmax(0,1fr);gap:44px}.three li{width:min(100%,320px);margin-inline:auto}
+ .pets{grid-template-columns:repeat(4,minmax(0,1fr));gap:58px 10px;padding-bottom:30px}.pet{aspect-ratio:1/.9}.pet img{left:0;width:100%;bottom:8%}.pet b{inset:calc(100% + 12px) -6px auto;padding:0;line-height:1.2}
+ .app{flex-wrap:nowrap;gap:18px}.app .icon{width:84px}.app b{font-size:22px}
+ .tile{padding-top:76px}header .btn{padding-inline:16px}.lang{padding-inline:10px}
+ .games{gap:36px 16px}.cta{font-size:16px;padding:11px 16px;border-radius:15px}.poster{border-width:4px}
+ dialog[open]{padding:6px 0 0;gap:8px}#frame{aspect-ratio:auto;width:100vw}#frame iframe{border-radius:0}
+ .sit{--w:min(var(--wm),30vw)!important}
+ .nums strong{font-size:29px}.nums{gap:18px}.nums span span{font-size:14px;line-height:1.35;display:block}html[lang=en] .nums span [lang=ar],html[lang=ar] .nums span [lang=en]{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#hero"><img src="img/icon.webp" alt="" width="44" height="44"><span lang="en">Rescudoku</span><span lang="ar" dir="rtl">سودوكو الغابة</span></a>
+  <nav><a href="#promo"><span lang="en">Video</span><span lang="ar" dir="rtl">الفيديو</span></a><a href="#rules"><span lang="en">How to play</span><span lang="ar" dir="rtl">طريقة اللعب</span></a><a href="#families"><span lang="en">Animals</span><span lang="ar" dir="rtl">الحيوانات</span></a><a href="#screens"><span lang="en">Inside the game</span><span lang="ar" dir="rtl">داخل اللعبة</span></a></nav>
+  <button class="lang" id="lang"><span lang="en">العربية</span><span lang="ar">English</span></button>
+  <button class="btn" data-play="forest-returns"><span lang="en">Play</span><span lang="ar" dir="rtl">العب</span></button>
+</div></header>
+
+<section id="hero">
+  <div class="bg"></div><div class="ray" style="--x:30%"></div><div class="ray" style="--x:4%;animation-delay:-4s"></div>
+  <div id="stage" aria-hidden="true"></div>
+  <div class="copy">
+    <img class="icon" src="img/icon.webp" alt="Rescudoku app icon" width="384" height="384">
+    <h1><span lang="en">Rescudoku</span><span lang="ar" dir="rtl">سودوكو<br>الغابة</span></h1>
+    <p class="tag"><span lang="en">Forest logic puzzles</span><span lang="ar" dir="rtl">ألغاز منطقية</span></p>
+    <p class="lead"><span lang="en">Find where every cub belongs. One in every row, column and colour.</span><span lang="ar" dir="rtl">اعثر على مكان كل صغير. واحد في كل صف وعمود ولون.</span></p>
+    <div class="acts">
+      <button class="btn" data-play="forest-returns"><svg class="tri" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.4v15.2a1.5 1.5 0 0 0 2.3 1.3l11.6-7.6a1.5 1.5 0 0 0 0-2.6L6.3 1.1A1.5 1.5 0 0 0 4 2.4z"/></svg><span lang="en">Play now</span><span lang="ar" dir="rtl">العب الآن</span></button>
+      <a class="btn line" href="#promo"><span lang="en">Watch the video</span><span lang="ar" dir="rtl">شاهد الفيديو</span></a>
+    </div>
+    <p class="soon"><svg viewBox="0 0 20 26" aria-hidden="true"><rect x="2" y="2" width="16" height="22" rx="4"/><path d="M8 20h4"/></svg><span lang="en">Coming soon to phones</span><span lang="ar" dir="rtl">قريبًا على الهواتف</span></p>
+  </div>
+</section>
+
+<main>
+<section class="tile" id="promo">
+  <img class="sit" style="--w:clamp(110px,13vw,190px);--wm:120px;inset-inline-start:43%" src="img/big-raccoon.webp" alt="">
+  <div class="wrap film">
+    <div class="phone"><video id="video" muted loop playsinline preload="none" poster="img/promo-en.webp" width="720" height="1280"></video>
+      <button class="sound" id="sound"><span class="off"><span lang="en">Sound on</span><span lang="ar" dir="rtl">شغّل الصوت</span></span><span class="on" hidden><span lang="en">Sound off</span><span lang="ar" dir="rtl">أوقف الصوت</span></span></button></div>
+    <div>
+      <h2><span lang="en">A wildfire scattered the forest families</span><span lang="ar" dir="rtl">فرّق الحريق عائلات الغابة</span></h2>
+      <div class="intro" style="margin:0"><p><span lang="en">Solve one more puzzle, find one more cub, and help Ranger Lina bring everyone home.</span><span lang="ar" dir="rtl">حُل لغزًا آخر، واعثر على صغير آخر، وساعد الحارسة لينا على جمع شمل الجميع.</span></p></div>
+      <div class="app"><img class="icon" src="img/icon.webp" alt="" width="384" height="384"><div><b><span lang="en">Rescudoku</span><span lang="ar" dir="rtl">سودوكو الغابة</span></b><span lang="en">Free to play, in Arabic and English<br>Coming soon to phones</span><span lang="ar" dir="rtl">لعبة مجانية بالعربية والإنجليزية<br>قريبًا على الهواتف</span></div></div>
+      <div class="nums"><span><strong>20</strong><span lang="en">animal families</span><span lang="ar" dir="rtl">عائلة من الحيوانات</span></span><span><strong dir="ltr">10,000+</strong><span lang="en">levels</span><span lang="ar" dir="rtl">مرحلة</span></span><span><strong>1</strong><span lang="en">new puzzle a day</span><span lang="ar" dir="rtl">لغز جديد كل يوم</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tile" id="play">
+  <img class="sit" style="--w:clamp(110px,13vw,190px);--wm:120px;inset-inline-end:8%" src="img/big-fox.webp" alt="">
+  <div class="wrap games">
+    <div class="intro"><h2><span lang="en">Try it right here</span><span lang="ar" dir="rtl">جرّبها هنا الآن</span></h2><p><span lang="en">Two small games from the forest. No download and no sign-up.</span><span lang="ar" dir="rtl">لعبتان صغيرتان من الغابة، بلا تنزيل وبلا تسجيل.</span></p></div>
+    <ul><li><button class="game" data-play="forest-returns"><span class="poster"><img lang="en" src="play/forest-returns-poster-en.webp" alt="" width="810" height="1440"><img lang="ar" src="play/forest-returns-poster-ar.webp" alt="" width="810" height="1440"></span><span class="cta"><span lang="en">Tap to play</span><span lang="ar" dir="rtl">انقر للعب</span></span></button><h3><span lang="en">The forest returns</span><span lang="ar" dir="rtl">عودة الغابة</span></h3><p><span lang="en">Every cub you find brings the burnt forest back to life.</span><span lang="ar" dir="rtl">كل صغير تعثر عليه يعيد الحياة إلى الغابة المحترقة.</span></p></li><li><button class="game" data-play="fox-cubs"><span class="poster"><img lang="en" src="play/fox-cubs-poster-en.webp" alt="" width="810" height="1440"><img lang="ar" src="play/fox-cubs-poster-ar.webp" alt="" width="810" height="1440"></span><span class="cta"><span lang="en">Tap to play</span><span lang="ar" dir="rtl">انقر للعب</span></span></button><h3><span lang="en">Six fox cubs</span><span lang="ar" dir="rtl">ستة ثعالب صغيرة</span></h3><p><span lang="en">A quick board. Can you find all six?</span><span lang="ar" dir="rtl">لوحة سريعة. هل تعثر على الستة كلهم؟</span></p></li></ul>
+  </div>
+</section>
+
+<section class="tile" id="rules">
+  <img class="sit" style="--w:clamp(100px,11vw,165px);--wm:110px;inset-inline-start:12%" src="img/big-owl.webp" alt="">
+  <div class="wrap">
+    <div class="intro"><h2><span lang="en">Three rules, no guessing</span><span lang="ar" dir="rtl">ثلاث قواعد، بلا تخمين</span></h2><p><span lang="en">Every board has exactly one answer, and you can reach it by thinking.</span><span lang="ar" dir="rtl">لكل لوحة حل واحد فقط، تصل إليه بالتفكير.</span></p></div>
+    <ul class="three"><li><div class="mini" aria-hidden="true"><i class="dim" style="background-image:url(img/tile-3.webp)"></i><i class="dim" style="background-image:url(img/tile-3.webp)"></i><i class="dim" style="background-image:url(img/tile-1.webp)"></i><i class="dim" style="background-image:url(img/tile-1.webp)"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="dim" style="background-image:url(img/tile-3.webp)"></i><i class="dim" style="background-image:url(img/tile-4.webp)"></i><i class="dim" style="background-image:url(img/tile-4.webp)"></i><i class="dim" style="background-image:url(img/tile-1.webp)"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-7.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-7.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-7.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img src="img/fox-idle.webp" alt="" width="300" height="300" loading="lazy"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="lit" style="background-image:url(img/tile-7.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-5.webp)"></i><i class="lit" style="background-image:url(img/tile-7.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i></div><h3><span lang="en">One in every row and column</span><span lang="ar" dir="rtl">واحد في كل صف وعمود</span></h3></li><li><div class="mini" aria-hidden="true"><i class="dim" style="background-image:url(img/tile-3.webp)"></i><i class="dim" style="background-image:url(img/tile-3.webp)"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="dim" style="background-image:url(img/tile-3.webp)"></i><i class="dim" style="background-image:url(img/tile-4.webp)"></i><i class="dim" style="background-image:url(img/tile-4.webp)"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img src="img/fox-idle.webp" alt="" width="300" height="300" loading="lazy"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-5.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i></div><h3><span lang="en">One in every colour</span><span lang="ar" dir="rtl">واحد في كل لون</span></h3></li><li><div class="mini" aria-hidden="true"><i class="dim" style="background-image:url(img/tile-3.webp)"></i><i class="dim" style="background-image:url(img/tile-3.webp)"></i><i class="dim" style="background-image:url(img/tile-1.webp)"></i><i class="dim" style="background-image:url(img/tile-1.webp)"></i><i class="dim" style="background-image:url(img/tile-1.webp)"></i><i class="dim" style="background-image:url(img/tile-3.webp)"></i><i class="dim" style="background-image:url(img/tile-4.webp)"></i><i class="dim" style="background-image:url(img/tile-4.webp)"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-1.webp)"><img src="img/fox-idle.webp" alt="" width="300" height="300" loading="lazy"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="lit" style="background-image:url(img/tile-7.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="lit" style="background-image:url(img/tile-7.webp)"><img class="paw" src="img/paw.webp" alt="" width="120" height="120" loading="lazy"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i><i class="dim" style="background-image:url(img/tile-5.webp)"></i><i class="dim" style="background-image:url(img/tile-7.webp)"></i></div><h3><span lang="en">Cubs never touch</span><span lang="ar" dir="rtl">الصغار لا يتلامسون أبدًا</span></h3></li></ul>
+  </div>
+</section>
+
+<section class="tile" id="families">
+  <img class="sit" style="--w:clamp(110px,13vw,195px);--wm:120px;inset-inline-end:10%" src="img/big-bear.webp" alt="">
+  <div class="wrap">
+    <div class="intro"><h2><span lang="en">20 families are waiting for you</span><span lang="ar" dir="rtl">20 عائلة في انتظارك</span></h2><p><span lang="en">Tap them. They like it.</span><span lang="ar" dir="rtl">المسهم، فهم يحبون ذلك.</span></p></div>
+    <ul class="pets"><li><button class="pet" data-a="fox" style="--t:url(img/tile-2.webp)"><img src="img/fox-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Fox</span><span lang="ar" dir="rtl">الثعلب</span></b></button></li><li><button class="pet" data-a="owl" style="--t:url(img/tile-5.webp)"><img src="img/owl-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Owl</span><span lang="ar" dir="rtl">البومة</span></b></button></li><li><button class="pet" data-a="bear" style="--t:url(img/tile-3.webp)"><img src="img/bear-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Bear</span><span lang="ar" dir="rtl">الدب</span></b></button></li><li><button class="pet" data-a="deer" style="--t:url(img/tile-7.webp)"><img src="img/deer-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Deer</span><span lang="ar" dir="rtl">الغزال</span></b></button></li><li><button class="pet" data-a="rabbit" style="--t:url(img/tile-4.webp)"><img src="img/rabbit-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Rabbit</span><span lang="ar" dir="rtl">الأرنب</span></b></button></li><li><button class="pet" data-a="hedgehog" style="--t:url(img/tile-1.webp)"><img src="img/hedgehog-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Hedgehog</span><span lang="ar" dir="rtl">القنفذ</span></b></button></li><li><button class="pet" data-a="beaver" style="--t:url(img/tile-2.webp)"><img src="img/beaver-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Beaver</span><span lang="ar" dir="rtl">القندس</span></b></button></li><li><button class="pet" data-a="raccoon" style="--t:url(img/tile-6.webp)"><img src="img/raccoon-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Raccoon</span><span lang="ar" dir="rtl">الراكون</span></b></button></li><li><button class="pet" data-a="squirrel" style="--t:url(img/tile-7.webp)"><img src="img/squirrel-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Squirrel</span><span lang="ar" dir="rtl">السنجاب</span></b></button></li><li><button class="pet" data-a="badger" style="--t:url(img/tile-4.webp)"><img src="img/badger-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Badger</span><span lang="ar" dir="rtl">الغرير</span></b></button></li><li><button class="pet" data-a="otter" style="--t:url(img/tile-3.webp)"><img src="img/otter-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Otter</span><span lang="ar" dir="rtl">القضاعة</span></b></button></li><li><button class="pet" data-a="wolf" style="--t:url(img/tile-5.webp)"><img src="img/wolf-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Wolf</span><span lang="ar" dir="rtl">الذئب</span></b></button></li><li><button class="pet" data-a="lynx" style="--t:url(img/tile-7.webp)"><img src="img/lynx-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Lynx</span><span lang="ar" dir="rtl">الوشق</span></b></button></li><li><button class="pet" data-a="tortoise" style="--t:url(img/tile-6.webp)"><img src="img/tortoise-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Tortoise</span><span lang="ar" dir="rtl">السلحفاة</span></b></button></li><li><button class="pet" data-a="heron" style="--t:url(img/tile-4.webp)"><img src="img/heron-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Heron</span><span lang="ar" dir="rtl">مالك الحزين</span></b></button></li><li><button class="pet" data-a="moose" style="--t:url(img/tile-1.webp)"><img src="img/moose-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Moose</span><span lang="ar" dir="rtl">الموظ</span></b></button></li><li><button class="pet" data-a="porcupine" style="--t:url(img/tile-3.webp)"><img src="img/porcupine-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Porcupine</span><span lang="ar" dir="rtl">الشيهم</span></b></button></li><li><button class="pet" data-a="eagle" style="--t:url(img/tile-2.webp)"><img src="img/eagle-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Eagle</span><span lang="ar" dir="rtl">النسر</span></b></button></li><li><button class="pet" data-a="redpanda" style="--t:url(img/tile-7.webp)"><img src="img/redpanda-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Red panda</span><span lang="ar" dir="rtl">الباندا الحمراء</span></b></button></li><li><button class="pet" data-a="ibex" style="--t:url(img/tile-5.webp)"><img src="img/ibex-idle.webp" alt="" width="300" height="300" loading="lazy"><b><span lang="en">Ibex</span><span lang="ar" dir="rtl">الوعل</span></b></button></li></ul>
+  </div>
+</section>
+
+<section class="tile" id="return">
+  <img class="sit" style="--w:clamp(120px,14vw,205px);--wm:125px;inset-inline-start:8%" src="img/big-redpanda.webp" alt="">
+  <div class="wrap split">
+    <div class="intro"><h2><span lang="en">Watch the forest grow back</span><span lang="ar" dir="rtl">شاهد الغابة تنمو من جديد</span></h2><p><span lang="en">Every family you rescue turns burnt ground green again. Drag to see it.</span><span lang="ar" dir="rtl">كل عائلة تنقذها تعيد الخضرة إلى الأرض المحترقة. اسحب لترى ذلك.</span></p></div>
+    <div class="wipe" id="wipe" dir="ltr"><div></div><div class="after"><img src="img/porcupine-happy.webp" alt="" style="left:3%"><img src="img/eagle-happy.webp" alt="" style="left:26%;bottom:11%"><img src="img/redpanda-happy.webp" alt="" style="left:49%"><img src="img/ibex-happy.webp" alt="" style="left:72%;bottom:10%"></div><span class="knob"><svg viewBox="0 0 34 24"><path d="M11 4 3 12l8 8M23 4l8 8-8 8"/></svg></span><input id="wipe-range" type="range" min="4" max="96" value="58" aria-label="Burnt forest or green forest"></div>
+  </div>
+</section>
+
+<section class="tile" id="screens">
+  <img class="sit" style="--w:clamp(90px,10vw,150px);--wm:100px;inset-inline-end:12%" src="img/big-rabbit.webp" alt="">
+  <div class="wrap">
+    <div class="intro"><h2><span lang="en">Inside the game</span><span lang="ar" dir="rtl">داخل اللعبة</span></h2></div>
+    <ul class="shots" tabindex="0"><li><div class="phone"><img lang="en" src="img/shot-board-en.webp" alt="Find where every cub belongs" width="540" height="1200" loading="lazy"><img lang="ar" src="img/shot-board-ar.webp" alt="اعثر على مكان كل صغير" width="540" height="1200" loading="lazy"></div><h3><span lang="en">Find where every cub belongs</span><span lang="ar" dir="rtl">اعثر على مكان كل صغير</span></h3></li><li><div class="phone"><img lang="en" src="img/shot-map-en.webp" alt="Follow the forest path" width="540" height="1200" loading="lazy"><img lang="ar" src="img/shot-map-ar.webp" alt="اتبع درب الغابة" width="540" height="1200" loading="lazy"></div><h3><span lang="en">Follow the forest path</span><span lang="ar" dir="rtl">اتبع درب الغابة</span></h3></li><li><div class="phone"><img lang="en" src="img/shot-family-en.webp" alt="Bring families back together" width="540" height="1200" loading="lazy"><img lang="ar" src="img/shot-family-ar.webp" alt="اجمع شمل العائلات" width="540" height="1200" loading="lazy"></div><h3><span lang="en">Bring families back together</span><span lang="ar" dir="rtl">اجمع شمل العائلات</span></h3></li><li><div class="phone"><img lang="en" src="img/shot-sanctuary-en.webp" alt="Play with the animals you save" width="540" height="1200" loading="lazy"><img lang="ar" src="img/shot-sanctuary-ar.webp" alt="العب مع الحيوانات التي أنقذتها" width="540" height="1200" loading="lazy"></div><h3><span lang="en">Play with the animals you save</span><span lang="ar" dir="rtl">العب مع الحيوانات التي أنقذتها</span></h3></li><li><div class="phone"><img lang="en" src="img/shot-daily-en.webp" alt="One daily puzzle for everyone" width="540" height="1200" loading="lazy"><img lang="ar" src="img/shot-daily-ar.webp" alt="لغز يومي واحد للجميع" width="540" height="1200" loading="lazy"></div><h3><span lang="en">One daily puzzle for everyone</span><span lang="ar" dir="rtl">لغز يومي واحد للجميع</span></h3></li></ul>
+  </div>
+</section>
+
+<section class="tile" id="end">
+  <div class="wrap">
+    <img class="icon" src="img/icon.webp" alt="" width="384" height="384" loading="lazy">
+    <h2><span lang="en">The next cub is waiting</span><span lang="ar" dir="rtl">الصغير التالي في انتظارك</span></h2>
+    <p><span lang="en">Rescudoku is coming soon to phones</span><span lang="ar" dir="rtl">سودوكو الغابة قريبًا على الهواتف</span></p>
+    <button class="btn" data-play="fox-cubs"><span lang="en">Play a quick game</span><span lang="ar" dir="rtl">العب لعبة سريعة</span></button>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a href="https://www.dawaniyahgames.com/">Dawaniyah Games</a>
+  <a data-legal href="https://www.dawaniyahgames.com/rescudoku/privacy/"><span lang="en">Privacy</span><span lang="ar" dir="rtl">الخصوصية</span></a>
+  <a data-legal href="https://www.dawaniyahgames.com/rescudoku/terms/"><span lang="en">Terms</span><span lang="ar" dir="rtl">الشروط</span></a>
+  <a data-legal href="https://www.dawaniyahgames.com/rescudoku/delete-account/"><span lang="en">Delete my data</span><span lang="ar" dir="rtl">حذف بياناتي</span></a>
+  <a href="mailto:info@dawaniyahgames.com">info@dawaniyahgames.com</a>
+</div></footer>
+
+<dialog id="player" aria-label="Rescudoku"><button id="close"><span lang="en">Close</span><span lang="ar" dir="rtl">إغلاق</span></button><div id="frame"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* The board in the first screen: a real level with its one answer */
+const MAP=['GGGGBBYYY','GGGGBYYYK','GPPGBKKYK','GPPPPKKKK','OOOOPTTKK','OOPPPPTTK','OOPPPTTTK','OOONPPPPP','SOONNNPPP'], ANSWER=[8,2,4,6,1,5,7,3,0];
+const TILE={G:[1,'#47822c'],B:[9,'#3b475e'],Y:[3,'#b57d12'],K:[4,'#a93458'],P:[5,'#5b3fa5'],O:[2,'#23729f'],T:[7,'#1c7d69'],N:[8,'#8a6237'],S:[6,'#b85f1d']};
+const CAST=['fox','raccoon','owl','redpanda','bear','badger'];
+const stage=$('#stage'), hero=$('#hero');
+let cubs=[], tiles=[], cast=0;
+const pose=(a,p)=>`img/${a}-${p}.webp`;
+function buildBoard(){
+  const ar=root.lang==='ar', W=hero.clientWidth, H=hero.clientHeight, phone=W<=700;
+  const em=phone?Math.min(W*.112,58):Math.min(Math.max(W*.068,H*.088),128);
+  stage.style.fontSize=em+'px'; stage.innerHTML='<div id="board"></div>'; cubs=[]; tiles=[];
+  const b=stage.firstChild, spin=(ar?1:-1)*(phone?12:16), side=phone?W/2-em*4.97:(W*(W<1000?.53:.5));
+  b.style.cssText=`${ar&&!phone?'right':'left'}:${side}px;top:${phone?H-em*9.1:H*.5-em*5.1}px;transform:rotateX(34deg) rotateZ(${spin}deg)`;
+  const spots=[];
+  MAP.forEach((r,y)=>{ const row=ar?[...r]:[...r].reverse(), s=ar?ANSWER[y]:8-ANSWER[y];
+    row.forEach((k,x)=>{ const t=document.createElement('i'), [n,edge]=TILE[k];
+      t.style.backgroundImage=`url(img/tile-${n}.webp)`; t.style.setProperty('--s',edge); t.onclick=()=>ripple(x,y);
+      b.append(t); tiles.push({t,x,y}); if(x===s) spots.push(t); }); });
+  const o=stage.getBoundingClientRect();
+  spots.map(t=>{const r=t.getBoundingClientRect();return{x:r.x-o.x+r.width/2,y:r.y-o.y+r.height/2,w:r.width}}).sort((p,q)=>p.y-q.y).forEach(p=>{
+    const z=p.w*1.16, c=document.createElement('div'); c.className='cub';
+    c.style.cssText=`width:${z}px;height:${z}px;left:${p.x-z/2}px;top:${p.y-z*.7}px`;
+    const i=new Image(); i.alt=''; i.src=pose(CAST[cast],'idle'); c.append(i); stage.append(c); cubs.push(i);
+    c.onclick=()=>hop(i,CAST[cast]); });
+}
+const jump=[{transform:'none'},{transform:'scale(1.12,.82)',offset:.18},{transform:'translateY(-38%) scale(.94,1.1)',offset:.5},{transform:'scale(1.1,.86)',offset:.8},{transform:'none'}];
+function hop(i,a){ i.src=pose(a,'happy'); i.animate(jump,{duration:620,easing:'ease-out'}); clearTimeout(i.back); i.back=setTimeout(()=>{i.src=pose(i.now||a,'idle')},1300); }
+function ripple(cx,cy){ if(calm) return; tiles.forEach(({t,x,y})=>{ t.animate([{transform:'none'},{transform:'translateY(-.2em)',filter:'brightness(1.25)'},{transform:'none'}],{duration:420,delay:Math.hypot(x-cx,y-cy)*62,easing:'ease-in-out'}) }); }
+function change(){
+  if(document.hidden||scrollY>hero.offsetHeight*.8) return;
+  cast=(cast+1)%CAST.length; const a=CAST[cast]; ripple(root.lang==='ar'?8:0,0);
+  cubs.forEach((i,n)=>setTimeout(()=>{ i.now=a;
+    i.animate([{transform:'none'},{transform:'scale(1.1,.1)'}],{duration:150,fill:'forwards'}).onfinish=e=>{ i.src=pose(a,'happy'); e.target.cancel();
+      i.animate([{transform:'scale(1.1,.1)'},{transform:'translateY(-30%) scale(.92,1.12)',offset:.45},{transform:'scale(1.1,.88)',offset:.78},{transform:'none'}],{duration:560,easing:'ease-out'});
+      clearTimeout(i.back); i.back=setTimeout(()=>{i.src=pose(a,'idle')},1500); } },n*85));
+}
+CAST.forEach(a=>['idle','happy'].forEach(p=>{new Image().src=pose(a,p)}));
+if(!calm){ setInterval(change,5200);
+  hero.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') stage.style.transform=`translate(${(.5-e.clientX/innerWidth)*26}px,${(.5-e.clientY/innerHeight)*18}px)`; });
+  for(let n=0;n<14;n++){ const f=document.createElement('span'), r=()=>Math.random(); f.className='fly';
+    f.style.cssText=`left:${r()*96}%;top:${12+r()*80}%;--dx:${r()*160-80}px;--dy:${-40-r()*110}px;--d:${4+r()*5}s;animation-delay:${-r()*8}s`; hero.append(f); } }
+let last=innerWidth; addEventListener('resize',()=>{ if(innerWidth!==last||innerWidth>700){ last=innerWidth; buildBoard(); } });
+
+/* Video: starts silently when it is on screen, sound only from the button */
+const video=$('#video'), sound=$('#sound'); let seen=false;
+function playVideo(){ if(!video.getAttribute('src')) video.src=`promo-${root.lang}.mp4`; video.play().catch(()=>{video.controls=true}); }
+new IntersectionObserver(([e])=>{ seen=e.isIntersecting; if(calm){ video.controls=true; if(!video.getAttribute('src')) video.src=`promo-${root.lang}.mp4`; } else if(seen) playVideo(); else video.pause(); },{threshold:.25}).observe(video);
+const mute=m=>{ video.muted=m; sound.querySelector('.off').hidden=!m; sound.querySelector('.on').hidden=m; };
+sound.onclick=()=>{ mute(!video.muted); if(!video.muted) video.currentTime=0; playVideo(); };
+
+/* Language: English by default, #ar opens Arabic */
+function setLang(l){ root.lang=l; root.dir=l==='ar'?'rtl':'ltr'; $$('[data-legal]').forEach(a=>{ a.hash=l==='ar'?'ar':''; });
+  video.poster=`img/promo-${l}.webp`; if(video.getAttribute('src')){ video.src=`promo-${l}.mp4`; if(seen&&!calm) playVideo(); } buildBoard(); }
+$('#lang').onclick=()=>{ const l=root.lang==='ar'?'en':'ar'; history.replaceState(null,'',l==='ar'?'#ar':'#en'); setLang(l); };
+const fromHash=()=>{ const h=location.hash; if((h==='#ar'||h==='#en')&&h.slice(1)!==root.lang) setLang(h.slice(1)); };
+addEventListener('hashchange',fromHash); buildBoard(); fromHash();
+
+/* The two games: the iframe exists only while a game is open */
+const player=$('#player'), frame=$('#frame');
+$$('[data-play]').forEach(b=>b.onclick=()=>{ mute(true); video.pause();
+  const f=document.createElement('iframe'); f.src=`play/${b.dataset.play}.html?lang=${root.lang}`; f.title='Rescudoku'; f.allow='autoplay';
+  f.onload=()=>{ f.contentWindow?.addEventListener('keydown',e=>{ if(e.key==='Escape') player.close(); }); f.focus(); };
+  frame.replaceChildren(f); player.showModal(); document.body.style.overflow='hidden'; });
+$('#close').onclick=()=>player.close();
+player.addEventListener('close',()=>{ frame.replaceChildren(); document.body.style.overflow=''; if(seen&&!calm) playVideo(); });
+
+$$('.pet').forEach(p=>p.onclick=()=>hop(p.querySelector('img'),p.dataset.a));
+
+const wipe=$('#wipe'), range=$('#wipe-range'); range.oninput=()=>wipe.style.setProperty('--x',range.value+'%');
+if(!calm){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('up'); io.unobserve(e.target); } }),{threshold:.6}); $$('.sit').forEach(s=>io.observe(s)); }
+$('.shots').addEventListener('keydown',e=>{ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d){ e.preventDefault(); e.currentTarget.scrollBy({left:d*290,behavior:'smooth'}); } });
+}
+</script>
+</body>
+</html>

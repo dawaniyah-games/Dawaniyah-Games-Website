@@ -83,7 +83,7 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
       ];
       await fsp.writeFile(path.join(outDir, 'robots.txt'), robotsLines.join('\n'), 'utf8');
 
-      // sitemap.xml: the home page and the landing pages in both languages, then the UI Framework docs.
+      // sitemap.xml: the home page and the landing pages in both languages, then Rescudoku and the UI Framework docs.
       // lastmod is only given where the date is real; search engines ignore it once it proves wrong.
       const baseLoc = siteBaseUrl || base || '/';
       const arLoc = `${baseLoc}ar/`;
@@ -126,7 +126,7 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
 
       const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlternates)}${landingXml}${urlXml(docsLoc)}${docsPageLocs.map((loc) => urlXml(loc)).join('')}</urlset>
+${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlternates)}${landingXml}${urlXml(`${baseLoc}rescudoku/`)}${urlXml(docsLoc)}${docsPageLocs.map((loc) => urlXml(loc)).join('')}</urlset>
 `;
       await fsp.writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
@@ -162,6 +162,13 @@ ${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlte
         await fsp.mkdir(path.join(outDir, page.path), { recursive: true });
         await fsp.writeFile(path.join(outDir, page.path, 'index.html'), page.html, 'utf8');
       }
+
+      // The Rescudoku page comes finished from the game project, so its analytics tags are added here and
+      // a newer copy of the page can replace public/rescudoku/index.html as it is.
+      const rescudokuPath = path.join(outDir, 'rescudoku', 'index.html');
+      const rescudokuHtml = await fsp.readFile(rescudokuPath, 'utf8');
+      await fsp.writeFile(rescudokuPath, rescudokuHtml.replace('</head>', () => `${gtm}\n${ga}\n</head>`), 'utf8');
+
       await fsp.mkdir(path.join(outDir, 'brand'), { recursive: true });
       for (const file of BRAND_FILES) await fsp.copyFile(path.join(BRAND_DIR, file), path.join(outDir, 'brand', file));
 
