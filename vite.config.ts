@@ -9,6 +9,7 @@ import en from './src/app/i18n/locales/en'
 import ar from './src/app/i18n/locales/ar'
 import { buildStaticContent } from './scripts/static-seo-content'
 import { BRAND_FILES, jsonLd, renderLandingPages } from './scripts/landing-pages'
+import { buildRescudokuPages } from './scripts/rescudoku-page';
 import { LANDING_PAGES } from './scripts/landing-content'
 import { SITE_PAGES } from './src/app/content/sitePages'
 import { SOCIAL_LINKS } from './src/app/content/socialLinks'
@@ -100,6 +101,7 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
         `  </url>\n`;
 
       const homeAlternates = { en: baseLoc, ar: arLoc };
+      const rescudokuAlternates = { en: `${baseLoc}rescudoku/`, ar: `${arLoc}rescudoku/` };
       const landingXml = SITE_PAGES.map(({ slug, ar: hasArabic }) => {
         const alternates = { en: `${baseLoc}${slug}/`, ar: `${arLoc}${slug}/` };
         const { updated } = LANDING_PAGES[slug];
@@ -126,7 +128,7 @@ function buildSeoFilesPlugin(env: Record<string, string>): Plugin {
 
       const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlternates)}${landingXml}${urlXml(`${baseLoc}rescudoku/`)}${urlXml(docsLoc)}${docsPageLocs.map((loc) => urlXml(loc)).join('')}</urlset>
+${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlternates)}${landingXml}${urlXml(rescudokuAlternates.en, undefined, rescudokuAlternates)}${urlXml(rescudokuAlternates.ar, undefined, rescudokuAlternates)}${urlXml(docsLoc)}${docsPageLocs.map((loc) => urlXml(loc)).join('')}</urlset>
 `;
       await fsp.writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
@@ -163,11 +165,13 @@ ${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlte
         await fsp.writeFile(path.join(outDir, page.path, 'index.html'), page.html, 'utf8');
       }
 
-      // The Rescudoku page comes finished from the game project, so its analytics tags are added here and
-      // a newer copy of the page can replace public/rescudoku/index.html as it is.
+      // The Rescudoku page comes finished from the game project. Its Arabic page and tags are added here.
       const rescudokuPath = path.join(outDir, 'rescudoku', 'index.html');
       const rescudokuHtml = await fsp.readFile(rescudokuPath, 'utf8');
-      await fsp.writeFile(rescudokuPath, rescudokuHtml.replace('</head>', () => `${gtm}\n${ga}\n</head>`), 'utf8');
+      const rescudoku = buildRescudokuPages(rescudokuHtml, base, siteBaseUrl || 'https://www.dawaniyahgames.com/', `${gtm}\n${ga}`);
+      await fsp.writeFile(rescudokuPath, rescudoku.en, 'utf8');
+      await fsp.mkdir(path.join(outDir, 'ar', 'rescudoku'), { recursive: true });
+      await fsp.writeFile(path.join(outDir, 'ar', 'rescudoku', 'index.html'), rescudoku.ar, 'utf8');
 
       await fsp.mkdir(path.join(outDir, 'brand'), { recursive: true });
       for (const file of BRAND_FILES) await fsp.copyFile(path.join(BRAND_DIR, file), path.join(outDir, 'brand', file));

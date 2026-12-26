@@ -68,3 +68,15 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Tells Bing and the other IndexNow search engines (not Google) that the pages may have changed.
+      # The key is public by design: it is also served at /7b164f93b980e6f7c5aa9d299fb70a98.txt.
+      - name: Notify search engines
+        continue-on-error: true
+        run: |
+          site=https://www.dawaniyahgames.com
+          key=7b164f93b980e6f7c5aa9d299fb70a98
+          curl -fsS "$site/sitemap.xml" | grep -oP '(?<=<loc>)[^<]+' \
+            | jq -R . | jq -s --arg key "$key" '{host: "www.dawaniyahgames.com", key: $key, urlList: .}' > urls.json
+          curl -sS -w '\nIndexNow answered %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' \
+            --data @urls.json https://api.indexnow.org/indexnow

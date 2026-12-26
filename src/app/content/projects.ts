@@ -13,7 +13,7 @@ export interface Project {
   id: ProjectId;
   /** Files in public/games: <name>.mp4 with <name>.webp as its poster. */
   video: { en: string; ar: string };
-  /** Folder of the game's own page on this site, which shows Arabic at #ar. It gets the big play button. */
+  /** Folder of the game's own page on this site, with its Arabic under /ar/. It gets the big play button. */
   playPage?: string;
   website?: string;
   wiki?: string;
@@ -23,7 +23,7 @@ export interface Project {
   stores?: Record<StoreId, string | null>;
 }
 
-export const playPageHref = (page: string, lang: 'en' | 'ar', base: string) => `${base}${page}/${lang === 'ar' ? '#ar' : ''}`;
+export const playPageHref = (page: string, lang: 'en' | 'ar', base: string) => `${base}${lang === 'ar' ? 'ar/' : ''}${page}/`;
 
 const OWN: Project[] = [
   { id: 'rescudoku', video: { en: 'rescudoku-en', ar: 'rescudoku-ar' }, playPage: 'rescudoku' },
