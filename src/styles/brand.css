@@ -519,6 +519,7 @@ html[dir='rtl'] .game-tag { font-family: var(--font-ar); }
   box-shadow: 0 16px 28px rgb(15 8 31 / 0.35);
 }
 .game-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 24px; }
+.game-video-link { position: absolute; inset: 0; border-radius: 24px; }
 .game-video-toggle {
   position: absolute;
   inset-inline-end: 10px;

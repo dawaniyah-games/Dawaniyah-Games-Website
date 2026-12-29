@@ -11,6 +11,7 @@ import { buildStaticContent } from './scripts/static-seo-content'
 import { BRAND_FILES, jsonLd, renderLandingPages } from './scripts/landing-pages'
 import { buildRescudokuPages } from './scripts/rescudoku-page';
 import { LANDING_PAGES } from './scripts/landing-content'
+import { PROJECT_GROUPS } from './src/app/content/projects'
 import { SITE_PAGES } from './src/app/content/sitePages'
 import { SOCIAL_LINKS } from './src/app/content/socialLinks'
 
@@ -21,6 +22,11 @@ const AR_META = {
 };
 
 const SAME_AS = [...SOCIAL_LINKS.filter(({ personal }) => !personal).map(({ url }) => url), 'https://github.com/dawaniyah-games/UiFramework'];
+
+// Game wikis whose pages are in public/ in both languages. Until then the home page does not link to them.
+const WIKI_PAGES = PROJECT_GROUPS.flatMap(({ projects }) => projects.map(({ wiki }) => wiki)).filter(
+  (wiki) => wiki && ['', 'ar/'].every((lang) => fs.existsSync(path.resolve(__dirname, `public/${lang}${wiki}/index.html`))),
+);
 
 const BRAND_DIR = path.resolve(__dirname, 'src/assets/brand');
 
@@ -262,6 +268,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
+    define: { __WIKI_PAGES__: JSON.stringify(WIKI_PAGES) },
     plugins: [
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them

@@ -86,6 +86,7 @@ const en = {
       getOn: "Get it on the",
       visitWebsite: "Visit murelle.app",
       openWiki: "Open the wiki",
+      openProject: "Open {{title}}",
     },
     projects: {
       rescudoku: {

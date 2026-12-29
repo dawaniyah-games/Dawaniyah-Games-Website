@@ -2,18 +2,21 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion';
+import { NEW_TAB, type ProjectLink } from './CardSlot';
 
 interface GameVideoProps {
   /** File name in public/games, without the extension. */
   name: string;
   label: string;
+  /** Where a click on the clip goes. The pause button stays on top of it. */
+  link?: ProjectLink;
 }
 
 /**
  * A silent gameplay clip in a phone frame. Nothing downloads until it is on screen, it stops when it
  * leaves, and it waits for a tap when the visitor prefers reduced motion.
  */
-export function GameVideo({ name, label }: GameVideoProps) {
+export function GameVideo({ name, label, link }: GameVideoProps) {
   const { t } = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
   const stoppedRef = useRef(prefersReducedMotion());
@@ -61,6 +64,8 @@ export function GameVideo({ name, label }: GameVideoProps) {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
+      {/* The button beside the clip goes to the same page, so keyboards and screen readers skip this one. */}
+      {link && <a href={link.href} {...(link.external && NEW_TAB)} className="game-video-link" tabIndex={-1} aria-hidden="true" />}
       <button type="button" className="game-video-toggle" onClick={toggle} aria-label={playing ? t('portfolio.pauseVideo') : t('portfolio.playVideo')}>
         {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
       </button>

@@ -86,6 +86,7 @@ const ar = {
       getOn: "حمّله من",
       visitWebsite: "زيارة murelle.app",
       openWiki: "افتح الويكي",
+      openProject: "افتح {{title}}",
     },
     projects: {
       rescudoku: {

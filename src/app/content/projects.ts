@@ -16,6 +16,7 @@ export interface Project {
   /** Folder of the game's own page on this site, with its Arabic under /ar/. It gets the big play button. */
   playPage?: string;
   website?: string;
+  /** Folder of the game's wiki on this site, like playPage. Its links appear once public/ has the page in both languages. */
   wiki?: string;
   /** The game's own account. The studio's accounts are in the footer. */
   tiktok?: string;
@@ -27,8 +28,7 @@ export const playPageHref = (page: string, lang: 'en' | 'ar', base: string) => `
 
 const OWN: Project[] = [
   { id: 'rescudoku', video: { en: 'rescudoku-en', ar: 'rescudoku-ar' }, playPage: 'rescudoku' },
-  // TODO: add `wiki` once the public Dawaniyah Games wiki has an address.
-  { id: 'dreamhome', video: { en: 'dreamhome-en', ar: 'dreamhome-ar' } },
+  { id: 'dreamhome', video: { en: 'dreamhome-en', ar: 'dreamhome-ar' }, wiki: 'dreamhome' },
   {
     id: 'murelle',
     video: { en: 'murelle', ar: 'murelle' },

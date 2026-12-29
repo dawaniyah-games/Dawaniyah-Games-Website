@@ -21,3 +21,6 @@ declare module '*.webp' {
 	const src: string;
 	export default src;
 }
+
+/** Set in vite.config.ts: the game wikis that are part of this build. */
+declare const __WIKI_PAGES__: string[];
