@@ -24,6 +24,13 @@ const SAME_AS = [...SOCIAL_LINKS.filter(({ personal }) => !personal).map(({ url 
 
 const BRAND_DIR = path.resolve(__dirname, 'src/assets/brand');
 
+// The project pages (Dream Home wiki, Rescudoku) always open at the top. Without this the browser returns to
+// where the visitor last was after a refresh or Back, which looks like the page starting at the bottom.
+// The browser saves the position before the page hears about a refresh, so 'manual' has to stay on. A click on
+// a link inside the page turns it off for that one step, so Back between sections still works.
+const START_AT_TOP =
+  `<script>(function(h){var set=function(v){h.scrollRestoration=v};set('manual');addEventListener('pageshow',function(e){if(e.persisted)scrollTo({top:0,behavior:'instant'})});addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href^="#"]'))set('auto')},true);addEventListener('hashchange',function(){set('manual')})})(history)</script>`;
+
 function buildFaqJsonLd(locale: typeof en): string {
   return jsonLd({
     '@context': 'https://schema.org',
@@ -169,10 +176,12 @@ ${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlte
         await fsp.writeFile(path.join(outDir, page.path, 'index.html'), page.html, 'utf8');
       }
 
+      const projectHead = `${START_AT_TOP}\n${analytics}`;
+
       // The Rescudoku page comes finished from the game project. Its Arabic page and tags are added here.
       const rescudokuPath = path.join(outDir, 'rescudoku', 'index.html');
       const rescudokuHtml = await fsp.readFile(rescudokuPath, 'utf8');
-      const rescudoku = buildRescudokuPages(rescudokuHtml, base, siteBaseUrl || 'https://www.dawaniyahgames.com/', analytics);
+      const rescudoku = buildRescudokuPages(rescudokuHtml, base, siteBaseUrl || 'https://www.dawaniyahgames.com/', projectHead);
       await fsp.writeFile(rescudokuPath, rescudoku.en, 'utf8');
       await fsp.mkdir(path.join(outDir, 'ar', 'rescudoku'), { recursive: true });
       await fsp.writeFile(path.join(outDir, 'ar', 'rescudoku', 'index.html'), rescudoku.ar, 'utf8');
@@ -182,7 +191,7 @@ ${urlXml(baseLoc, undefined, homeAlternates)}${urlXml(arLoc, undefined, homeAlte
         const file = path.join(outDir, dir, 'index.html');
         const html = await fsp.readFile(file, 'utf8');
         if (!html.includes('<!--analytics-->')) throw new Error(`${dir}/index.html has no <!--analytics--> marker`);
-        await fsp.writeFile(file, html.replace('<!--analytics-->', () => analytics), 'utf8');
+        await fsp.writeFile(file, html.replace('<!--analytics-->', () => projectHead), 'utf8');
       }
       await fsp.mkdir(path.join(outDir, 'brand'), { recursive: true });
       for (const file of BRAND_FILES) await fsp.copyFile(path.join(BRAND_DIR, file), path.join(outDir, 'brand', file));
