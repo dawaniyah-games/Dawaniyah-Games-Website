@@ -1,7 +1,8 @@
 import React from 'react';
 import { Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { playPageHref, PROJECT_GROUPS, type Project, type StoreId } from '../../content/projects';
+import { PROJECT_GROUPS, type Project, type StoreId } from '../../content/projects';
+import { sitePageHref, type PageLang } from '../../content/sitePages';
 import { PixelDissolve } from '../brand/PixelDissolve';
 import { CardSlot, type ProjectLink } from './cards/CardSlot';
 import { GameVideo } from './cards/GameVideo';
@@ -12,17 +13,10 @@ const SECTIONS = PROJECT_GROUPS.flatMap(({ key, projects }) =>
   projects.map((project, i) => ({ project, heading: i === 0 ? key : null })),
 );
 
-type Lang = 'en' | 'ar';
-
-/** The wiki's address, or nothing while its pages are not part of this build. */
-const wikiHref = ({ wiki }: Project, lang: Lang) =>
-  wiki && __WIKI_PAGES__.includes(wiki) ? playPageHref(wiki, lang, import.meta.env.BASE_URL) : undefined;
-
-function ProjectLinks({ project, lang }: { project: Project; lang: Lang }) {
+function ProjectLinks({ project, lang }: { project: Project; lang: PageLang }) {
   const { t } = useTranslation();
   const stores = Object.entries(project.stores ?? {}) as [StoreId, string | null][];
-  const wiki = wikiHref(project, lang);
-  if (!project.website && !wiki && !project.tiktok && !stores.length) return null;
+  if (!project.website && !project.wiki && !project.tiktok && !stores.length) return null;
 
   // A store that is open is the main button, so it comes first and the website steps back.
   const open = stores.filter(([, url]) => url);
@@ -40,8 +34,8 @@ function ProjectLinks({ project, lang }: { project: Project; lang: Lang }) {
           {t('portfolio.actions.visitWebsite')}
         </a>
       )}
-      {wiki && (
-        <a href={wiki} className="btn btn-night t-button">
+      {project.wiki && (
+        <a href={sitePageHref(project.wiki, lang, import.meta.env.BASE_URL)} className="btn btn-night t-button">
           {t('portfolio.actions.openWiki')}
         </a>
       )}
@@ -70,8 +64,8 @@ export function Portfolio() {
         const text = `portfolio.projects.${project.id}`;
         const title = t(`${text}.title`);
         const tags = t(`${text}.tags`, { returnObjects: true }) as string[];
-        const playHref = project.playPage && playPageHref(project.playPage, lang, import.meta.env.BASE_URL);
-        const wiki = wikiHref(project, lang);
+        const playHref = project.playPage && sitePageHref(project.playPage, lang, import.meta.env.BASE_URL);
+        const wiki = project.wiki && sitePageHref(project.wiki, lang, import.meta.env.BASE_URL);
         // Where the card and the clip go.
         const link: ProjectLink | undefined = playHref
           ? { href: playHref, label: t('portfolio.actions.tapToPlay') }

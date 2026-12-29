@@ -15,13 +15,22 @@ export const SITE_PAGES: SitePage[] = [
   { slug: 'about', en: 'About us', ar: 'من نحن' },
 ];
 
+/** The Dream Home wiki. Its two pages are finished files in public/, so it is not in SITE_PAGES, which are generated. */
+export const DREAM_HOME_WIKI = { slug: 'dreamhome', en: 'Dream Home', ar: 'بيتي' } satisfies SitePage;
+
 export type PageLang = 'en' | 'ar';
 
-/** Links for one language, with paths under `base` (which ends in a slash). */
+/** `base` ends in a slash. */
+export function sitePageHref(slug: string, lang: PageLang, base: string): string {
+  return `${base}${lang === 'ar' ? 'ar/' : ''}${slug}/`;
+}
+
+/** The footer links for one language. */
 export function sitePageLinks(lang: PageLang, base: string) {
-  return SITE_PAGES.filter((page) => page[lang]).map((page) => ({
+  const pages: SitePage[] = [...SITE_PAGES, DREAM_HOME_WIKI];
+  return pages.filter((page) => page[lang]).map((page) => ({
     slug: page.slug,
     label: page[lang] as string,
-    href: `${base}${lang === 'ar' ? 'ar/' : ''}${page.slug}/`,
+    href: sitePageHref(page.slug, lang, base),
   }));
 }

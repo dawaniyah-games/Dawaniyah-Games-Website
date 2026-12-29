@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<!--analytics-->
+<title>Dream Home: How We Make the Game | Dawaniyah Games</title>
+<meta name="description" content="Dream Home is a mobile game in development: win Ludo, Jackaroo, Billiards and Snakes and Ladders, and rebuild an old family house. See the characters, thirty rooms before and after, and how it is made.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2B1B4D">
+<link rel="canonical" href="https://www.dawaniyahgames.com/dreamhome/">
+<link rel="alternate" hreflang="en" href="https://www.dawaniyahgames.com/dreamhome/">
+<link rel="alternate" hreflang="ar" href="https://www.dawaniyahgames.com/ar/dreamhome/">
+<link rel="alternate" hreflang="x-default" href="https://www.dawaniyahgames.com/dreamhome/">
+<link rel="icon" href="img/icon.webp">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dawaniyah Games">
+<meta property="og:title" content="Dream Home: How We Make the Game | Dawaniyah Games"><meta property="og:description" content="Dream Home is a mobile game in development: win Ludo, Jackaroo, Billiards and Snakes and Ladders, and rebuild an old family house. See the characters, thirty rooms before and after, and how it is made.">
+<meta property="og:url" content="https://www.dawaniyahgames.com/dreamhome/"><meta property="og:image" content="https://www.dawaniyahgames.com/dreamhome/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dream Home", "alternateName": "بيتي", "url": "https://www.dawaniyahgames.com/dreamhome/", "image": "https://www.dawaniyahgames.com/dreamhome/og-image.jpg", "description": "Dream Home is a mobile game in development: win Ludo, Jackaroo, Billiards and Snakes and Ladders, and rebuild an old family house. See the characters, thirty rooms before and after, and how it is made.", "inLanguage": ["en", "ar"], "genre": ["Board game", "Home design"], "gamePlatform": ["Android", "iOS"], "author": {"@id": "https://www.dawaniyahgames.com/#organization"}}</script>
+<noscript><style>section[data-r]{display:block!important}.spin input,.seg,.chips{display:none!important}</style></noscript>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700&family=Fredoka:wght@500;600&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#2B1B4D;--red:#B8322A;--saf:#F4B740;--mint:#1F6E56;--sand:#F0D9AE;
+--bg:light-dark(#FFF9EC,#150E24);--ink:light-dark(#2B1B4D,#F6ECD9);--soft:light-dark(#5C4E78,#C5B8DA);--line:light-dark(#E3D3B3,#3A2C58);--card:light-dark(#FFFFFF,#21173A);--act:light-dark(#A32A23,#F4B740)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Baloo Bhaijaan 2",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,"Baloo Bhaijaan 2",system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(29px,4vw,42px)}h1,.h1{font-size:clamp(38px,6vw,60px)}h3{font-size:24px}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.3}
+p{margin:0;max-width:62ch}img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:3px}
+.num{font-family:Fredoka,"Baloo Bhaijaan 2",sans-serif;font-weight:600}
+.band{padding-block:clamp(36px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto;display:grid;gap:clamp(20px,3vw,36px)}
+.night{background:var(--night);color:#FBF1DD;--soft:#D5C8EC;--line:#4B3878;--card:#38266180}
+.saf{background:var(--saf);color:#2B1B4D;--soft:#4A3414;--line:#D29620;--ink:#2B1B4D}
+.redb{background:var(--red);color:#FFF6E4;--soft:#FFE0CF;--line:#D8645C}
+.sky{background:linear-gradient(#C9A8EE,#F3B9C4 55%,#FBD9A8);color:#2B1B4D;--soft:#46325F;--ink:#2B1B4D}
+.head{display:grid;gap:10px}.head p,.soft{color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,4vw,56px);align-items:center}
+.pic{border-radius:18px;width:100%;height:auto}
+figure{margin:0;display:grid;gap:8px;align-content:start}figcaption{font-size:15px;line-height:1.45;color:var(--soft)}
+.sadu{height:22px;background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 0h44v3H0zM0 19h44v3H0z' fill='%23B8322A'/%3E%3Cpath d='M11 4l8 7-8 7-8-7z' fill='%23F4B740'/%3E%3Cpath d='M11 8l3.5 3-3.5 3-3.5-3z' fill='%232B1B4D'/%3E%3Cpath d='M33 4l8 7-8 7-8-7z' fill='%23F7EEDD'/%3E%3Cpath d='M33 8l3.5 3-3.5 3-3.5-3z' fill='%23B8322A'/%3E%3C/svg%3E") repeat-x center}
+/* bar */
+.top{position:sticky;top:0;z-index:20;background:var(--night);color:#FBF1DD}
+.top>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 21px/1.1 Lalezar,"Baloo Bhaijaan 2",sans-serif}
+.brand img{width:40px;height:40px;border-radius:11px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;order:3}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;padding:9px 13px;border-radius:12px;font-weight:600;font-size:16px;min-height:44px}
+.nav a:hover{background:#3D2A69}.nav a[aria-current]{background:var(--saf);color:#2B1B4D}
+#lang{margin-inline-start:auto;background:none;border:2px solid #7C66AE;border-radius:12px;padding:6px 14px;min-height:44px;min-width:64px;font-weight:700;font-size:16px;order:2;text-decoration:none;display:grid;place-items:center}
+@media(min-width:980px){.nav{order:0}}
+@media(max-width:979px){.nav{width:100%}}
+section[data-r]{display:none}section[data-r].on{display:block}
+/* compare */
+.cmp{position:relative;direction:ltr;overflow:hidden;--x:50%;background:var(--sand);touch-action:pan-y}
+.cmp img{width:100%;height:100%;object-fit:cover}
+.cmp img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.cmp::after{content:"";position:absolute;inset-block:0;left:var(--x);width:4px;margin-left:-2px;background:#FFF9EC}
+.cmp .knob{position:absolute;z-index:2;left:var(--x);top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#FFF9EC;display:grid;place-items:center;pointer-events:none;box-shadow:0 2px 0 #2B1B4D55}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}
+.cmp:focus-within .knob{outline:4px solid var(--red)}
+.tag{position:absolute;z-index:2;top:14px;background:#2B1B4D;color:#FBF1DD;border-radius:10px;padding:4px 12px;font-size:15px;font-weight:600;pointer-events:none}
+.tag.a{left:14px}.tag.b{right:14px}
+.round{border-radius:18px}
+/* hero */
+.hero{position:relative;background:#F0D9AE;color:#2B1B4D}
+.hero .cmp{aspect-ratio:2400/1320;max-height:calc(100vh - 130px);width:100%}
+.hero .say{position:absolute;z-index:4;inset-inline-start:max(5vw,16px);bottom:5%;max-width:420px;display:grid;gap:8px;pointer-events:none}
+.hero .say p{font-size:19px;line-height:1.4}
+@media(max-width:900px){.hero .cmp{aspect-ratio:1/1;max-height:none}.hero .cmp img{object-position:52% 40%}.hero .say{position:static;padding:22px max(5vw,16px) 30px;max-width:none}}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(18px,3vw,36px)}
+.steps3 .pic{aspect-ratio:4/3;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:22px 30px}
+.facts b{display:block;font:600 clamp(38px,5vw,58px)/1 Fredoka,sans-serif;color:var(--saf)}.facts span{font-size:16px;line-height:1.35}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.doors a{position:relative;display:block;height:300px;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff}
+.doors img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.doors a:hover img{transform:scale(1.04)}
+.doors div{position:absolute;inset:auto 0 0;padding:12px 18px;background:#2B1B4D;color:#FBF1DD}
+.doors .fit{object-fit:contain;object-position:50% 100%;padding:14px 0 62px}
+/* turntable */
+.spin{display:grid;justify-items:center;gap:6px}
+.sp{height:var(--h,460px);aspect-ratio:272/620;background-size:800% 300%;cursor:grab;touch-action:pan-y;user-select:none}
+.sp:active{cursor:grabbing}
+.spin input,.wide{width:min(240px,100%);accent-color:var(--red);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:7px 16px;border-radius:12px;border:2px solid var(--line);background:none;font-weight:600;font-size:16px}
+.seg button[aria-pressed=true]{background:#2B1B4D;border-color:#2B1B4D;color:#FBF1DD}
+:root[data-theme=dark] :not(.saf,.sky,.night)>.in .seg button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:#2B1B4D}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :not(.saf,.sky,.night)>.in .seg button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:#2B1B4D}}
+.night .seg button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:#2B1B4D}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:34px 18px}
+.cast article{display:grid;justify-items:center;text-align:center;gap:4px;align-content:start}
+.cast p{font-size:16px;line-height:1.45;color:var(--soft)}
+@media(max-width:600px){.cast{grid-template-columns:1fr 1fr;gap:28px 10px}.cast .sp{height:300px}.cast .spin input{width:120px}.cast article:first-child{grid-column:1/-1}.cast article:first-child .sp{height:380px}}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,165px),1fr));gap:14px}
+.strip .pic{aspect-ratio:1/1;object-fit:cover}
+.moods{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.moods img{flex:none;width:190px;border-radius:16px;scroll-snap-align:start}
+.boost .pic{aspect-ratio:10/9;object-fit:contain;background:#FDF5E9}.arenas figure{flex:none;width:min(270px,72vw);scroll-snap-align:start}.arenas img{width:100%;border:3px solid #7C66AE;border-radius:18px}
+.bar{display:grid;gap:14px}.bar div{display:grid;gap:4px}.bar i{display:block;height:30px;border-radius:8px;background:var(--ink)}.bar .s i{background:var(--red)}
+.scroll{overflow-x:auto;border-radius:18px}.scroll .wideimg{min-width:760px;width:100%}
+.chips{display:grid;gap:12px}.chips>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chips b{width:100%;font-size:16px}
+.chips button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:16px}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#FFF6E4}
+#room .cmp{aspect-ratio:1400/790}
+.make{position:relative;aspect-ratio:1500/832;border-radius:18px;overflow:hidden;background:var(--sand)}
+.make img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.make img.on{opacity:1}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;padding:0;margin:0;list-style:none}
+.rules li{border-top:3px solid var(--line);padding-top:12px}.rules b{display:block;font-size:19px}
+.game{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(20px,5vw,70px);align-items:center}
+.game .board{width:min(100%,470px);margin-inline:auto}
+.game:nth-child(even)>:first-child{order:2}@media(max-width:760px){.game:nth-child(even)>:first-child{order:0}}
+.game div{display:grid;gap:10px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:15px;line-height:1.3;direction:ltr}.tri span{direction:inherit}
+.vid{width:100%;height:auto;border-radius:18px;background:#7d7f7b}.phone{width:min(330px,100%);aspect-ratio:9/16;margin-inline:auto;border-radius:24px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}.outs .pic{aspect-ratio:1/1;object-fit:cover}
+footer{background:var(--night);color:#FBF1DD}footer .in{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}
+footer a{color:var(--saf)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+<a class="brand" href="../"><img src="img/icon.webp" alt="" width="40" height="40"><span>Dawaniyah Games</span></a>
+<nav class="nav" aria-label="Pages">
+<a href="#home">Home</a><a href="#judy">Judy</a><a href="#cast">The cast</a><a href="#house">The house</a><a href="#games">The games</a><a href="#making">How we made it</a>
+</nav>
+<a id="lang" href="../ar/dreamhome/" hreflang="ar" lang="ar">عربي</a>
+</div></header>
+<main>
+
+<section data-r="home" class="on">
+<div class="hero">
+<div class="cmp"><img src="img/hero_old.webp" alt="The whole house, old and broken" width="2400" height="1320"><img src="img/hero_modern.webp" alt="The whole house, rebuilt"><span class="tag a">Before</span><span class="tag b">After</span><div class="knob"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#B8322A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9l7 7M17 2l7 7-7 7"/></svg></div><input type="range" min="0" max="100" value="46" aria-label="Slide to compare before and after"></div>
+<div class="say"><h1>Dream Home</h1><p>Win board games. Rebuild Grandpa’s old house. Slide the picture to see what is waiting.</p></div>
+</div>
+<div class="sadu"></div>
+<div class="band"><div class="in">
+<div class="head"><h2>Two games in one</h2><p>Dream Home joins the board games of the diwaniya with a house you bring back to life, room by room.</p></div>
+<div class="steps3">
+<figure><img class="pic" src="img/g_ludo.webp" alt="The Ludo board" loading="lazy"><h3>Play</h3><figcaption>Ludo, Jackaroo, Billiards or Snakes and Ladders. Play online, with friends or against the computer.</figcaption></figure>
+<figure><img class="pic" src="img/step_old.webp" alt="The old kitchen and living room" loading="lazy"><h3>Pick what to fix</h3><figcaption>Your wins pay in Gold Bars. Judy shows you what is broken, and there is plenty.</figcaption></figure>
+<figure><img class="pic" src="img/step_najdi.webp" alt="The same rooms in Classic Najdi" loading="lazy"><h3>Make it yours</h3><figcaption>Choose Classic Najdi, Modern Gulf or Royal Gold for each piece, and watch the house change.</figcaption></figure>
+</div></div></div>
+<div class="band night"><div class="in two">
+<div class="head"><h2>The story starts with a letter</h2><p>Judy is an interior designer. When she comes back to Grandpa Walter’s house, it is dusty, dark and falling apart, and her cousin Rico wants to sell it.</p><p>Then she finds a letter in his handwriting. He asks her to make it a home again. She turns to you: will you help me?</p></div>
+<img src="img/bust_judy.webp" alt="Judy" style="width:min(400px,100%);margin:0 auto calc(-1*clamp(36px,6vw,80px))" loading="lazy">
+</div></div>
+<div class="band"><div class="in">
+<div class="head"><h2>See how it was made</h2><p>This wiki opens the workshop. Turn the characters around, walk through the rooms, and see the versions we threw away.</p></div>
+<div class="facts" style="color:var(--ink)">
+<div><b style="color:var(--act)">30</b><span>rooms and gardens</span></div><div><b style="color:var(--act)">542</b><span>pictures of furniture and objects</span></div><div><b style="color:var(--act)">41</b><span>versions of Judy</span></div><div><b style="color:var(--act)">40,000</b><span>simulated matches to balance one board</span></div></div>
+<div class="doors">
+<a href="#judy" style="background:#F4B740"><img class="fit" src="img/stand_judy_wire.webp" alt="" loading="lazy"><div><h3>Judy</h3></div></a>
+<a href="#cast" style="background:#7A5BB5"><img class="fit" src="img/stand_hamad_paint.webp" alt="" loading="lazy"><div><h3>The cast</h3></div></a>
+<a href="#house"><img src="img/room_up_captain_najdi.webp" alt="" loading="lazy"><div><h3>The house</h3></div></a>
+<a href="#games"><img src="img/g_snake.webp" alt="" loading="lazy"><div><h3>The games</h3></div></a>
+</div></div></div>
+</section>
+
+<section data-r="judy">
+<div class="band saf"><div class="in two">
+<div class="head"><h2 class="h1">Meet Judy</h2><p style="font-size:19px">She tries the old sofa, trips on the rug and gets a face full of soot. She is also the only person in this house who never gives up on it.</p><p>This is the same model you see in the game. Drag to turn her, and switch between her shape, her mesh and her final paint.</p>
+<div class="seg" id="jm"><button type="button" data-v="shape">Shape</button><button type="button" data-v="wire">Mesh</button><button type="button" data-v="paint" aria-pressed="true">Paint</button></div></div>
+<div class="spin" style="--h:min(620px,74vh)"><div class="sp" id="js" data-k="judy_paint"></div><input type="range" min="0" max="23" value="0" aria-label="Turn Judy"></div>
+</div></div>
+<div class="sadu"></div>
+<div class="band"><div class="in">
+<div class="head"><h2>Forty-one versions of one person</h2><p>We kept every version. Early Judy looked older and tired. Her face only felt right at version 22, and the work on her body went on until version 41.</p></div>
+<div class="strip">
+<figure><img class="pic" src="img/j_v03.webp" alt="" loading="lazy"><figcaption>Version 3</figcaption></figure>
+<figure><img class="pic" src="img/j_v05.webp" alt="" loading="lazy"><figcaption>Version 5: first expressions</figcaption></figure>
+<figure><img class="pic" src="img/j_v10.webp" alt="" loading="lazy"><figcaption>Version 10: a new head</figcaption></figure>
+<figure><img class="pic" src="img/j_v22.webp" alt="" loading="lazy"><figcaption>Version 22: that’s her</figcaption></figure>
+<figure><img class="pic" src="img/bust_judy.webp" alt="" loading="lazy" style="background:#F4B740"><figcaption>Version 41: in the game</figcaption></figure>
+</div></div></div>
+<div class="band night"><div class="in two">
+<img class="pic" src="img/j_clay.webp" alt="The first sculpt of Judy in grey" loading="lazy">
+<div class="in"><div class="head"><h2>From 2 million polygons to a phone</h2><p>The detailed sculpt is far too heavy for a phone. We rebuilt her with less than 2 percent of the triangles, then painted the lost detail back into her colours.</p></div>
+<div class="bar" style="--ink:#D5C8EC"><div><span class="num">2,000,000</span><i></i><span class="soft">Detailed sculpt</span></div><div class="s"><span class="num">10,000</span><i style="width:.5%;min-width:5px;background:#F4B740"></i><span class="soft">Judy in the game</span></div></div></div>
+</div></div>
+<div class="band"><div class="in">
+<div class="head"><h2>The eyes took the longest</h2><p>Version after version something felt wrong, and it was always the eyes: blurry lashes, a double lash line, a hard stare. We gave them their own rings of polygons, painted the eyeballs from scratch, and tested every blink halfway.</p></div>
+<div class="strip" style="grid-template-columns:repeat(auto-fit,minmax(min(46%,240px),1fr))">
+<figure><img class="pic" src="img/j_eyewire.webp" alt="" loading="lazy" style="aspect-ratio:3/2"><figcaption>The rings that let the lids close</figcaption></figure>
+<figure><img class="pic" src="img/j_eye_open.webp" alt="" loading="lazy" style="aspect-ratio:3/2"><figcaption>Open</figcaption></figure>
+<figure><img class="pic" src="img/j_eye_side.webp" alt="" loading="lazy" style="aspect-ratio:3/2"><figcaption>From the side</figcaption></figure>
+<figure><img class="pic" src="img/j_eye_half.webp" alt="" loading="lazy" style="aspect-ratio:3/2"><figcaption>Halfway through a blink</figcaption></figure>
+</div></div></div>
+<div class="band redb"><div class="in">
+<div class="head"><h2>She celebrates every win</h2><p>Sixty bones and more than twenty moves. One walk looked like a catwalk, another was too heavy, so we tried again until she simply walked like Judy.</p></div>
+<video class="vid" src="vid/cheers.mp4" poster="vid/cheers.jpg" muted loop playsinline preload="none" width="1440" height="496" data-auto></video>
+</div></div>
+<div class="band"><div class="in">
+<div class="two"><div class="head"><h2>Moods for every letter and every leak</h2><p>In dialogue Judy is a painted portrait. In the rooms her 3D face has nine shapes of its own for smiling, talking and worrying.</p></div>
+<img class="pic" src="img/j_moods.webp" alt="Pencil-style sheet of Judy’s expressions" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;object-position:50% 0"></div>
+<div class="moods" tabindex="0"><img src="img/j_mood0.webp" alt="" loading="lazy" width="380" height="500"><img src="img/j_mood1.webp" alt="" loading="lazy" width="380" height="500"><img src="img/j_mood2.webp" alt="" loading="lazy" width="380" height="500"><img src="img/j_mood3.webp" alt="" loading="lazy" width="380" height="500"><img src="img/j_mood4.webp" alt="" loading="lazy" width="380" height="500"><img src="img/j_mood5.webp" alt="" loading="lazy" width="380" height="500"><img src="img/j_mood6.webp" alt="" loading="lazy" width="380" height="500"></div>
+<div class="two"><div class="head"><h2>Watch her come together</h2><p>Drawing sheet, control rig, face rig, final shot. Twenty-three seconds.</p></div>
+<video class="vid phone" id="jv" src="vid/judy_en.mp4" poster="vid/judy_en.jpg" muted playsinline controls preload="none"></video></div>
+</div></div>
+</section>
+
+<section data-r="cast">
+<div class="band night"><div class="in">
+<div class="head"><h2 class="h1">The people around the house</h2><p style="font-size:19px">Everyone has an opinion about Grandpa’s house. Drag a character to turn them around. You meet them one by one as the story opens.</p></div>
+<div class="cast"><article><div class="spin" style="--h:420px"><div class="sp" data-k="judy_paint"></div><input type="range" min="0" max="23" value="0" aria-label="Turn Judy"></div><h3>Judy</h3><p>The heart of the house. Designer, dreamer, magnet for accidents.</p><p style="font-size:14px">Version <span class="num">41</span> with <span class="num">10,000</span> triangles</p></article><article><div class="spin" style="--h:420px"><div class="sp" data-k="rico_paint"></div><input type="range" min="0" max="23" value="0" aria-label="Turn Cousin Rico"></div><h3>Cousin Rico</h3><p>Walter’s grandson. Thinks the house should be sold, and texts to say so.</p><p style="font-size:14px">Version <span class="num">8</span> with <span class="num">6k to 8k</span> triangles</p></article><article><div class="spin" style="--h:420px"><div class="sp" data-k="lin_paint"></div><input type="range" min="0" max="23" value="0" aria-label="Turn Ms. Lin"></div><h3>Ms. Lin</h3><p>The estate agent. Sharp suit, sharper eyes.</p><p style="font-size:14px">Version <span class="num">10</span> with <span class="num">6k to 8k</span> triangles</p></article><article><div class="spin" style="--h:420px"><div class="sp" data-k="hamad_paint"></div><input type="range" min="0" max="23" value="0" aria-label="Turn Uncle Hamad"></div><h3>Uncle Hamad</h3><p>The neighbour who turns up with coffee just when you need it.</p><p style="font-size:14px">Version <span class="num">12</span> with <span class="num">6k to 8k</span> triangles</p></article><article><div class="spin" style="--h:420px"><div class="sp" data-k="amara_paint"></div><input type="range" min="0" max="23" value="0" aria-label="Turn Aunt Amara"></div><h3>Aunt Amara</h3><p>Judy’s loud, generous aunt. Nobody leaves her table hungry.</p><p style="font-size:14px">Version <span class="num">9</span> with <span class="num">6k to 8k</span> triangles</p></article></div>
+<p class="soft">Grandpa Walter is here too, in the letters he hid around the house.</p>
+</div></div>
+<div class="sadu"></div>
+<div class="band"><div class="in two">
+<div class="head"><h2>The day the men walked like Judy</h2><p>To save time, the first build gave everyone Judy’s walk. Rico swayed across the living room like Judy, and it looked so wrong that we started again.</p><p>Now each character has a walk of their own, and Uncle Hamad takes his time.</p></div>
+<figure><video class="vid" src="vid/walks.mp4" poster="vid/walks.jpg" muted loop playsinline preload="none" width="900" height="790" data-auto></video><div class="tri"><span>Judy</span><span>Rico, first try</span><span>Rico, now</span></div></figure>
+</div></div>
+<div class="band saf"><div class="in">
+<div class="head"><h2>A ghutra that moves like cloth</h2><p>Uncle Hamad’s ghutra was cut in two pieces and split at the shoulders whenever he turned his head. For version 12 we threw it away and made a new one: one piece of cloth, with eleven bones hidden inside so it can bend, hang and sway.</p></div>
+<div class="two" style="align-items:start"><div class="strip" style="grid-template-columns:1fr 1fr"><figure><img class="pic" src="img/c_gh_old.webp" alt="" loading="lazy"><figcaption>Version 11: it breaks when he turns</figcaption></figure><figure><img class="pic" src="img/c_gh_new.webp" alt="" loading="lazy"><figcaption>Version 12: one piece</figcaption></figure></div>
+<video class="vid" src="vid/ghutra.mp4" poster="vid/ghutra.jpg" muted loop playsinline preload="none" width="1380" height="640" data-auto></video></div>
+</div></div>
+</section>
+
+<section data-r="house">
+<div class="band" style="padding-bottom:20px"><div class="in">
+<div class="head"><h2 class="h1">One house, four looks</h2><p style="font-size:19px">Fifteen rooms and fifteen outdoor places, from the front gate to the boathouse. Every one was painted broken and painted finished.</p></div>
+<div class="seg" id="hl"><button type="button" data-v="old">As Judy finds it</button><button type="button" data-v="najdi">Classic Najdi</button><button type="button" data-v="modern">Modern Gulf</button><button type="button" data-v="royal" aria-pressed="true">Royal Gold</button></div>
+<div class="scroll" dir="ltr" tabindex="0"><img class="wideimg" id="hi" src="img/house_royal.webp" alt="The whole house from above" width="2200" height="1320" loading="lazy" style="height:auto"></div>
+</div></div>
+<div class="band" id="room"><div class="in">
+<div class="head"><h2>Walk through the rooms</h2><p>Pick a place, then slide between the day Judy arrives and the day it is done. Chapter 1 opens the first five. The rest open with the story.</p></div>
+<div class="head"><h3 id="rn"></h3><div class="cmp round"><img id="r0" alt=""><img id="r1" alt=""><span class="tag a">Before</span><span class="tag b">After</span><div class="knob"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#B8322A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9l7 7M17 2l7 7-7 7"/></svg></div><input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after"></div>
+<div class="seg" id="rl"><button type="button" data-v="najdi" aria-pressed="true">Classic Najdi</button><button type="button" data-v="modern">Modern Gulf</button><button type="button" data-v="royal">Royal Gold</button></div></div>
+<div class="chips" id="rc"></div>
+</div></div>
+<div class="sadu"></div>
+<div class="band night"><div class="in">
+<div class="head"><h2>How one room is made</h2><p>The kitchen, step by step. Every picture is taken from exactly the same spot, so nothing jumps when the game swaps them.</p></div>
+<div class="seg" id="ms"></div>
+<div class="make" id="mk"><img src="img/step_guide.webp" alt="" loading="lazy"><img src="img/step_paint.webp" alt="" loading="lazy"><img src="img/step_aged.webp" alt="" loading="lazy"><img src="img/step_old.webp" alt="" loading="lazy"><img src="img/step_najdi.webp" alt="" loading="lazy"><img src="img/step_modern.webp" alt="" loading="lazy"><img src="img/step_royal.webp" alt="" loading="lazy"></div>
+<p id="mt" aria-live="polite" style="font-size:18px;min-height:3.2em"></p>
+</div></div>
+<div class="band"><div class="in">
+<div class="head"><h2>The rules of the house</h2><p>It is a painting, but it has to feel like a place where someone lives.</p></div>
+<ul class="rules">
+<li><b>Everything stands on something</b><span class="soft">No lamp hangs from a ceiling you can’t see.</span></li>
+<li><b>Every chair has a reason</b><span class="soft">Seats face the fire, the table or the view. Nothing is there to fill a corner.</span></li>
+<li><b>Judy fits through every door</b><span class="soft">If a sofa blocks the way, the sofa moves.</span></li>
+</ul>
+<figure><img class="pic" src="img/m_doors.webp" alt="Twelve frames of Judy walking through a doorway" loading="lazy"><figcaption>A doorway test in the game: Judy goes behind the wall, through the door and back again. We ran it at doors all over the house.</figcaption></figure>
+</div></div>
+</section>
+
+<section data-r="games">
+<div class="band sky"><div class="in">
+<div class="head"><h2 class="h1">Four games, one diwaniya</h2><p style="font-size:19px">Before the story starts, Judy asks one question: which game do you love most?</p></div>
+<div class="game"><img class="board" src="img/g_ludo.webp" alt="The Ludo board"><div><h2>Ludo</h2><p>The one everybody knows. Two or four players, a Sadu border and little towers for tokens.</p></div></div>
+<div class="game"><img class="board" src="img/g_jack.webp" alt="The Jackaroo board" loading="lazy"><div><h2>Jackaroo</h2><p>Marbles, cards and a partner you had better trust. Play Classic, or Crazy when you want surprises.</p></div></div>
+<figure><img class="pic" src="img/g_cards.webp" alt="The 52 Jackaroo cards" loading="lazy"><figcaption>We drew our own 52 cards so a new player can read them at a glance: the 4 points backwards, the 7 splits in two, and the Jack swaps.</figcaption></figure>
+<div class="game"><img class="board" src="img/g_bill.webp" alt="The billiards table" loading="lazy" style="max-height:560px;width:auto"><div><h2>Billiards</h2><p>8-ball and 9-ball on violet cloth. Aim, add spin, and hold your breath.</p></div></div>
+<div class="game"><img class="board" src="img/g_snake.webp" alt="The Snakes and Ladders board" loading="lazy"><div><h2>Snakes and Ladders</h2><p>Nobody can be better at dice, so the board itself has to be fair. We let a computer play each layout 40,000 times and tuned it until going first gave no real advantage.</p>
+<div class="bar"><div><span>Player who goes first <span class="num">50.4%</span></span><i style="width:50.4%"></i></div><div class="s"><span>Player who goes second <span class="num">49.6%</span></span><i style="width:49.6%"></i></div></div><p class="soft" style="font-size:15px">Wins in simulated two-player matches.</p></div></div>
+</div></div>
+<div class="sadu"></div>
+<div class="band night" id="match"><div class="in">
+<div class="head"><p style="color:var(--saf);font-weight:700">On the drawing board. Not in the game yet.</p><h2>Match, a duel on one board</h2></div>
+<div class="game"><img class="board" style="border:4px solid var(--saf);border-radius:26px" src="img/mt_board.webp" alt="The Match board" loading="lazy" width="1000" height="1000"><div><p style="font-size:19px">Two players take turns on the same pieces. You get five rounds and two moves each round, so every swap you leave behind is a gift to the other side.</p>
+<p class="soft">Every cell you clear is stitched in your colour, and whoever weaves more of the board earns a bonus. Nothing good to play? Shake the finjan to end your turn and charge your booster.</p>
+<img src="img/mt_pieces.webp" alt="The six pieces: diamond, triangle, leaf, cushion, gem and pearl" loading="lazy" style="border-radius:14px;width:100%"><p class="soft" style="font-size:15px">Six pieces from the majlis and the sea. Each has its own shape, so you never have to rely on colour.</p></div></div>
+<div class="head"><h3>Choose one booster before you start</h3></div>
+<div class="strip boost"><figure><img class="pic" src="img/mt_b1.webp" alt="" loading="lazy"><figcaption><b>Falcon</b><br>Snatches five pieces</figcaption></figure><figure><img class="pic" src="img/mt_b2.webp" alt="" loading="lazy"><figcaption><b>Fireworks</b><br>Blast a square of nine</figcaption></figure><figure><img class="pic" src="img/mt_b3.webp" alt="" loading="lazy"><figcaption><b>Sandstorm</b><br>Clears a whole column</figcaption></figure><figure><img class="pic" src="img/mt_b4.webp" alt="" loading="lazy"><figcaption><b>Dhow</b><br>Clears two rows</figcaption></figure><figure><img class="pic" src="img/mt_b5.webp" alt="" loading="lazy"><figcaption><b>Mabkhara</b><br>Paints five pieces your colour</figcaption></figure><figure><img class="pic" src="img/mt_b6.webp" alt="" loading="lazy"><figcaption><b>Oyster</b><br>Pearls count double</figcaption></figure></div>
+<div class="head"><h3>New arenas, new boards</h3><p>Win stars to move from the courtyard to the palace. Both players always get the same board.</p></div>
+<div class="moods arenas" tabindex="0"><figure><img class="pic" src="img/mt_a1.webp" alt="" loading="lazy"><figcaption><b>Courtyard</b><br>A full board to learn on</figcaption></figure><figure><img class="pic" src="img/mt_a2.webp" alt="" loading="lazy"><figcaption><b>Souq</b><br>Match beside the sand to clear it</figcaption></figure><figure><img class="pic" src="img/mt_a3.webp" alt="" loading="lazy"><figcaption><b>Harbour</b><br>Open the oysters for double pearls</figcaption></figure><figure><img class="pic" src="img/mt_a4.webp" alt="" loading="lazy"><figcaption><b>Desert camp</b><br>A storm shuffles a row</figcaption></figure><figure><img class="pic" src="img/mt_a5.webp" alt="" loading="lazy"><figcaption><b>Diwaniya</b><br>Match by the dallah for a free move</figcaption></figure><figure><img class="pic" src="img/mt_a6.webp" alt="" loading="lazy"><figcaption><b>Desert night</b><br>Light up the dark corners</figcaption></figure><figure><img class="pic" src="img/mt_a7.webp" alt="" loading="lazy"><figcaption><b>Palace</b><br>Gold tiles pay double</figcaption></figure></div>
+</div></div>
+<div class="band"><div class="in two"><div class="head"><h2>Friendly by design</h2><p>In a match with strangers you talk with ready phrases and emojis. Free typing is only between friends.</p></div><div class="head"><h2>Practice costs nothing</h2><p>Play any game against the computer as long as you like without risking your Gold Bars.</p></div></div></div>
+</section>
+
+<section data-r="making">
+<div class="band redb"><div class="in two">
+<div class="head"><h2 class="h1">How we made it</h2><p style="font-size:19px">Most of making this game was looking at something that was almost right, and doing it again.</p></div>
+<img src="img/bust_judy_wire.webp" alt="Judy’s mesh" style="width:min(400px,100%);margin:0 auto calc(-1*clamp(36px,6vw,80px))">
+</div></div>
+<div class="sadu"></div>
+<div class="band"><div class="in">
+<div class="head"><h2>AI-assisted, artist-directed</h2><p>We use AI tools for first drafts of paintings and sculpts. A draft is where the work starts. People choose it, reject it, correct it, cut it apart, rebuild it for a phone and check it in the game.</p></div>
+<ul class="rules">
+<li><b>Plan</b><span class="soft">The floor plan is on its 27th version. Rooms grew, moved and disappeared before anyone painted them.</span></li>
+<li><b>Draft</b><span class="soft">A plain clay model fixes the walls and the camera. The painting has to follow it line by line.</span></li>
+<li><b>Rebuild</b><span class="soft">Characters are remodelled, painted, given bones and animated in Blender.</span></li>
+<li><b>Assemble</b><span class="soft">155 objects are cut out one by one and placed in Unity, where Judy can walk around them.</span></li>
+<li><b>Check</b><span class="soft">Every piece is looked at broken, and again in each style.</span></li>
+<li><b>Do it again</b><span class="soft">If one of us says “this looks wrong”, it goes back.</span></li>
+</ul></div></div>
+<div class="band night"><div class="in">
+<div class="head"><h2>What we threw away</h2><p>None of this is in the game. All of it helped us find what is.</p></div>
+<div class="outs">
+<figure><img class="pic" src="img/o_room.webp" alt="" loading="lazy"><figcaption>The first living room. We liked it, but it was a picture on its own and could never join a whole house.</figcaption></figure>
+<figure><img class="pic" src="img/o_estate.webp" alt="" loading="lazy"><figcaption>The first walkable house, built in 3D. It worked, and it looked cold.</figcaption></figure>
+<figure><img class="pic" src="img/o_hall.webp" alt="" loading="lazy"><figcaption>The hall lantern. Without a ceiling it floated in the air, so every hanging light in the house had to go.</figcaption></figure>
+<figure><img class="pic" src="img/j_v05.webp" alt="" loading="lazy"><figcaption>Judy, version 5. Her mouth opened in the wrong place.</figcaption></figure>
+</div></div></div>
+</section>
+</main>
+<footer class="band"><div class="in"><div class="head"><h3>Dream Home is coming soon</h3><p style="color:#D5C8EC">Pictures show work in progress and may still change before release.</p></div><p><a href="../">www.dawaniyahgames.com</a><br><a href="mailto:info@dawaniyahgames.com">info@dawaniyahgames.com</a><br><a href="privacy/">Privacy policy</a></p></div></footer>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],root=document.documentElement;
+const T=(e,a)=>e;
+const ROOMS=[['Chapter 1','الفصل الأول',[['ext_street','The street','الشارع'],['ext_garden','Front garden','الحديقة الأمامية'],['ext_courtyard','Porch','المدخل الخارجي'],['int_hall','Hall','المدخل'],['int_living','Living room','الصالة']]],
+['Inside','داخل البيت',[['int_kitchen','Kitchen','المطبخ'],['int_teen','Bedroom','غرفة النوم'],['int_garage','Garage','الكراج'],['up_dining','Dining room','غرفة الطعام'],['up_lounge','Fireside lounge','جلسة المدفأة'],['up_library','Library','المكتبة'],['up_study','Study','المكتب'],['up_billiards','Billiards room','غرفة البلياردو'],['up_cinema','Cinema','السينما'],['up_captain','Captain’s room','غرفة القبطان'],['up_playroom','Playroom','غرفة اللعب'],['up_party','Party hall','قاعة الحفلات'],['up_spa','Spa','السبا']]],
+['Outside','برّا البيت',[['ext_fountain_garden','Fountain garden','حديقة النافورة'],['ext_blossom','Blossom garden','حديقة الزهور'],['ext_pond','Garden majlis','مجلس الحديقة'],['ext_orchard','Lemon orchard','بستان الليمون'],['ext_zen','Zen garden','الحديقة اليابانية'],['ext_travel','Travel garden','حديقة السفر'],['ext_pool','Pool','المسبح'],['ext_roofdeck','Roof deck','جلسة السطح'],['ext_terrace','Terrace','التراس'],['ext_side','Side garden','الحديقة الجانبية'],['ext_garage_yard','Driveway','مدخل السيارات'],['ext_waterfront','Boathouse','بيت القارب']]]];
+const MAKE=[['guide','Clay','المجسّم','A grey model sets the walls, the doors and the camera. No colour yet.','مجسّم رمادي يحدّد الجدران والأبواب والزاوية. بدون ألوان.'],['paint','Painting','الرسم','The empty room is painted over the model. The two pillars were taken out later.','نرسم الغرفة فاضية فوق المجسّم. العمودين اللي هنا شلناهم بعدين.'],['aged','Aging','التقديم','The same painting again after years with nobody home: cracks, sand and dry leaves.','نفس الرسمة بعد سنين بدون أحد: شقوق ورمل وورق ناشف.'],['old','Broken things','القطع الخربانة','Each piece of furniture is painted on its own, cut out and set in its place.','كل قطعة أثاث مرسومة لوحدها، ومقصوصة ومحطوطة في مكانها.'],['najdi','Classic Najdi','نجدي أصيل','Then every piece is made again in the first style.','بعدها نعيد كل قطعة بالطراز الأول.'],['modern','Modern Gulf','خليجي حديث','And again.','ونعيدها مرة ثانية.'],['royal','Royal Gold','ذهبي ملكي','And once more. One kitchen, seven pictures of the same spot.','ومرة أخيرة. مطبخ واحد، وسبع صور لنفس المكان.']];
+/* pages */
+const pages=$$('section[data-r]').map(s=>s.dataset.r);
+const go=first=>{let r=location.hash.slice(1);if(!pages.includes(r))r='home';for(const s of $$('section[data-r]'))s.classList.toggle('on',s.dataset.r===r);
+ for(const a of $$('.nav a')){const on=a.hash==='#'+r;if(on){a.setAttribute('aria-current','page');const n=a.parentNode,d=a.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollBy({left:d.left+d.width/2-q.left-q.width/2})}else a.removeAttribute('aria-current')}
+ if(r==='house'){const w=$('.scroll');w.scrollLeft=(w.scrollWidth-w.clientWidth)/2}
+ if(!first)scrollTo(0,0)};
+addEventListener('hashchange',()=>go());
+/* compare */
+for(const c of $$('.cmp')){const i=$('input',c),f=()=>c.style.setProperty('--x',i.value+'%');i.oninput=f;f()}
+/* turntables */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const spins=$$('.spin').map(w=>{const s=$('.sp',w),r=$('input',w),o={n:0,seen:false,held:false};
+ const show=()=>{const n=((Math.round(o.n)%24)+24)%24;s.style.backgroundPosition=`${n%8/7*100}% ${Math.floor(n/8)/2*100}%`;r.value=n};
+ o.load=()=>{s.style.backgroundImage=`url(img/turn_${s.dataset.k}.webp)`};o.show=show;let x=0,b=0;
+ s.onpointerdown=e=>{o.held=true;x=e.clientX;b=o.n;s.setPointerCapture(e.pointerId)};
+ s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId)){o.n=b-(e.clientX-x)/13;show()}};
+ r.oninput=()=>{o.held=true;o.n=+r.value;show()};show();o.el=w;return o});
+const see=new IntersectionObserver(es=>{for(const e of es){const o=spins.find(o=>o.el===e.target);o.seen=e.isIntersecting;if(o.seen)o.load()}},{rootMargin:'200px'});
+spins.forEach(o=>see.observe(o.el));
+if(!still)setInterval(()=>{for(const o of spins)if(o.seen&&!o.held){o.n+=1;o.show()}},190);
+/* one-of-many buttons */
+const pick=(box,f)=>box.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $$('button',box))x.setAttribute('aria-pressed',x===b);f(b.dataset.v)};
+for(const b of $$('.seg button'))if(!b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed','false');
+pick($('#jm'),v=>{$('#js').dataset.k='judy_'+v;spins.find(o=>o.el.contains($('#js'))).load()});
+pick($('#hl'),v=>$('#hi').src=`img/house_${v}.webp`);
+$('#rc').innerHTML=ROOMS.map(g=>`<div><b>${T(g[0],g[1])}</b>${g[2].map(r=>`<button type="button" data-v="${r[0]}" aria-pressed="${r[0]==='int_living'}">${T(r[1],r[2])}</button>`).join('')}</div>`).join('');
+let room='int_living',look='najdi';
+const draw=()=>{const r=ROOMS.flatMap(g=>g[2]).find(r=>r[0]===room);$('#rn').innerHTML=T(r[1],r[2]);$('#r0').src=`img/room_${room}_old.webp`;$('#r1').src=`img/room_${room}_${look}.webp`};
+pick($('#rc'),v=>{room=v;draw();const y=$('#room').getBoundingClientRect();if(y.top<-60)$('#room').scrollIntoView({behavior:still?'auto':'smooth'})});pick($('#rl'),v=>{look=v;draw()});
+let roomOn=false;const lazyRoom=new IntersectionObserver(es=>{if(!roomOn&&es.some(e=>e.isIntersecting)){roomOn=true;draw()}},{rootMargin:'600px'});lazyRoom.observe($('#room'));
+$('#ms').innerHTML=MAKE.map((m,i)=>`<button type="button" data-v="${i}" aria-pressed="${!i}">${T(m[1],m[2])}</button>`).join('');
+const step=i=>{$$('#mk img').forEach((g,j)=>{if(j===+i||j===+i+1)g.loading='eager';g.classList.toggle('on',j===+i)});$('#mt').innerHTML=T(MAKE[i][3],MAKE[i][4])};
+pick($('#ms'),step);step(0);
+/* silent clips play while on screen; a click or the space bar pauses them */
+for(const v of $$('[data-auto]')){if(still){v.controls=true;continue}v.tabIndex=0;const t=()=>{if(v.paused){v.dataset.off='';v.play()}else{v.dataset.off=1;v.pause()}};v.onclick=t;v.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}}}
+if(!still){const pl=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!e.target.dataset.off)e.target.play().catch(()=>{});else e.target.pause()}},{threshold:.35});$$('[data-auto]').forEach(v=>pl.observe(v))}
+$('#lang').onclick=e=>{e.currentTarget.hash=location.hash};
+go(true);
+}
+</script>
+</body>
+</html>

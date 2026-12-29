@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--analytics-->
+<title>بيتي: كيف نصنع اللعبة | ديوانية الألعاب</title>
+<meta name="description" content="«بيتي» لعبة جوال قيد التطوير: اكسب في اللودو والجاكارو والبلياردو والسلم والثعبان، وجدّد بيت الجد القديم. شوف الشخصيات و30 غرفة وحديقة قبل وبعد، وكيف انصنعت.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2B1B4D">
+<link rel="canonical" href="https://www.dawaniyahgames.com/ar/dreamhome/">
+<link rel="alternate" hreflang="en" href="https://www.dawaniyahgames.com/dreamhome/">
+<link rel="alternate" hreflang="ar" href="https://www.dawaniyahgames.com/ar/dreamhome/">
+<link rel="alternate" hreflang="x-default" href="https://www.dawaniyahgames.com/dreamhome/">
+<link rel="icon" href="../../dreamhome/img/icon.webp">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dawaniyah Games">
+<meta property="og:title" content="بيتي: كيف نصنع اللعبة | ديوانية الألعاب"><meta property="og:description" content="«بيتي» لعبة جوال قيد التطوير: اكسب في اللودو والجاكارو والبلياردو والسلم والثعبان، وجدّد بيت الجد القديم. شوف الشخصيات و30 غرفة وحديقة قبل وبعد، وكيف انصنعت.">
+<meta property="og:url" content="https://www.dawaniyahgames.com/ar/dreamhome/"><meta property="og:image" content="https://www.dawaniyahgames.com/dreamhome/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dream Home", "alternateName": "بيتي", "url": "https://www.dawaniyahgames.com/ar/dreamhome/", "image": "https://www.dawaniyahgames.com/dreamhome/og-image.jpg", "description": "«بيتي» لعبة جوال قيد التطوير: اكسب في اللودو والجاكارو والبلياردو والسلم والثعبان، وجدّد بيت الجد القديم. شوف الشخصيات و30 غرفة وحديقة قبل وبعد، وكيف انصنعت.", "inLanguage": ["en", "ar"], "genre": ["Board game", "Home design"], "gamePlatform": ["Android", "iOS"], "author": {"@id": "https://www.dawaniyahgames.com/#organization"}}</script>
+<noscript><style>section[data-r]{display:block!important}.spin input,.seg,.chips{display:none!important}</style></noscript>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700&family=Fredoka:wght@500;600&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#2B1B4D;--red:#B8322A;--saf:#F4B740;--mint:#1F6E56;--sand:#F0D9AE;
+--bg:light-dark(#FFF9EC,#150E24);--ink:light-dark(#2B1B4D,#F6ECD9);--soft:light-dark(#5C4E78,#C5B8DA);--line:light-dark(#E3D3B3,#3A2C58);--card:light-dark(#FFFFFF,#21173A);--act:light-dark(#A32A23,#F4B740)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Baloo Bhaijaan 2",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,"Baloo Bhaijaan 2",system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(29px,4vw,42px)}h1,.h1{font-size:clamp(38px,6vw,60px)}h3{font-size:24px}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.3}
+p{margin:0;max-width:62ch}img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:3px}
+.num{font-family:Fredoka,"Baloo Bhaijaan 2",sans-serif;font-weight:600}
+.band{padding-block:clamp(36px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto;display:grid;gap:clamp(20px,3vw,36px)}
+.night{background:var(--night);color:#FBF1DD;--soft:#D5C8EC;--line:#4B3878;--card:#38266180}
+.saf{background:var(--saf);color:#2B1B4D;--soft:#4A3414;--line:#D29620;--ink:#2B1B4D}
+.redb{background:var(--red);color:#FFF6E4;--soft:#FFE0CF;--line:#D8645C}
+.sky{background:linear-gradient(#C9A8EE,#F3B9C4 55%,#FBD9A8);color:#2B1B4D;--soft:#46325F;--ink:#2B1B4D}
+.head{display:grid;gap:10px}.head p,.soft{color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,4vw,56px);align-items:center}
+.pic{border-radius:18px;width:100%;height:auto}
+figure{margin:0;display:grid;gap:8px;align-content:start}figcaption{font-size:15px;line-height:1.45;color:var(--soft)}
+.sadu{height:22px;background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 0h44v3H0zM0 19h44v3H0z' fill='%23B8322A'/%3E%3Cpath d='M11 4l8 7-8 7-8-7z' fill='%23F4B740'/%3E%3Cpath d='M11 8l3.5 3-3.5 3-3.5-3z' fill='%232B1B4D'/%3E%3Cpath d='M33 4l8 7-8 7-8-7z' fill='%23F7EEDD'/%3E%3Cpath d='M33 8l3.5 3-3.5 3-3.5-3z' fill='%23B8322A'/%3E%3C/svg%3E") repeat-x center}
+/* bar */
+.top{position:sticky;top:0;z-index:20;background:var(--night);color:#FBF1DD}
+.top>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 21px/1.1 Lalezar,"Baloo Bhaijaan 2",sans-serif}
+.brand img{width:40px;height:40px;border-radius:11px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;order:3}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;padding:9px 13px;border-radius:12px;font-weight:600;font-size:16px;min-height:44px}
+.nav a:hover{background:#3D2A69}.nav a[aria-current]{background:var(--saf);color:#2B1B4D}
+#lang{margin-inline-start:auto;background:none;border:2px solid #7C66AE;border-radius:12px;padding:6px 14px;min-height:44px;min-width:64px;font-weight:700;font-size:16px;order:2;text-decoration:none;display:grid;place-items:center}
+@media(min-width:980px){.nav{order:0}}
+@media(max-width:979px){.nav{width:100%}}
+section[data-r]{display:none}section[data-r].on{display:block}
+/* compare */
+.cmp{position:relative;direction:ltr;overflow:hidden;--x:50%;background:var(--sand);touch-action:pan-y}
+.cmp img{width:100%;height:100%;object-fit:cover}
+.cmp img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.cmp::after{content:"";position:absolute;inset-block:0;left:var(--x);width:4px;margin-left:-2px;background:#FFF9EC}
+.cmp .knob{position:absolute;z-index:2;left:var(--x);top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#FFF9EC;display:grid;place-items:center;pointer-events:none;box-shadow:0 2px 0 #2B1B4D55}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}
+.cmp:focus-within .knob{outline:4px solid var(--red)}
+.tag{position:absolute;z-index:2;top:14px;background:#2B1B4D;color:#FBF1DD;border-radius:10px;padding:4px 12px;font-size:15px;font-weight:600;pointer-events:none}
+.tag.a{left:14px}.tag.b{right:14px}
+.round{border-radius:18px}
+/* hero */
+.hero{position:relative;background:#F0D9AE;color:#2B1B4D}
+.hero .cmp{aspect-ratio:2400/1320;max-height:calc(100vh - 130px);width:100%}
+.hero .say{position:absolute;z-index:4;inset-inline-start:max(5vw,16px);bottom:5%;max-width:420px;display:grid;gap:8px;pointer-events:none}
+.hero .say p{font-size:19px;line-height:1.4}
+@media(max-width:900px){.hero .cmp{aspect-ratio:1/1;max-height:none}.hero .cmp img{object-position:52% 40%}.hero .say{position:static;padding:22px max(5vw,16px) 30px;max-width:none}}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(18px,3vw,36px)}
+.steps3 .pic{aspect-ratio:4/3;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:22px 30px}
+.facts b{display:block;font:600 clamp(38px,5vw,58px)/1 Fredoka,sans-serif;color:var(--saf)}.facts span{font-size:16px;line-height:1.35}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.doors a{position:relative;display:block;height:300px;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff}
+.doors img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.doors a:hover img{transform:scale(1.04)}
+.doors div{position:absolute;inset:auto 0 0;padding:12px 18px;background:#2B1B4D;color:#FBF1DD}
+.doors .fit{object-fit:contain;object-position:50% 100%;padding:14px 0 62px}
+/* turntable */
+.spin{display:grid;justify-items:center;gap:6px}
+.sp{height:var(--h,460px);aspect-ratio:272/620;background-size:800% 300%;cursor:grab;touch-action:pan-y;user-select:none}
+.sp:active{cursor:grabbing}
+.spin input,.wide{width:min(240px,100%);accent-color:var(--red);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:7px 16px;border-radius:12px;border:2px solid var(--line);background:none;font-weight:600;font-size:16px}
+.seg button[aria-pressed=true]{background:#2B1B4D;border-color:#2B1B4D;color:#FBF1DD}
+:root[data-theme=dark] :not(.saf,.sky,.night)>.in .seg button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:#2B1B4D}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :not(.saf,.sky,.night)>.in .seg button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:#2B1B4D}}
+.night .seg button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:#2B1B4D}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:34px 18px}
+.cast article{display:grid;justify-items:center;text-align:center;gap:4px;align-content:start}
+.cast p{font-size:16px;line-height:1.45;color:var(--soft)}
+@media(max-width:600px){.cast{grid-template-columns:1fr 1fr;gap:28px 10px}.cast .sp{height:300px}.cast .spin input{width:120px}.cast article:first-child{grid-column:1/-1}.cast article:first-child .sp{height:380px}}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,165px),1fr));gap:14px}
+.strip .pic{aspect-ratio:1/1;object-fit:cover}
+.moods{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.moods img{flex:none;width:190px;border-radius:16px;scroll-snap-align:start}
+.boost .pic{aspect-ratio:10/9;object-fit:contain;background:#FDF5E9}.arenas figure{flex:none;width:min(270px,72vw);scroll-snap-align:start}.arenas img{width:100%;border:3px solid #7C66AE;border-radius:18px}
+.bar{display:grid;gap:14px}.bar div{display:grid;gap:4px}.bar i{display:block;height:30px;border-radius:8px;background:var(--ink)}.bar .s i{background:var(--red)}
+.scroll{overflow-x:auto;border-radius:18px}.scroll .wideimg{min-width:760px;width:100%}
+.chips{display:grid;gap:12px}.chips>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chips b{width:100%;font-size:16px}
+.chips button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:16px}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#FFF6E4}
+#room .cmp{aspect-ratio:1400/790}
+.make{position:relative;aspect-ratio:1500/832;border-radius:18px;overflow:hidden;background:var(--sand)}
+.make img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.make img.on{opacity:1}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;padding:0;margin:0;list-style:none}
+.rules li{border-top:3px solid var(--line);padding-top:12px}.rules b{display:block;font-size:19px}
+.game{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(20px,5vw,70px);align-items:center}
+.game .board{width:min(100%,470px);margin-inline:auto}
+.game:nth-child(even)>:first-child{order:2}@media(max-width:760px){.game:nth-child(even)>:first-child{order:0}}
+.game div{display:grid;gap:10px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:15px;line-height:1.3;direction:ltr}.tri span{direction:inherit}
+.vid{width:100%;height:auto;border-radius:18px;background:#7d7f7b}.phone{width:min(330px,100%);aspect-ratio:9/16;margin-inline:auto;border-radius:24px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}.outs .pic{aspect-ratio:1/1;object-fit:cover}
+footer{background:var(--night);color:#FBF1DD}footer .in{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}
+footer a{color:var(--saf)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+<a class="brand" href="../"><img src="../../dreamhome/img/icon.webp" alt="" width="40" height="40"><span>ديوانية الألعاب</span></a>
+<nav class="nav" aria-label="Pages">
+<a href="#home">الرئيسية</a><a href="#judy">جودي</a><a href="#cast">الشخصيات</a><a href="#house">البيت</a><a href="#games">الألعاب</a><a href="#making">كيف سوّيناها</a>
+</nav>
+<a id="lang" href="../../dreamhome/" hreflang="en" lang="en">English</a>
+</div></header>
+<main>
+
+<section data-r="home" class="on">
+<div class="hero">
+<div class="cmp"><img src="../../dreamhome/img/hero_old.webp" alt="البيت كامل، قديم وخربان" width="2400" height="1320"><img src="../../dreamhome/img/hero_modern.webp" alt="البيت كامل بعد التجديد"><span class="tag a">قبل</span><span class="tag b">بعد</span><div class="knob"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#B8322A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9l7 7M17 2l7 7-7 7"/></svg></div><input type="range" min="0" max="100" value="46" aria-label="اسحب للمقارنة بين قبل وبعد"></div>
+<div class="say"><h1>بيتي</h1><p>اكسب في الألعاب، وجدّد بيت الجد القديم. اسحب الصورة وشوف وش ينتظرك.</p></div>
+</div>
+<div class="sadu"></div>
+<div class="band"><div class="in">
+<div class="head"><h2>لعبتين في لعبة</h2><p>«بيتي» تجمع ألعاب الديوانية مع بيت ترجّعه للحياة، غرفة غرفة.</p></div>
+<div class="steps3">
+<figure><img class="pic" src="../../dreamhome/img/g_ludo.webp" alt="لوح اللودو" loading="lazy"><h3>العب</h3><figcaption>لودو أو جاكارو أو بلياردو أو السلم والثعبان. أونلاين، أو مع ربعك، أو ضد الكمبيوتر.</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/step_old.webp" alt="المطبخ والصالة قبل التجديد" loading="lazy"><h3>اختر وش تصلّح</h3><figcaption>فوزك يعطيك سبائك ذهب. وجودي توريك وش الخربان، وهو كثير.</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/step_najdi.webp" alt="نفس الغرف بالطراز النجدي" loading="lazy"><h3>خلّه على ذوقك</h3><figcaption>اختر لكل قطعة: نجدي أصيل، خليجي حديث، أو ذهبي ملكي. وشوف البيت يتغيّر.</figcaption></figure>
+</div></div></div>
+<div class="band night"><div class="in two">
+<div class="head"><h2>القصة تبدأ برسالة</h2><p>جودي مصمّمة ديكور. رجعت لبيت جدّها والتر ولقته مغبّر ومظلم ومكسّر، وولد عمها ريكو يبي يبيعه.</p><p>وبعدها لقت رسالة بخط يده. يطلب منها ترجّعه بيت مثل أول. فالتفتت عليك: بتساعدني؟</p></div>
+<img src="../../dreamhome/img/bust_judy.webp" alt="جودي" style="width:min(400px,100%);margin:0 auto calc(-1*clamp(36px,6vw,80px))" loading="lazy">
+</div></div>
+<div class="band"><div class="in">
+<div class="head"><h2>شوف كيف انصنعت</h2><p>هالويكي يفتح لك الورشة. لف الشخصيات، تجوّل في الغرف، وشوف النسخ اللي رميناها.</p></div>
+<div class="facts" style="color:var(--ink)">
+<div><b style="color:var(--act)">30</b><span>غرفة وحديقة</span></div><div><b style="color:var(--act)">542</b><span>صورة للأثاث والقطع</span></div><div><b style="color:var(--act)">41</b><span>نسخة من جودي</span></div><div><b style="color:var(--act)">40,000</b><span>مباراة تجريبية لضبط لوح واحد</span></div></div>
+<div class="doors">
+<a href="#judy" style="background:#F4B740"><img class="fit" src="../../dreamhome/img/stand_judy_wire.webp" alt="" loading="lazy"><div><h3>جودي</h3></div></a>
+<a href="#cast" style="background:#7A5BB5"><img class="fit" src="../../dreamhome/img/stand_hamad_paint.webp" alt="" loading="lazy"><div><h3>الشخصيات</h3></div></a>
+<a href="#house"><img src="../../dreamhome/img/room_up_captain_najdi.webp" alt="" loading="lazy"><div><h3>البيت</h3></div></a>
+<a href="#games"><img src="../../dreamhome/img/g_snake.webp" alt="" loading="lazy"><div><h3>الألعاب</h3></div></a>
+</div></div></div>
+</section>
+
+<section data-r="judy">
+<div class="band saf"><div class="in two">
+<div class="head"><h2 class="h1">تعرّفوا على جودي</h2><p style="font-size:19px">تجرّب الكنبة القديمة، وتتعثّر في الزولية، ويتعبّى وجهها سخام. وهي الوحيدة اللي ما تيأس من هالبيت.</p><p>هذا نفس المجسّم اللي تشوفه في اللعبة. اسحب عشان تلفها، وبدّل بين الشكل والشبكة والتلوين.</p>
+<div class="seg" id="jm"><button type="button" data-v="shape">الشكل</button><button type="button" data-v="wire">الشبكة</button><button type="button" data-v="paint" aria-pressed="true">التلوين</button></div></div>
+<div class="spin" style="--h:min(620px,74vh)"><div class="sp" id="js" data-k="judy_paint"></div><input type="range" min="0" max="23" value="0" aria-label="لف جودي"></div>
+</div></div>
+<div class="sadu"></div>
+<div class="band"><div class="in">
+<div class="head"><h2>41 نسخة لشخصية وحدة</h2><p>احتفظنا بكل نسخة. جودي في البداية كان شكلها أكبر وتعبان. ما ضبط وجهها إلا في النسخة 22، واستمر الشغل على جسمها إلى النسخة 41.</p></div>
+<div class="strip">
+<figure><img class="pic" src="../../dreamhome/img/j_v03.webp" alt="" loading="lazy"><figcaption>النسخة 3</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/j_v05.webp" alt="" loading="lazy"><figcaption>النسخة 5: أول تعابير</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/j_v10.webp" alt="" loading="lazy"><figcaption>النسخة 10: راس جديد</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/j_v22.webp" alt="" loading="lazy"><figcaption>النسخة 22: هذي هي</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/bust_judy.webp" alt="" loading="lazy" style="background:#F4B740"><figcaption>النسخة 41: في اللعبة</figcaption></figure>
+</div></div></div>
+<div class="band night"><div class="in two">
+<img class="pic" src="../../dreamhome/img/j_clay.webp" alt="أول مجسّم لجودي بالرمادي" loading="lazy">
+<div class="in"><div class="head"><h2>من مليوني مضلّع إلى الجوال</h2><p>المجسّم المفصّل ثقيل جدًا على الجوال. أعدنا بناءها بأقل من 2% من المثلثات، ورجّعنا التفاصيل بالرسم على ألوانها.</p></div>
+<div class="bar" style="--ink:#D5C8EC"><div><span class="num">2,000,000</span><i></i><span class="soft">المجسّم المفصّل</span></div><div class="s"><span class="num">10,000</span><i style="width:.5%;min-width:5px;background:#F4B740"></i><span class="soft">جودي في اللعبة</span></div></div></div>
+</div></div>
+<div class="band"><div class="in">
+<div class="head"><h2>العيون أخذت أطول وقت</h2><p>نسخة ورا نسخة وفيه شي مو مضبوط، ودايم السبب العيون: رموش مغبّشة، وخط رموش مكرّر، ونظرة جامدة. عطيناها حلقات خاصة من المضلّعات، ورسمنا العين من الصفر، واختبرنا كل رمشة وهي في نصها.</p></div>
+<div class="strip" style="grid-template-columns:repeat(auto-fit,minmax(min(46%,240px),1fr))">
+<figure><img class="pic" src="../../dreamhome/img/j_eyewire.webp" alt="" loading="lazy" style="aspect-ratio:3/2"><figcaption>الحلقات اللي تخلي الجفن يقفل</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/j_eye_open.webp" alt="" loading="lazy" style="aspect-ratio:3/2"><figcaption>مفتوحة</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/j_eye_side.webp" alt="" loading="lazy" style="aspect-ratio:3/2"><figcaption>من الجنب</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/j_eye_half.webp" alt="" loading="lazy" style="aspect-ratio:3/2"><figcaption>نص الرمشة</figcaption></figure>
+</div></div></div>
+<div class="band redb"><div class="in">
+<div class="head"><h2>تحتفل بكل فوز</h2><p>ستين عظمة وأكثر من عشرين حركة. مشية طلعت كأنها عرض أزياء، ومشية ثانية ثقيلة، فكرّرنا إلين صارت تمشي مثل جودي وبس.</p></div>
+<video class="vid" src="../../dreamhome/vid/cheers.mp4" poster="../../dreamhome/vid/cheers.jpg" muted loop playsinline preload="none" width="1440" height="496" data-auto></video>
+</div></div>
+<div class="band"><div class="in">
+<div class="two"><div class="head"><h2>مزاج لكل رسالة وكل تسريب</h2><p>في الحوار جودي صورة مرسومة. وفي الغرف وجهها ثلاثي الأبعاد له تسع حركات للابتسامة والكلام والقلق.</p></div>
+<img class="pic" src="../../dreamhome/img/j_moods.webp" alt="ورقة تعابير جودي بأسلوب الرصاص" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;object-position:50% 0"></div>
+<div class="moods" tabindex="0"><img src="../../dreamhome/img/j_mood0.webp" alt="" loading="lazy" width="380" height="500"><img src="../../dreamhome/img/j_mood1.webp" alt="" loading="lazy" width="380" height="500"><img src="../../dreamhome/img/j_mood2.webp" alt="" loading="lazy" width="380" height="500"><img src="../../dreamhome/img/j_mood3.webp" alt="" loading="lazy" width="380" height="500"><img src="../../dreamhome/img/j_mood4.webp" alt="" loading="lazy" width="380" height="500"><img src="../../dreamhome/img/j_mood5.webp" alt="" loading="lazy" width="380" height="500"><img src="../../dreamhome/img/j_mood6.webp" alt="" loading="lazy" width="380" height="500"></div>
+<div class="two"><div class="head"><h2>شوفها وهي تتكوّن</h2><p>ورقة الرسم، ثم أدوات التحريك، ثم الوجه، ثم اللقطة النهائية. 23 ثانية.</p></div>
+<video class="vid phone" id="jv" src="../../dreamhome/vid/judy_ar.mp4" poster="../../dreamhome/vid/judy_ar.jpg" muted playsinline controls preload="none"></video></div>
+</div></div>
+</section>
+
+<section data-r="cast">
+<div class="band night"><div class="in">
+<div class="head"><h2 class="h1">أهل البيت وجيرانه</h2><p style="font-size:19px">كل واحد له رأي في بيت الجد. اسحب الشخصية عشان تلفها. وبتقابلهم واحد واحد مع القصة.</p></div>
+<div class="cast"><article><div class="spin" style="--h:420px"><div class="sp" data-k="judy_paint"></div><input type="range" min="0" max="23" value="0" aria-label="لف جودي"></div><h3>جودي</h3><p>قلب البيت. مصمّمة وحالمة والحوادث تلحقها.</p><p style="font-size:14px">النسخة <span class="num">41</span> وفيها <span class="num">10,000</span> مثلث</p></article><article><div class="spin" style="--h:420px"><div class="sp" data-k="rico_paint"></div><input type="range" min="0" max="23" value="0" aria-label="لف ريكو"></div><h3>ريكو</h3><p>حفيد والتر. يشوف إن البيت لازم ينباع، ويرسل عشان يذكّرك.</p><p style="font-size:14px">النسخة <span class="num">8</span> وفيها من 6 إلى 8 آلاف مثلث</p></article><article><div class="spin" style="--h:420px"><div class="sp" data-k="lin_paint"></div><input type="range" min="0" max="23" value="0" aria-label="لف مس لين"></div><h3>مس لين</h3><p>مندوبة العقار. بدلة مرتّبة ونظرة ما يفوتها شي.</p><p style="font-size:14px">النسخة <span class="num">10</span> وفيها من 6 إلى 8 آلاف مثلث</p></article><article><div class="spin" style="--h:420px"><div class="sp" data-k="hamad_paint"></div><input type="range" min="0" max="23" value="0" aria-label="لف العم حمد"></div><h3>العم حمد</h3><p>الجار اللي يجيك بالقهوة وقت حاجتك لها.</p><p style="font-size:14px">النسخة <span class="num">12</span> وفيها من 6 إلى 8 آلاف مثلث</p></article><article><div class="spin" style="--h:420px"><div class="sp" data-k="amara_paint"></div><input type="range" min="0" max="23" value="0" aria-label="لف العمّة أمارا"></div><h3>العمّة أمارا</h3><p>عمّة جودي، صوتها عالي وقلبها كبير. ما أحد يقوم من سفرتها جوعان.</p><p style="font-size:14px">النسخة <span class="num">9</span> وفيها من 6 إلى 8 آلاف مثلث</p></article></div>
+<p class="soft">والجد والتر موجود بعد، في الرسايل اللي خبّاها في البيت.</p>
+</div></div>
+<div class="sadu"></div>
+<div class="band"><div class="in two">
+<div class="head"><h2>يوم مشى الرجال مثل جودي</h2><p>عشان نختصر الوقت، أول نسخة عطينا الكل مشية جودي. مشى ريكو يتمايل في الصالة مثل جودي، وكان شكلها غلط لدرجة إننا بدينا من جديد.</p><p>الحين كل شخصية لها مشيتها، والعم حمد يمشي على راحته.</p></div>
+<figure><video class="vid" src="../../dreamhome/vid/walks.mp4" poster="../../dreamhome/vid/walks.jpg" muted loop playsinline preload="none" width="900" height="790" data-auto></video><div class="tri"><span>جودي</span><span>ريكو، أول محاولة</span><span>ريكو، الحين</span></div></figure>
+</div></div>
+<div class="band saf"><div class="in">
+<div class="head"><h2>غترة تتحرّك مثل القماش</h2><p>غترة العم حمد كانت قطعتين، وتنفصل عند الكتف كل ما لف راسه. في النسخة 12 رميناها وسوّينا وحدة جديدة: قطعة قماش وحدة، وفيها 11 عظمة مخفية عشان تنثني وتنسدل وتتحرّك.</p></div>
+<div class="two" style="align-items:start"><div class="strip" style="grid-template-columns:1fr 1fr"><figure><img class="pic" src="../../dreamhome/img/c_gh_old.webp" alt="" loading="lazy"><figcaption>النسخة 11: تنكسر إذا لف</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/c_gh_new.webp" alt="" loading="lazy"><figcaption>النسخة 12: قطعة وحدة</figcaption></figure></div>
+<video class="vid" src="../../dreamhome/vid/ghutra.mp4" poster="../../dreamhome/vid/ghutra.jpg" muted loop playsinline preload="none" width="1380" height="640" data-auto></video></div>
+</div></div>
+</section>
+
+<section data-r="house">
+<div class="band" style="padding-bottom:20px"><div class="in">
+<div class="head"><h2 class="h1">بيت واحد بأربع أشكال</h2><p style="font-size:19px">15 غرفة و15 مكان خارجي، من باب الشارع إلى بيت القارب. وكل واحد مرسوم وهو خربان ومرسوم وهو جاهز.</p></div>
+<div class="seg" id="hl"><button type="button" data-v="old">مثل ما لقته جودي</button><button type="button" data-v="najdi">نجدي أصيل</button><button type="button" data-v="modern">خليجي حديث</button><button type="button" data-v="royal" aria-pressed="true">ذهبي ملكي</button></div>
+<div class="scroll" dir="ltr" tabindex="0"><img class="wideimg" id="hi" src="../../dreamhome/img/house_royal.webp" alt="البيت كامل من فوق" width="2200" height="1320" loading="lazy" style="height:auto"></div>
+</div></div>
+<div class="band" id="room"><div class="in">
+<div class="head"><h2>تجوّل في الغرف</h2><p>اختر مكان، واسحب بين يوم وصول جودي ويوم يخلص. الفصل الأول يفتح أول خمسة، والباقي يفتح مع القصة.</p></div>
+<div class="head"><h3 id="rn"></h3><div class="cmp round"><img id="r0" alt=""><img id="r1" alt=""><span class="tag a">قبل</span><span class="tag b">بعد</span><div class="knob"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#B8322A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9l7 7M17 2l7 7-7 7"/></svg></div><input type="range" min="0" max="100" value="50" aria-label="اسحب للمقارنة بين قبل وبعد"></div>
+<div class="seg" id="rl"><button type="button" data-v="najdi" aria-pressed="true">نجدي أصيل</button><button type="button" data-v="modern">خليجي حديث</button><button type="button" data-v="royal">ذهبي ملكي</button></div></div>
+<div class="chips" id="rc"></div>
+</div></div>
+<div class="sadu"></div>
+<div class="band night"><div class="in">
+<div class="head"><h2>كيف تنصنع غرفة وحدة</h2><p>المطبخ خطوة بخطوة. كل صورة من نفس الزاوية بالضبط، عشان ما يتحرّك شي إذا بدّلتها اللعبة.</p></div>
+<div class="seg" id="ms"></div>
+<div class="make" id="mk"><img src="../../dreamhome/img/step_guide.webp" alt="" loading="lazy"><img src="../../dreamhome/img/step_paint.webp" alt="" loading="lazy"><img src="../../dreamhome/img/step_aged.webp" alt="" loading="lazy"><img src="../../dreamhome/img/step_old.webp" alt="" loading="lazy"><img src="../../dreamhome/img/step_najdi.webp" alt="" loading="lazy"><img src="../../dreamhome/img/step_modern.webp" alt="" loading="lazy"><img src="../../dreamhome/img/step_royal.webp" alt="" loading="lazy"></div>
+<p id="mt" aria-live="polite" style="font-size:18px;min-height:3.2em"></p>
+</div></div>
+<div class="band"><div class="in">
+<div class="head"><h2>قوانين البيت</h2><p>هو رسمة، بس لازم تحس إن فيه أحد ساكن.</p></div>
+<ul class="rules">
+<li><b>كل شي واقف على شي</b><span class="soft">ما فيه لمبة معلّقة من سقف ما تشوفه.</span></li>
+<li><b>كل كرسي له سبب</b><span class="soft">الكراسي تقابل المدفأة أو الطاولة أو المنظر. ما نحط شي عشان نعبّي زاوية.</span></li>
+<li><b>جودي تمر من كل باب</b><span class="soft">إذا الكنبة سدّت الطريق، تتحرّك الكنبة.</span></li>
+</ul>
+<figure><img class="pic" src="../../dreamhome/img/m_doors.webp" alt="12 لقطة لجودي وهي تمر من الباب" loading="lazy"><figcaption>اختبار باب داخل اللعبة: جودي تمر ورا الجدار، وتدخل من الباب، وترجع. سوّيناه عند أبواب البيت كله.</figcaption></figure>
+</div></div>
+</section>
+
+<section data-r="games">
+<div class="band sky"><div class="in">
+<div class="head"><h2 class="h1">أربع ألعاب في ديوانية وحدة</h2><p style="font-size:19px">قبل ما تبدأ القصة، جودي تسألك سؤال واحد: وش أكثر لعبة تحبها؟</p></div>
+<div class="game"><img class="board" src="../../dreamhome/img/g_ludo.webp" alt="لوح اللودو"><div><h2>لودو</h2><p>اللي يعرفها الكل. لاعبين أو أربعة، وإطار سدو، وقطع على شكل أبراج صغيرة.</p></div></div>
+<div class="game"><img class="board" src="../../dreamhome/img/g_jack.webp" alt="لوح الجاكارو" loading="lazy"><div><h2>جاكارو</h2><p>كرات وورق وخوي لازم تثق فيه. العبها كلاسيك، أو كريزي إذا تبي مفاجآت.</p></div></div>
+<figure><img class="pic" src="../../dreamhome/img/g_cards.webp" alt="ورق الجاكارو، 52 ورقة" loading="lazy"><figcaption>رسمنا ورقنا بأنفسنا، 52 ورقة، عشان اللاعب الجديد يفهمها من نظرة: الـ4 ترجع لورا، والـ7 تنقسم، والولد يبدّل.</figcaption></figure>
+<div class="game"><img class="board" src="../../dreamhome/img/g_bill.webp" alt="طاولة البلياردو" loading="lazy" style="max-height:560px;width:auto"><div><h2>بلياردو</h2><p>8 كرات أو 9 كرات على قماش بنفسجي. صوّب، وعط الكرة دوران، واكتم نفسك.</p></div></div>
+<div class="game"><img class="board" src="../../dreamhome/img/g_snake.webp" alt="لوح السلم والثعبان" loading="lazy"><div><h2>السلم والثعبان</h2><p>ما فيه أحد أشطر من أحد في الزهر، فلازم اللوح نفسه يكون عادل. خلّينا الكمبيوتر يلعب 40,000 مرة، وعدّلنا فيه إلين صار اللي يبدأ أول ما له أفضلية.</p>
+<div class="bar"><div><span>اللي يبدأ أول <span class="num">50.4%</span></span><i style="width:50.4%"></i></div><div class="s"><span>اللي يبدأ ثاني <span class="num">49.6%</span></span><i style="width:49.6%"></i></div></div><p class="soft" style="font-size:15px">نسبة الفوز في مباريات تجريبية بين لاعبين.</p></div></div>
+</div></div>
+<div class="sadu"></div>
+<div class="band night" id="match"><div class="in">
+<div class="head"><p style="color:var(--saf);font-weight:700">على لوحة الرسم. ما نزلت في اللعبة للحين.</p><h2>مطابقة، تحدّي على لوح واحد</h2></div>
+<div class="game"><img class="board" style="border:4px solid var(--saf);border-radius:26px" src="../../dreamhome/img/mt_board.webp" alt="لوح مطابقة" loading="lazy" width="1000" height="1000"><div><p style="font-size:19px">لاعبين يتناوبون على نفس القطع. خمس جولات، وفي كل جولة حركتين، فأي حركة حلوة تتركها هدية لخصمك.</p>
+<p class="soft">كل خانة تمسحها تنسج بلونك، واللي ينسج أكثر ياخذ مكافأة. ما عندك حركة زينة؟ هزّ الفنجان: يخلص دورك ويشحن معزّزك.</p>
+<img src="../../dreamhome/img/mt_pieces.webp" alt="القطع الست: معيّن ومثلث وورقة ومسند وجوهرة ولؤلؤة" loading="lazy" style="border-radius:14px;width:100%"><p class="soft" style="font-size:15px">ست قطع من المجلس والبحر. كل وحدة لها شكلها، فما تحتاج تعتمد على اللون.</p></div></div>
+<div class="head"><h3>اختر معزّز واحد قبل ما تبدأ</h3></div>
+<div class="strip boost"><figure><img class="pic" src="../../dreamhome/img/mt_b1.webp" alt="" loading="lazy"><figcaption><b>صقر</b><br>يخطف خمس قطع</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_b2.webp" alt="" loading="lazy"><figcaption><b>طراطيع</b><br>تفجّر مربع من تسع قطع</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_b3.webp" alt="" loading="lazy"><figcaption><b>عاصفة رمل</b><br>تمسح عمود كامل</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_b4.webp" alt="" loading="lazy"><figcaption><b>شراع</b><br>يمسح صفين</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_b5.webp" alt="" loading="lazy"><figcaption><b>مبخرة</b><br>تلوّن خمس قطع بلونك</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_b6.webp" alt="" loading="lazy"><figcaption><b>محارة</b><br>اللؤلؤ نقاطه دبل</figcaption></figure></div>
+<div class="head"><h3>ساحات جديدة وألواح جديدة</h3><p>اجمع النجوم وانتقل من الحوش إلى القصر. واللوح دايم نفسه للاعبين.</p></div>
+<div class="moods arenas" tabindex="0"><figure><img class="pic" src="../../dreamhome/img/mt_a1.webp" alt="" loading="lazy"><figcaption><b>الحوش</b><br>لوح كامل تتعلّم عليه</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_a2.webp" alt="" loading="lazy"><figcaption><b>السوق</b><br>طابق جنب الرمل عشان تمسحه</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_a3.webp" alt="" loading="lazy"><figcaption><b>النقعة</b><br>افتح المحار وخذ لؤلؤ دبل</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_a4.webp" alt="" loading="lazy"><figcaption><b>البر</b><br>عاصفة تخلط صف كامل</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_a5.webp" alt="" loading="lazy"><figcaption><b>الديوانية</b><br>طابق جنب الدلة ولك حركة زيادة</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_a6.webp" alt="" loading="lazy"><figcaption><b>ليل البر</b><br>اكشف الزوايا المظلمة</figcaption></figure><figure><img class="pic" src="../../dreamhome/img/mt_a7.webp" alt="" loading="lazy"><figcaption><b>القصر</b><br>البلاط الذهبي نقاطه دبل</figcaption></figure></div>
+</div></div>
+<div class="band"><div class="in two"><div class="head"><h2>جلسة طيّبة</h2><p>في المباراة مع ناس ما تعرفهم، تتكلم بعبارات جاهزة وإيموجي. والكتابة الحرة بين الأصدقاء بس.</p></div><div class="head"><h2>التمرين ببلاش</h2><p>العب ضد الكمبيوتر قد ما تبي بدون ما تخسر سبائكك.</p></div></div></div>
+</section>
+
+<section data-r="making">
+<div class="band redb"><div class="in two">
+<div class="head"><h2 class="h1">كيف سوّيناها</h2><p style="font-size:19px">أغلب الشغل على هاللعبة كان نطالع شي قريب من المضبوط، ونعيده من جديد.</p></div>
+<img src="../../dreamhome/img/bust_judy_wire.webp" alt="شبكة جودي" style="width:min(400px,100%);margin:0 auto calc(-1*clamp(36px,6vw,80px))">
+</div></div>
+<div class="sadu"></div>
+<div class="band"><div class="in">
+<div class="head"><h2>الذكاء الاصطناعي يساعد، والفنان يقرّر</h2><p>نستخدم أدوات الذكاء الاصطناعي في المسودات الأولى للرسم والمجسّمات. والمسودة هي بداية الشغل بس. بعدها يجي دورنا: نختار ونرفض ونصحّح ونقصّ ونعيد البناء للجوال ونراجع داخل اللعبة.</p></div>
+<ul class="rules">
+<li><b>التخطيط</b><span class="soft">مخطط البيت وصل النسخة 27. غرف كبرت وتحرّكت واختفت قبل ما نرسمها.</span></li>
+<li><b>المسودة</b><span class="soft">مجسّم بسيط يثبّت الجدران والزاوية. والرسمة لازم تمشي عليه خط بخط.</span></li>
+<li><b>إعادة البناء</b><span class="soft">نعيد نمذجة الشخصيات ونلوّنها ونركّب عظامها ونحرّكها في Blender.</span></li>
+<li><b>التجميع</b><span class="soft">155 قطعة نقصّها وحدة وحدة ونركّبها في Unity، وجودي تمشي حولها.</span></li>
+<li><b>المراجعة</b><span class="soft">كل قطعة نراجعها وهي خربانة، ونراجعها مرة ثانية في كل طراز.</span></li>
+<li><b>إعادة</b><span class="soft">إذا واحد منا قال «شكلها غلط»، ترجع.</span></li>
+</ul></div></div>
+<div class="band night"><div class="in">
+<div class="head"><h2>وش رمينا</h2><p>ولا شي من هذا موجود في اللعبة. بس كله وصّلنا للي موجود.</p></div>
+<div class="outs">
+<figure><img class="pic" src="../../dreamhome/img/o_room.webp" alt="" loading="lazy"><figcaption>أول صالة. عجبتنا، بس كانت صورة لوحدها وما تقدر تدخل في بيت كامل.</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/o_estate.webp" alt="" loading="lazy"><figcaption>أول بيت تمشي فيه، ثلاثي الأبعاد. اشتغل، بس كان شكله بارد.</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/o_hall.webp" alt="" loading="lazy"><figcaption>فانوس المدخل. بدون سقف صار طاير في الهوا، وعشان كذا أزلنا كل الإضاءة المعلّقة من البيت.</figcaption></figure>
+<figure><img class="pic" src="../../dreamhome/img/j_v05.webp" alt="" loading="lazy"><figcaption>جودي، النسخة 5. فمها كان ينفتح في المكان الغلط.</figcaption></figure>
+</div></div></div>
+</section>
+</main>
+<footer class="band"><div class="in"><div class="head"><h3>«بيتي» قريبًا</h3><p style="color:#D5C8EC">الصور من مراحل التطوير وممكن تتغيّر قبل الإطلاق.</p></div><p><a href="../">www.dawaniyahgames.com</a><br><a href="mailto:info@dawaniyahgames.com">info@dawaniyahgames.com</a><br><a href="../../dreamhome/privacy/#ar">سياسة الخصوصية</a></p></div></footer>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],root=document.documentElement;
+const T=(e,a)=>a;
+const ROOMS=[['Chapter 1','الفصل الأول',[['ext_street','The street','الشارع'],['ext_garden','Front garden','الحديقة الأمامية'],['ext_courtyard','Porch','المدخل الخارجي'],['int_hall','Hall','المدخل'],['int_living','Living room','الصالة']]],
+['Inside','داخل البيت',[['int_kitchen','Kitchen','المطبخ'],['int_teen','Bedroom','غرفة النوم'],['int_garage','Garage','الكراج'],['up_dining','Dining room','غرفة الطعام'],['up_lounge','Fireside lounge','جلسة المدفأة'],['up_library','Library','المكتبة'],['up_study','Study','المكتب'],['up_billiards','Billiards room','غرفة البلياردو'],['up_cinema','Cinema','السينما'],['up_captain','Captain’s room','غرفة القبطان'],['up_playroom','Playroom','غرفة اللعب'],['up_party','Party hall','قاعة الحفلات'],['up_spa','Spa','السبا']]],
+['Outside','برّا البيت',[['ext_fountain_garden','Fountain garden','حديقة النافورة'],['ext_blossom','Blossom garden','حديقة الزهور'],['ext_pond','Garden majlis','مجلس الحديقة'],['ext_orchard','Lemon orchard','بستان الليمون'],['ext_zen','Zen garden','الحديقة اليابانية'],['ext_travel','Travel garden','حديقة السفر'],['ext_pool','Pool','المسبح'],['ext_roofdeck','Roof deck','جلسة السطح'],['ext_terrace','Terrace','التراس'],['ext_side','Side garden','الحديقة الجانبية'],['ext_garage_yard','Driveway','مدخل السيارات'],['ext_waterfront','Boathouse','بيت القارب']]]];
+const MAKE=[['guide','Clay','المجسّم','A grey model sets the walls, the doors and the camera. No colour yet.','مجسّم رمادي يحدّد الجدران والأبواب والزاوية. بدون ألوان.'],['paint','Painting','الرسم','The empty room is painted over the model. The two pillars were taken out later.','نرسم الغرفة فاضية فوق المجسّم. العمودين اللي هنا شلناهم بعدين.'],['aged','Aging','التقديم','The same painting again after years with nobody home: cracks, sand and dry leaves.','نفس الرسمة بعد سنين بدون أحد: شقوق ورمل وورق ناشف.'],['old','Broken things','القطع الخربانة','Each piece of furniture is painted on its own, cut out and set in its place.','كل قطعة أثاث مرسومة لوحدها، ومقصوصة ومحطوطة في مكانها.'],['najdi','Classic Najdi','نجدي أصيل','Then every piece is made again in the first style.','بعدها نعيد كل قطعة بالطراز الأول.'],['modern','Modern Gulf','خليجي حديث','And again.','ونعيدها مرة ثانية.'],['royal','Royal Gold','ذهبي ملكي','And once more. One kitchen, seven pictures of the same spot.','ومرة أخيرة. مطبخ واحد، وسبع صور لنفس المكان.']];
+/* pages */
+const pages=$$('section[data-r]').map(s=>s.dataset.r);
+const go=first=>{let r=location.hash.slice(1);if(!pages.includes(r))r='home';for(const s of $$('section[data-r]'))s.classList.toggle('on',s.dataset.r===r);
+ for(const a of $$('.nav a')){const on=a.hash==='#'+r;if(on){a.setAttribute('aria-current','page');const n=a.parentNode,d=a.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollBy({left:d.left+d.width/2-q.left-q.width/2})}else a.removeAttribute('aria-current')}
+ if(r==='house'){const w=$('.scroll');w.scrollLeft=(w.scrollWidth-w.clientWidth)/2}
+ if(!first)scrollTo(0,0)};
+addEventListener('hashchange',()=>go());
+/* compare */
+for(const c of $$('.cmp')){const i=$('input',c),f=()=>c.style.setProperty('--x',i.value+'%');i.oninput=f;f()}
+/* turntables */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const spins=$$('.spin').map(w=>{const s=$('.sp',w),r=$('input',w),o={n:0,seen:false,held:false};
+ const show=()=>{const n=((Math.round(o.n)%24)+24)%24;s.style.backgroundPosition=`${n%8/7*100}% ${Math.floor(n/8)/2*100}%`;r.value=n};
+ o.load=()=>{s.style.backgroundImage=`url(../../dreamhome/img/turn_${s.dataset.k}.webp)`};o.show=show;let x=0,b=0;
+ s.onpointerdown=e=>{o.held=true;x=e.clientX;b=o.n;s.setPointerCapture(e.pointerId)};
+ s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId)){o.n=b-(e.clientX-x)/13;show()}};
+ r.oninput=()=>{o.held=true;o.n=+r.value;show()};show();o.el=w;return o});
+const see=new IntersectionObserver(es=>{for(const e of es){const o=spins.find(o=>o.el===e.target);o.seen=e.isIntersecting;if(o.seen)o.load()}},{rootMargin:'200px'});
+spins.forEach(o=>see.observe(o.el));
+if(!still)setInterval(()=>{for(const o of spins)if(o.seen&&!o.held){o.n+=1;o.show()}},190);
+/* one-of-many buttons */
+const pick=(box,f)=>box.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $$('button',box))x.setAttribute('aria-pressed',x===b);f(b.dataset.v)};
+for(const b of $$('.seg button'))if(!b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed','false');
+pick($('#jm'),v=>{$('#js').dataset.k='judy_'+v;spins.find(o=>o.el.contains($('#js'))).load()});
+pick($('#hl'),v=>$('#hi').src=`../../dreamhome/img/house_${v}.webp`);
+$('#rc').innerHTML=ROOMS.map(g=>`<div><b>${T(g[0],g[1])}</b>${g[2].map(r=>`<button type="button" data-v="${r[0]}" aria-pressed="${r[0]==='int_living'}">${T(r[1],r[2])}</button>`).join('')}</div>`).join('');
+let room='int_living',look='najdi';
+const draw=()=>{const r=ROOMS.flatMap(g=>g[2]).find(r=>r[0]===room);$('#rn').innerHTML=T(r[1],r[2]);$('#r0').src=`../../dreamhome/img/room_${room}_old.webp`;$('#r1').src=`../../dreamhome/img/room_${room}_${look}.webp`};
+pick($('#rc'),v=>{room=v;draw();const y=$('#room').getBoundingClientRect();if(y.top<-60)$('#room').scrollIntoView({behavior:still?'auto':'smooth'})});pick($('#rl'),v=>{look=v;draw()});
+let roomOn=false;const lazyRoom=new IntersectionObserver(es=>{if(!roomOn&&es.some(e=>e.isIntersecting)){roomOn=true;draw()}},{rootMargin:'600px'});lazyRoom.observe($('#room'));
+$('#ms').innerHTML=MAKE.map((m,i)=>`<button type="button" data-v="${i}" aria-pressed="${!i}">${T(m[1],m[2])}</button>`).join('');
+const step=i=>{$$('#mk img').forEach((g,j)=>{if(j===+i||j===+i+1)g.loading='eager';g.classList.toggle('on',j===+i)});$('#mt').innerHTML=T(MAKE[i][3],MAKE[i][4])};
+pick($('#ms'),step);step(0);
+/* silent clips play while on screen; a click or the space bar pauses them */
+for(const v of $$('[data-auto]')){if(still){v.controls=true;continue}v.tabIndex=0;const t=()=>{if(v.paused){v.dataset.off='';v.play()}else{v.dataset.off=1;v.pause()}};v.onclick=t;v.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}}}
+if(!still){const pl=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!e.target.dataset.off)e.target.play().catch(()=>{});else e.target.pause()}},{threshold:.35});$$('[data-auto]').forEach(v=>pl.observe(v))}
+$('#lang').onclick=e=>{e.currentTarget.hash=location.hash};
+go(true);
+}
+</script>
+</body>
+</html>

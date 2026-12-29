@@ -5,8 +5,8 @@
 // The copy comes from the same locale files the app renders, so it always matches the page.
 // React's createRoot().render() replaces this markup as soon as the app starts.
 
-import { sitePageLinks } from '../src/app/content/sitePages';
-import { playPageHref, PROJECT_GROUPS } from '../src/app/content/projects';
+import { sitePageHref, sitePageLinks } from '../src/app/content/sitePages';
+import { PROJECT_GROUPS } from '../src/app/content/projects';
 import { SOCIAL_LINKS } from '../src/app/content/socialLinks';
 
 type Locale = Record<string, any>;
@@ -73,9 +73,9 @@ export function buildStaticContent(t: Locale, lang: 'en' | 'ar', base: string): 
   <section id="portfolio-static">
     ${PROJECT_GROUPS.map(({ key, projects }) => `<h2>${esc(t.portfolio?.[key]?.heading)}</h2>
     <p>${esc(t.portfolio?.[key]?.subheading)}</p>
-    <ul>${projects.map(({ id, website, playPage, stores }) => {
+    <ul>${projects.map(({ id, website, playPage, wiki, stores }) => {
       const p = t.portfolio?.projects?.[id];
-      return `<li><h3>${esc(p?.title)}</h3><p>${esc(p?.category)} · ${esc(p?.status)}</p><p>${esc(p?.description)}</p>${playPage ? `<p><a href="${playPageHref(playPage, lang, base)}" style="color:#fff">${esc(p?.title)}: ${esc(t.portfolio?.actions?.playNow)}</a></p>` : ''}${website ? `<p><a href="${website}" style="color:#fff">${new URL(website).host}</a></p>` : ''}${stores?.appStore ? `<p><a href="${stores.appStore}" style="color:#fff">${esc(p?.title)}: App Store</a></p>` : ''}</li>`;
+      return `<li><h3>${esc(p?.title)}</h3><p>${esc(p?.category)} · ${esc(p?.status)}</p><p>${esc(p?.description)}</p>${playPage ? `<p><a href="${sitePageHref(playPage, lang, base)}" style="color:#fff">${esc(p?.title)}: ${esc(t.portfolio?.actions?.playNow)}</a></p>` : ''}${wiki ? `<p><a href="${sitePageHref(wiki, lang, base)}" style="color:#fff">${esc(p?.title)}: ${esc(t.portfolio?.actions?.openWiki)}</a></p>` : ''}${website ? `<p><a href="${website}" style="color:#fff">${new URL(website).host}</a></p>` : ''}${stores?.appStore ? `<p><a href="${stores.appStore}" style="color:#fff">${esc(p?.title)}: App Store</a></p>` : ''}</li>`;
     }).join('')}</ul>`).join('\n    ')}
   </section>
   <section id="about-static">

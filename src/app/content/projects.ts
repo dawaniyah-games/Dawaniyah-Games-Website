@@ -1,4 +1,5 @@
 import type { ProjectCardId } from '../components/sections/cards/projectCards';
+import { DREAM_HOME_WIKI } from './sitePages';
 
 /**
  * The games and apps on the home page, in page order. This is the one place for their links; the words
@@ -16,7 +17,7 @@ export interface Project {
   /** Folder of the game's own page on this site, with its Arabic under /ar/. It gets the big play button. */
   playPage?: string;
   website?: string;
-  /** Folder of the game's wiki on this site, like playPage. Its links appear once public/ has the page in both languages. */
+  /** Folder of the game's wiki on this site, like playPage. */
   wiki?: string;
   /** The game's own account. The studio's accounts are in the footer. */
   tiktok?: string;
@@ -24,11 +25,9 @@ export interface Project {
   stores?: Record<StoreId, string | null>;
 }
 
-export const playPageHref = (page: string, lang: 'en' | 'ar', base: string) => `${base}${lang === 'ar' ? 'ar/' : ''}${page}/`;
-
 const OWN: Project[] = [
   { id: 'rescudoku', video: { en: 'rescudoku-en', ar: 'rescudoku-ar' }, playPage: 'rescudoku' },
-  { id: 'dreamhome', video: { en: 'dreamhome-en', ar: 'dreamhome-ar' }, wiki: 'dreamhome' },
+  { id: 'dreamhome', video: { en: 'dreamhome-en', ar: 'dreamhome-ar' }, wiki: DREAM_HOME_WIKI.slug },
   {
     id: 'murelle',
     video: { en: 'murelle', ar: 'murelle' },
