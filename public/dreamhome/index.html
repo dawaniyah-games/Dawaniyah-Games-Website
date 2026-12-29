@@ -123,7 +123,6 @@ section[data-r]{display:none}section[data-r].on{display:block}
 .game div{display:grid;gap:10px}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:15px;line-height:1.3;direction:ltr}.tri span{direction:inherit}
 .vid{width:100%;height:auto;border-radius:18px;background:#7d7f7b}.phone{width:min(330px,100%);aspect-ratio:9/16;margin-inline:auto;border-radius:24px}
-.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}.outs .pic{aspect-ratio:1/1;object-fit:cover}
 footer{background:var(--night);color:#FBF1DD}footer .in{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}
 footer a{color:var(--saf)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -133,7 +132,7 @@ footer a{color:var(--saf)}
 <header class="top"><div>
 <a class="brand" href="../"><img src="img/icon.webp" alt="" width="40" height="40"><span>Dawaniyah Games</span></a>
 <nav class="nav" aria-label="Pages">
-<a href="#home">Home</a><a href="#judy">Judy</a><a href="#cast">The cast</a><a href="#house">The house</a><a href="#games">The games</a><a href="#making">How we made it</a>
+<a href="#home">Home</a><a href="#judy">Judy</a><a href="#cast">The cast</a><a href="#house">The house</a><a href="#games">The games</a>
 </nav>
 <a id="lang" href="../ar/dreamhome/" hreflang="ar" lang="ar">عربي</a>
 </div></header>
@@ -157,7 +156,7 @@ footer a{color:var(--saf)}
 <img src="img/bust_judy.webp" alt="Judy" style="width:min(400px,100%);margin:0 auto calc(-1*clamp(36px,6vw,80px))" loading="lazy">
 </div></div>
 <div class="band"><div class="in">
-<div class="head"><h2>See how it was made</h2><p>This wiki opens the workshop. Turn the characters around, walk through the rooms, and see the versions we threw away.</p></div>
+<div class="head"><h2>See how it was made</h2><p>This wiki opens the workshop. Turn the characters around and walk through the rooms.</p></div>
 <div class="facts" style="color:var(--ink)">
 <div><b style="color:var(--act)">30</b><span>rooms and gardens</span></div><div><b style="color:var(--act)">542</b><span>pictures of furniture and objects</span></div><div><b style="color:var(--act)">41</b><span>versions of Judy</span></div><div><b style="color:var(--act)">40,000</b><span>simulated matches to balance one board</span></div></div>
 <div class="doors">
@@ -282,31 +281,6 @@ footer a{color:var(--saf)}
 <div class="band"><div class="in two"><div class="head"><h2>Friendly by design</h2><p>In a match with strangers you talk with ready phrases and emojis. Free typing is only between friends.</p></div><div class="head"><h2>Practice costs nothing</h2><p>Play any game against the computer as long as you like without risking your Gold Bars.</p></div></div></div>
 </section>
 
-<section data-r="making">
-<div class="band redb"><div class="in two">
-<div class="head"><h2 class="h1">How we made it</h2><p style="font-size:19px">Most of making this game was looking at something that was almost right, and doing it again.</p></div>
-<img src="img/bust_judy_wire.webp" alt="Judy’s mesh" style="width:min(400px,100%);margin:0 auto calc(-1*clamp(36px,6vw,80px))">
-</div></div>
-<div class="sadu"></div>
-<div class="band"><div class="in">
-<div class="head"><h2>AI-assisted, artist-directed</h2><p>We use AI tools for first drafts of paintings and sculpts. A draft is where the work starts. People choose it, reject it, correct it, cut it apart, rebuild it for a phone and check it in the game.</p></div>
-<ul class="rules">
-<li><b>Plan</b><span class="soft">The floor plan is on its 27th version. Rooms grew, moved and disappeared before anyone painted them.</span></li>
-<li><b>Draft</b><span class="soft">A plain clay model fixes the walls and the camera. The painting has to follow it line by line.</span></li>
-<li><b>Rebuild</b><span class="soft">Characters are remodelled, painted, given bones and animated in Blender.</span></li>
-<li><b>Assemble</b><span class="soft">155 objects are cut out one by one and placed in Unity, where Judy can walk around them.</span></li>
-<li><b>Check</b><span class="soft">Every piece is looked at broken, and again in each style.</span></li>
-<li><b>Do it again</b><span class="soft">If one of us says “this looks wrong”, it goes back.</span></li>
-</ul></div></div>
-<div class="band night"><div class="in">
-<div class="head"><h2>What we threw away</h2><p>None of this is in the game. All of it helped us find what is.</p></div>
-<div class="outs">
-<figure><img class="pic" src="img/o_room.webp" alt="" loading="lazy"><figcaption>The first living room. We liked it, but it was a picture on its own and could never join a whole house.</figcaption></figure>
-<figure><img class="pic" src="img/o_estate.webp" alt="" loading="lazy"><figcaption>The first walkable house, built in 3D. It worked, and it looked cold.</figcaption></figure>
-<figure><img class="pic" src="img/o_hall.webp" alt="" loading="lazy"><figcaption>The hall lantern. Without a ceiling it floated in the air, so every hanging light in the house had to go.</figcaption></figure>
-<figure><img class="pic" src="img/j_v05.webp" alt="" loading="lazy"><figcaption>Judy, version 5. Her mouth opened in the wrong place.</figcaption></figure>
-</div></div></div>
-</section>
 </main>
 <footer class="band"><div class="in"><div class="head"><h3>Dream Home is coming soon</h3><p style="color:#D5C8EC">Pictures show work in progress and may still change before release.</p></div><p><a href="../">www.dawaniyahgames.com</a><br><a href="mailto:info@dawaniyahgames.com">info@dawaniyahgames.com</a><br><a href="privacy/">Privacy policy</a></p></div></footer>
 <script>

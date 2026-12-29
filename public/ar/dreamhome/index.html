@@ -123,7 +123,6 @@ section[data-r]{display:none}section[data-r].on{display:block}
 .game div{display:grid;gap:10px}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:15px;line-height:1.3;direction:ltr}.tri span{direction:inherit}
 .vid{width:100%;height:auto;border-radius:18px;background:#7d7f7b}.phone{width:min(330px,100%);aspect-ratio:9/16;margin-inline:auto;border-radius:24px}
-.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}.outs .pic{aspect-ratio:1/1;object-fit:cover}
 footer{background:var(--night);color:#FBF1DD}footer .in{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}
 footer a{color:var(--saf)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -133,7 +132,7 @@ footer a{color:var(--saf)}
 <header class="top"><div>
 <a class="brand" href="../"><img src="../../dreamhome/img/icon.webp" alt="" width="40" height="40"><span>ديوانية الألعاب</span></a>
 <nav class="nav" aria-label="Pages">
-<a href="#home">الرئيسية</a><a href="#judy">جودي</a><a href="#cast">الشخصيات</a><a href="#house">البيت</a><a href="#games">الألعاب</a><a href="#making">كيف سوّيناها</a>
+<a href="#home">الرئيسية</a><a href="#judy">جودي</a><a href="#cast">الشخصيات</a><a href="#house">البيت</a><a href="#games">الألعاب</a>
 </nav>
 <a id="lang" href="../../dreamhome/" hreflang="en" lang="en">English</a>
 </div></header>
@@ -157,7 +156,7 @@ footer a{color:var(--saf)}
 <img src="../../dreamhome/img/bust_judy.webp" alt="جودي" style="width:min(400px,100%);margin:0 auto calc(-1*clamp(36px,6vw,80px))" loading="lazy">
 </div></div>
 <div class="band"><div class="in">
-<div class="head"><h2>شوف كيف انصنعت</h2><p>هالويكي يفتح لك الورشة. لف الشخصيات، تجوّل في الغرف، وشوف النسخ اللي رميناها.</p></div>
+<div class="head"><h2>شوف كيف انصنعت</h2><p>هالويكي يفتح لك الورشة. لف الشخصيات، وتجوّل في الغرف.</p></div>
 <div class="facts" style="color:var(--ink)">
 <div><b style="color:var(--act)">30</b><span>غرفة وحديقة</span></div><div><b style="color:var(--act)">542</b><span>صورة للأثاث والقطع</span></div><div><b style="color:var(--act)">41</b><span>نسخة من جودي</span></div><div><b style="color:var(--act)">40,000</b><span>مباراة تجريبية لضبط لوح واحد</span></div></div>
 <div class="doors">
@@ -282,31 +281,6 @@ footer a{color:var(--saf)}
 <div class="band"><div class="in two"><div class="head"><h2>جلسة طيّبة</h2><p>في المباراة مع ناس ما تعرفهم، تتكلم بعبارات جاهزة وإيموجي. والكتابة الحرة بين الأصدقاء بس.</p></div><div class="head"><h2>التمرين ببلاش</h2><p>العب ضد الكمبيوتر قد ما تبي بدون ما تخسر سبائكك.</p></div></div></div>
 </section>
 
-<section data-r="making">
-<div class="band redb"><div class="in two">
-<div class="head"><h2 class="h1">كيف سوّيناها</h2><p style="font-size:19px">أغلب الشغل على هاللعبة كان نطالع شي قريب من المضبوط، ونعيده من جديد.</p></div>
-<img src="../../dreamhome/img/bust_judy_wire.webp" alt="شبكة جودي" style="width:min(400px,100%);margin:0 auto calc(-1*clamp(36px,6vw,80px))">
-</div></div>
-<div class="sadu"></div>
-<div class="band"><div class="in">
-<div class="head"><h2>الذكاء الاصطناعي يساعد، والفنان يقرّر</h2><p>نستخدم أدوات الذكاء الاصطناعي في المسودات الأولى للرسم والمجسّمات. والمسودة هي بداية الشغل بس. بعدها يجي دورنا: نختار ونرفض ونصحّح ونقصّ ونعيد البناء للجوال ونراجع داخل اللعبة.</p></div>
-<ul class="rules">
-<li><b>التخطيط</b><span class="soft">مخطط البيت وصل النسخة 27. غرف كبرت وتحرّكت واختفت قبل ما نرسمها.</span></li>
-<li><b>المسودة</b><span class="soft">مجسّم بسيط يثبّت الجدران والزاوية. والرسمة لازم تمشي عليه خط بخط.</span></li>
-<li><b>إعادة البناء</b><span class="soft">نعيد نمذجة الشخصيات ونلوّنها ونركّب عظامها ونحرّكها في Blender.</span></li>
-<li><b>التجميع</b><span class="soft">155 قطعة نقصّها وحدة وحدة ونركّبها في Unity، وجودي تمشي حولها.</span></li>
-<li><b>المراجعة</b><span class="soft">كل قطعة نراجعها وهي خربانة، ونراجعها مرة ثانية في كل طراز.</span></li>
-<li><b>إعادة</b><span class="soft">إذا واحد منا قال «شكلها غلط»، ترجع.</span></li>
-</ul></div></div>
-<div class="band night"><div class="in">
-<div class="head"><h2>وش رمينا</h2><p>ولا شي من هذا موجود في اللعبة. بس كله وصّلنا للي موجود.</p></div>
-<div class="outs">
-<figure><img class="pic" src="../../dreamhome/img/o_room.webp" alt="" loading="lazy"><figcaption>أول صالة. عجبتنا، بس كانت صورة لوحدها وما تقدر تدخل في بيت كامل.</figcaption></figure>
-<figure><img class="pic" src="../../dreamhome/img/o_estate.webp" alt="" loading="lazy"><figcaption>أول بيت تمشي فيه، ثلاثي الأبعاد. اشتغل، بس كان شكله بارد.</figcaption></figure>
-<figure><img class="pic" src="../../dreamhome/img/o_hall.webp" alt="" loading="lazy"><figcaption>فانوس المدخل. بدون سقف صار طاير في الهوا، وعشان كذا أزلنا كل الإضاءة المعلّقة من البيت.</figcaption></figure>
-<figure><img class="pic" src="../../dreamhome/img/j_v05.webp" alt="" loading="lazy"><figcaption>جودي، النسخة 5. فمها كان ينفتح في المكان الغلط.</figcaption></figure>
-</div></div></div>
-</section>
 </main>
 <footer class="band"><div class="in"><div class="head"><h3>«بيتي» قريبًا</h3><p style="color:#D5C8EC">الصور من مراحل التطوير وممكن تتغيّر قبل الإطلاق.</p></div><p><a href="../">www.dawaniyahgames.com</a><br><a href="mailto:info@dawaniyahgames.com">info@dawaniyahgames.com</a><br><a href="../../dreamhome/privacy/#ar">سياسة الخصوصية</a></p></div></footer>
 <script>
