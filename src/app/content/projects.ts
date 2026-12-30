@@ -26,7 +26,13 @@ export interface Project {
 }
 
 const OWN: Project[] = [
-  { id: 'rescudoku', video: { en: 'rescudoku-en', ar: 'rescudoku-ar' }, playPage: 'rescudoku' },
+  {
+    id: 'rescudoku',
+    video: { en: 'rescudoku-en', ar: 'rescudoku-ar' },
+    playPage: 'rescudoku',
+    // Google Play is not public yet. When it is: https://play.google.com/store/apps/details?id=com.dawaniyahgames.rescudoku
+    stores: { appStore: 'https://apps.apple.com/app/id6851853723', googlePlay: null },
+  },
   { id: 'dreamhome', video: { en: 'dreamhome-en', ar: 'dreamhome-ar' }, wiki: DREAM_HOME_WIKI.slug },
   {
     id: 'murelle',

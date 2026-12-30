@@ -67,9 +67,9 @@ const STORE = {
   ios: ''   // fill in when the App Store page exists
 };
 // ===== the website version =====================================================
-// The game isn't in the stores yet, so the last button plays again. When it is, put the store page here:
-// the button then says WORDS.cta and opens it.
-const WEBSITE_STORE = '';
+// On an iPhone or iPad the last button says WORDS.cta and opens the App Store. Everywhere else it plays again.
+// Google Play isn't public yet.
+const WEBSITE_STORE = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 'https://apps.apple.com/app/id6851853723' : '';
 const SITE = NETWORK === 'website';
 // Our own boards. "order" can be worked out without guessing. The first cub jumps in by itself, and
 // "guided" counts it: 2 means the player is shown one move and finds the rest alone.
@@ -84,13 +84,13 @@ const WORDS = {
       fire:'A wildfire split the fox family.', stump:'Shh… who is hiding there? Tap!', found:'Found one!',
       first:'Good, a cub! It keeps its colour, its row and its column.', only:'Only one spot is left here for a cub. Tap it twice!',
       twice:'Tap it twice to call the cub!', turn:'The forest is growing back! Find the next cub.', wrong:'Oops, no cub fits there!',
-      safe:'All cubs safe!', win:'The fox family is back together!', lose:'The cubs are still waiting for you!', cta:'Play free', again:'Play again', soon:'Coming soon to phones', sound:'Mute the sound',
+      safe:'All cubs safe!', win:'The fox family is back together!', lose:'The cubs are still waiting for you!', cta:'Play free', again:'Play again', soon:'Free on iPhone and iPad', sound:'Mute the sound',
       store:'In the real ad this button opens the store page.'},
   ar:{rules:['واحد لكل لون','واحد لكل صف وعمود','بلا تلامس'], praise:['جميل!','رائع!','مدهش!','مذهل!','عبقري!'],
       fire:'فرّق الحريق عائلة الثعالب.', stump:'ششش… من يختبئ هناك؟ انقر!', found:'وجدنا صغيرًا!',
       first:'أحسنت! لهذا الثعلب لونه وصفه وعموده.', only:'بقي مكان واحد فقط لثعلب هنا. انقر عليه مرتين!',
       twice:'انقر عليه مرتين لتنادي الثعلب!', turn:'الغابة تعود إلى الحياة! أين الثعلب التالي؟', wrong:'عفوًا، لا مكان لثعلب هنا!',
-      safe:'الكل بأمان!', win:'اجتمع شمل عائلة الثعالب!', lose:'ما زالت الثعالب الصغيرة بانتظارك!', cta:'العب مجانًا', again:'العب مرة أخرى', soon:'قريبًا على الهواتف', sound:'كتم الصوت',
+      safe:'الكل بأمان!', win:'اجتمع شمل عائلة الثعالب!', lose:'ما زالت الثعالب الصغيرة بانتظارك!', cta:'العب مجانًا', again:'العب مرة أخرى', soon:'مجانًا على iPhone وiPad', sound:'كتم الصوت',
       store:'في الإعلان الحقيقي يفتح هذا الزر صفحة المتجر.'}
 };
 // ===== small helpers =========================================================

@@ -91,7 +91,7 @@ const en = {
     projects: {
       rescudoku: {
         title: "Rescudoku",
-        status: "Coming soon to phones",
+        status: "Out now on iPhone",
         category: "Forest logic puzzles",
         description:
           "A wildfire scattered the forest families. Find where every cub belongs: one in every row, column and colour, and no two touching. Every board has exactly one answer, so you never have to guess.",

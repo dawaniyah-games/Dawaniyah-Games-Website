@@ -5,11 +5,14 @@
 // Each edit must find its text. If a newer page has changed, the build stops instead of publishing half a page.
 
 const AR = {
-  title: 'سودوكو الغابة: ألغاز منطقية من الغابة',
-  description: 'اعثر على مكان كل صغير. واحد في كل صف وعمود ولون. العب سودوكو الغابة في متصفحك. قريبًا على الهواتف.',
+  title: 'سودوكو الغابة: لعبة ذكاء وألغاز حيوانات',
+  description: 'سودوكو حيوانات بلا أرقام. اعثر على مكان كل صغير: واحد في كل صف وعمود ولون. مجانًا على iPhone وiPad، أو جرّبها في متصفحك.',
   ogTitle: 'سودوكو الغابة',
-  ogDescription: 'ألغاز منطقية من الغابة. قريبًا على الهواتف.',
+  ogDescription: 'سودوكو حيوانات في الغابة. مجانًا على iPhone وiPad.',
 };
+
+// The Google Play version is not public yet.
+const APP_STORE = 'https://apps.apple.com/app/id6851853723';
 
 function swap(html: string, from: string | RegExp, to: string): string {
   const found = typeof from === 'string' ? html.split(from).length - 1 : (html.match(new RegExp(from.source, 'g')) ?? []).length;
@@ -32,7 +35,8 @@ function jsonLd(lang: 'en' | 'ar', url: string, description: string, site: strin
     image: `${site}rescudoku/img/share.jpg`,
     genre: lang === 'ar' ? 'ألغاز منطقية' : 'Logic puzzle',
     playMode: 'https://schema.org/SinglePlayer',
-    gamePlatform: 'Web browser',
+    gamePlatform: ['iOS', 'Web browser'],
+    sameAs: APP_STORE,
     inLanguage: ['en', 'ar'],
     isAccessibleForFree: true,
     publisher: { '@type': 'Organization', '@id': `${site}#organization`, name: 'Dawaniyah Games', url: site },
